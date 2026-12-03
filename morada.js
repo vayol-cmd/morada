@@ -264,7 +264,118 @@
     });
   }
 
-  // 7. Contact form handling (prevent external Framer endpoint error)
+  // 7. Interactive Garment Customizer on Product Page
+  const pillsContainer = document.querySelector('[data-framer-name="Pills"]');
+  if (pillsContainer) {
+    const sizeWrapper = pillsContainer.parentElement;
+    const enquiryLink = document.querySelector('[data-framer-name="Enquiry actions"] a');
+
+    const state = {
+      prenda: 'Suéter',
+      talla: 'M',
+      color: 'Morado Andino',
+      mangas: 'Larga',
+      cuello: 'Redondo',
+    };
+
+    const colors = [
+      { name: 'Morado Andino', hex: '#5c3d6e' },
+      { name: 'Crudo Natural', hex: '#ebe4d8' },
+      { name: 'Terracota', hex: '#b86144' },
+      { name: 'Verde Musgo', hex: '#52634c' },
+      { name: 'Carbón', hex: '#22201e' },
+    ];
+
+    const customizer = document.createElement('div');
+    customizer.id = 'morada-customizer';
+    customizer.style.cssText = 'display:flex;flex-direction:column;gap:14px;width:100%;font-family:"Hanken Grotesk",sans-serif;margin-top:4px;';
+
+    const makeGroup = (label, options, key, isColor = false) => {
+      const group = document.createElement('div');
+      group.style.cssText = 'display:flex;flex-direction:column;gap:6px;';
+      const title = document.createElement('span');
+      title.textContent = label;
+      title.style.cssText = 'font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--token-d5ca471a-727d-442c-9739-46bafd5224e8, #6f6a63);';
+      group.appendChild(title);
+
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;';
+
+      options.forEach((opt) => {
+        const val = isColor ? opt.name : opt;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.value = val;
+        btn.style.cssText = 'display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid rgba(26,20,15,0.18);background:transparent;font-family:inherit;font-size:13px;cursor:pointer;transition:all 0.2s ease;color:#1a140f;';
+
+        if (isColor) {
+          const dot = document.createElement('span');
+          dot.style.cssText = `width:12px;height:12px;border-radius:50%;background:${opt.hex};border:1px solid rgba(0,0,0,0.15);display:inline-block;`;
+          btn.appendChild(dot);
+        }
+        const txt = document.createElement('span');
+        txt.textContent = val;
+        btn.appendChild(txt);
+
+        const sync = () => {
+          const active = state[key] === val;
+          btn.style.background = active ? '#1a140f' : 'transparent';
+          btn.style.color = active ? '#faf8f5' : '#1a140f';
+          btn.style.borderColor = active ? '#1a140f' : 'rgba(26,20,15,0.18)';
+        };
+
+        btn.addEventListener('click', () => {
+          state[key] = val;
+          if (key === 'prenda' && val === 'Chaleco') state.mangas = 'Sin mangas';
+          updateAll();
+        });
+
+        row.appendChild(btn);
+        btn._sync = sync;
+      });
+
+      group.appendChild(row);
+      return group;
+    };
+
+    const summary = document.createElement('p');
+    summary.style.cssText = 'margin:4px 0 0;font-size:13px;color:#4a453f;line-height:1.45;';
+
+    const gPrenda = makeGroup('Prenda', ['Suéter', 'Chaleco', 'Chompa', 'Accesorio'], 'prenda');
+    const gTalla = makeGroup('Talla', ['XS', 'S', 'M', 'L', 'XL', 'A medida'], 'talla');
+    const gColor = makeGroup('Color', colors, 'color', true);
+    const gMangas = makeGroup('Mangas', ['Larga', 'Tres cuartos', 'Amplia / Globo', 'Sin mangas'], 'mangas');
+    const gCuello = makeGroup('Cuello', ['Redondo', 'En V', 'Alto / Tortuga', 'Solapa'], 'cuello');
+
+    customizer.append(gPrenda, gTalla, gColor, gMangas, gCuello, summary);
+
+    // Hide original static size label/pills and insert customizer
+    const prevLabel = pillsContainer.previousElementSibling;
+    if (prevLabel) prevLabel.style.display = 'none';
+    pillsContainer.style.display = 'none';
+    sizeWrapper.appendChild(customizer);
+
+    const updateAll = () => {
+      customizer.querySelectorAll('button').forEach((b) => b._sync && b._sync());
+      const desc = `${state.prenda} · Talla ${state.talla} · Color ${state.color} · Mangas: ${state.mangas} · Cuello: ${state.cuello}`;
+      summary.textContent = `Tu personalización: ${desc}`;
+      if (enquiryLink) {
+        enquiryLink.href = `Contact%20%26%20Maisons%20%E2%80%94%20Ondine.html?prenda=${encodeURIComponent(desc)}#enquiry`;
+      }
+    };
+    updateAll();
+  }
+
+  // 8. Contact form handling & pre-fill from product customizer
+  const params = new URLSearchParams(window.location.search);
+  const prendaParam = params.get('prenda');
+  if (prendaParam) {
+    const textarea = document.querySelector('textarea');
+    if (textarea && !textarea.value) {
+      textarea.value = `Hola Morada, me gustaría consultar/encargar esta prenda personalizada:\n${prendaParam}`;
+    }
+  }
+
   document.querySelectorAll('form').forEach((form) => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
