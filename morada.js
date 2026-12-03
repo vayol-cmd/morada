@@ -3,7 +3,60 @@
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Scroll-reveal for Framer elements initialized at opacity:0
+  // Inject interactive hover & transition CSS (Discover pill + photo zoom + smooth word reveal)
+  const style = document.createElement('style');
+  style.textContent = `
+    a[data-framer-name="Default"] [data-framer-name="Photo"] img,
+    .framer-jtaJE [data-framer-name="Photo"] img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    a[data-framer-name="Default"]:hover [data-framer-name="Photo"] img,
+    .framer-jtaJE:hover [data-framer-name="Photo"] img {
+      transform: scale(1.04);
+    }
+    a[data-framer-name="Default"] [data-framer-name="Discover pill"],
+    .framer-jtaJE [data-framer-name="Discover pill"] {
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(6px);
+    }
+    a[data-framer-name="Default"]:hover [data-framer-name="Discover pill"],
+    .framer-jtaJE:hover [data-framer-name="Discover pill"] {
+      opacity: 1 !important;
+      transform: translateY(0);
+    }
+    [data-framer-name="Text Reveal"] span[aria-hidden="true"] > span {
+      transition: color 0.35s ease;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      a[data-framer-name="Default"] [data-framer-name="Photo"] img,
+      .framer-jtaJE [data-framer-name="Photo"] img,
+      a[data-framer-name="Default"] [data-framer-name="Discover pill"],
+      .framer-jtaJE [data-framer-name="Discover pill"] {
+        transition: none !important;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+
+  // 1. Hero word-by-word entrance animation
+  const heroWords = Array.from(document.querySelectorAll('.framer-665qfn span, .framer-1617iy4 span'));
+  if (heroWords.length && !prefersReducedMotion) {
+    heroWords.forEach((word, i) => {
+      word.style.opacity = '0';
+      word.style.filter = 'blur(8px)';
+      word.style.transform = 'translateY(14px)';
+      word.style.transition = `opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) ${i * 75}ms, filter 0.65s cubic-bezier(0.22, 1, 0.36, 1) ${i * 75}ms, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) ${i * 75}ms`;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          word.style.opacity = '1';
+          word.style.filter = 'blur(0px)';
+          word.style.transform = 'none';
+        });
+      });
+    });
+  }
+
+  // 2. Scroll-reveal for Framer elements initialized at opacity:0
   const revealTargets = Array.from(document.querySelectorAll('[style*="opacity:0"], [style*="opacity: 0"]'))
     .filter((el) => !el.matches('[data-framer-name="Discover pill"]'));
 
@@ -34,7 +87,88 @@
     revealTargets.forEach((el) => observer.observe(el));
   }
 
-  // 2. Category filter tabs (Home & Collection)
+  // 3. Odometer digit-roller animation (reads aria-label like "93%", "68%", "2×")
+  const odometers = Array.from(document.querySelectorAll('[data-framer-name="Odometer"]'));
+  const animateOdometer = (odo) => {
+    const labelEl = odo.querySelector('[aria-label]');
+    if (!labelEl) return;
+    const digits = (labelEl.getAttribute('aria-label') || '').match(/\d/g) || [];
+    const columns = Array.from(odo.querySelectorAll('span[style*="flex-direction:column"], span[style*="flex-direction: column"]'));
+    columns.forEach((col, idx) => {
+      const targetDigit = parseInt(digits[idx] ?? '0', 10);
+      col.style.transition = prefersReducedMotion
+        ? 'none'
+        : `transform ${0.9 + idx * 0.15}s cubic-bezier(0.22, 1, 0.36, 1)`;
+      col.style.transform = `translateY(-${targetDigit}em)`;
+    });
+  };
+
+  if (odometers.length) {
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      odometers.forEach(animateOdometer);
+    } else {
+      const odoObserver = new IntersectionObserver(
+        (entries, obs) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              animateOdometer(entry.target);
+              obs.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.2 }
+      );
+      odometers.forEach((el) => odoObserver.observe(el));
+    }
+  }
+
+  // 4. Scroll-driven Hero Zoom Reveal + Manifesto word-by-word color reveal
+  const heroZoom = document.querySelector('[data-framer-name="Hero image — Scroll Zoom Reveal"] .framer-1haje66');
+  const manifesto = document.querySelector('[data-framer-name="Text Reveal"]');
+  const manifestoWords = manifesto
+    ? Array.from(manifesto.querySelectorAll('span[aria-hidden="true"] > span'))
+    : [];
+
+  if (prefersReducedMotion) {
+    manifestoWords.forEach((w) => {
+      w.style.color = 'rgb(26, 20, 15)';
+    });
+    if (heroZoom) heroZoom.style.transform = 'scale(1)';
+  } else if (heroZoom || manifestoWords.length) {
+    let ticking = false;
+    const updateOnScroll = () => {
+      ticking = false;
+      const vh = window.innerHeight || 800;
+
+      if (heroZoom) {
+        const rect = heroZoom.getBoundingClientRect();
+        const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 1.1)));
+        const scale = 1.08 - progress * 0.08;
+        heroZoom.style.transform = `scale(${scale.toFixed(4)})`;
+      }
+
+      if (manifesto && manifestoWords.length) {
+        const rect = manifesto.getBoundingClientRect();
+        const start = vh * 0.85;
+        const end = vh * 0.25;
+        const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end + rect.height * 0.5)));
+        const activeCount = Math.floor(progress * manifestoWords.length);
+        manifestoWords.forEach((w, idx) => {
+          w.style.color = idx <= activeCount ? 'rgb(26, 20, 15)' : 'rgba(181, 177, 170, 1)';
+        });
+      }
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateOnScroll);
+      }
+    }, { passive: true });
+    updateOnScroll();
+  }
+
+  // 5. Category filter tabs (Home & Collection)
   const filterGroups = document.querySelectorAll('[data-framer-name="Filter tabs"]');
   filterGroups.forEach((group) => {
     const section = group.closest('section') || document;
@@ -66,7 +200,7 @@
     });
   });
 
-  // 3. Search modal using native <dialog closedby="any"> + light-dismiss fallback
+  // 6. Search modal using native <dialog closedby="any"> + light-dismiss fallback
   const searchBtns = document.querySelectorAll('button[aria-label="Search"], button[aria-label="Buscar"]');
   if (searchBtns.length) {
     const pages = [
@@ -77,7 +211,7 @@
       { title: 'Notas del Taller — Mañanas lentas', url: 'A%20slower%20morning_%20notes%20from%20our%20founder%20%E2%80%94%20Ondine%20Journal.html', keywords: 'notas fundadora proceso lento' },
       { title: 'Fibras y Materiales — Índice textil', url: 'Ingredient%20index%20%E2%80%94%20Ondine.html', keywords: 'fibras materiales alpaca algodon lana tintes' },
       { title: 'Reseñas — Voces de quienes visten Morada', url: 'Reviews%20%E2%80%94%20Ondine.html', keywords: 'resenas testimonios opiniones clientes' },
-      { title: 'Contacto y Talleres — Cuenca, Quito, Guayaquil', url: 'Contact%20%26%20Maisons%20%E2%80%94%20Ondine.html', keywords: 'contacto talleres tiendas cuenca quito guayaquil' }
+      { title: 'Contacto y Talleres — Gualaceo, Cuenca, Quito', url: 'Contact%20%26%20Maisons%20%E2%80%94%20Ondine.html', keywords: 'contacto talleres tiendas cuenca quito gualaceo' }
     ];
 
     const dialog = document.createElement('dialog');
@@ -130,7 +264,7 @@
     });
   }
 
-  // 4. Contact form handling (prevent external Framer endpoint error)
+  // 7. Contact form handling (prevent external Framer endpoint error)
   document.querySelectorAll('form').forEach((form) => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
