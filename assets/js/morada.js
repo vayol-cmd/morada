@@ -207,8 +207,11 @@
   if (searchBtns.length) {
     const pages = [
       { title: 'Inicio — Morada', url: `${rootPrefix}index.html`, keywords: 'inicio home morada gualaceo tejido' },
-      { title: 'Tienda — Prendas tejidas a mano', url: `${rootPrefix}tienda/`, keywords: 'coleccion tienda sueter chalecos chompas accesorios prendas' },
-      { title: 'Personalizar Prenda — Suéter Andino', url: `${rootPrefix}producto/`, keywords: 'producto personalizar color talla mangas cuello sueter' },
+      { title: 'Tienda — Todas las prendas', url: `${rootPrefix}tienda/`, keywords: 'coleccion tienda prendas' },
+      { title: 'Suéter Andino — Personalizar', url: `${rootPrefix}sueteres/`, keywords: 'sueter sueteres personalizar color talla mangas cuello' },
+      { title: 'Chaleco Páramo — Personalizar', url: `${rootPrefix}chalecos/`, keywords: 'chaleco chalecos personalizar color talla cuello' },
+      { title: 'Chompa Solsticio — Personalizar', url: `${rootPrefix}chompas/`, keywords: 'chompa chompas personalizar color talla mangas cuello' },
+      { title: 'Accesorios Niebla — Personalizar', url: `${rootPrefix}accesorios/`, keywords: 'accesorios bufanda gorro personalizar color textura' },
       { title: 'Nuestra Historia — Gualaceo y Diseño', url: `${rootPrefix}nosotros/`, keywords: 'historia nosotros artesanas ecuador gualaceo' },
       { title: 'El Proceso — Diario de Taller', url: `${rootPrefix}el-proceso/`, keywords: 'proceso diario journal taller oficio' },
       { title: 'Notas del Taller — Mañanas lentas', url: `${rootPrefix}diario/`, keywords: 'notas fundadora proceso lento' },
@@ -267,19 +270,20 @@
     });
   }
 
-  // 7. Interactive Garment Customizer on Product Page
+  // 7. Interactive Garment Customizer on Product Pages (no Prenda selector; inferred from page)
   const pillsContainer = document.querySelector('[data-framer-name="Pills"]');
   if (pillsContainer) {
     const sizeWrapper = pillsContainer.parentElement;
     const enquiryLink = document.querySelector('[data-framer-name="Enquiry actions"] a');
+    const productType = (document.body.dataset.moradaProduct || document.title.split('—')[0] || 'Prenda').trim();
+    const isVest = /chaleco/i.test(productType);
+    const isAccessory = /accesorio|bufanda|gorro/i.test(productType);
 
-    const state = {
-      prenda: 'Suéter',
-      talla: 'M',
-      color: 'Morado Andino',
-      mangas: 'Larga',
-      cuello: 'Redondo',
-    };
+    const state = isAccessory
+      ? { talla: 'Única', color: 'Morado Andino', textura: 'Punto grueso' }
+      : isVest
+        ? { talla: 'M', color: 'Morado Andino', cuello: 'En V' }
+        : { talla: 'M', color: 'Morado Andino', mangas: 'Larga', cuello: 'Redondo' };
 
     const colors = [
       { name: 'Morado Andino', hex: '#5c3d6e' },
@@ -329,7 +333,6 @@
 
         btn.addEventListener('click', () => {
           state[key] = val;
-          if (key === 'prenda' && val === 'Chaleco') state.mangas = 'Sin mangas';
           updateAll();
         });
 
@@ -344,13 +347,28 @@
     const summary = document.createElement('p');
     summary.style.cssText = 'margin:4px 0 0;font-size:13px;color:#4a453f;line-height:1.45;';
 
-    const gPrenda = makeGroup('Prenda', ['Suéter', 'Chaleco', 'Chompa', 'Accesorio'], 'prenda');
-    const gTalla = makeGroup('Talla', ['XS', 'S', 'M', 'L', 'XL', 'A medida'], 'talla');
-    const gColor = makeGroup('Color', colors, 'color', true);
-    const gMangas = makeGroup('Mangas', ['Larga', 'Tres cuartos', 'Amplia / Globo', 'Sin mangas'], 'mangas');
-    const gCuello = makeGroup('Cuello', ['Redondo', 'En V', 'Alto / Tortuga', 'Solapa'], 'cuello');
+    if (isAccessory) {
+      customizer.append(
+        makeGroup('Formato', ['Estándar', 'Oversize / Largo', 'A medida'], 'talla'),
+        makeGroup('Color', colors, 'color', true),
+        makeGroup('Textura', ['Punto grueso', 'Punto acanalado', 'Tejido liso'], 'textura')
+      );
+    } else if (isVest) {
+      customizer.append(
+        makeGroup('Talla', ['XS', 'S', 'M', 'L', 'XL', 'A medida'], 'talla'),
+        makeGroup('Color', colors, 'color', true),
+        makeGroup('Cuello', ['En V', 'Redondo', 'Alto / Tortuga', 'Solapa'], 'cuello')
+      );
+    } else {
+      customizer.append(
+        makeGroup('Talla', ['XS', 'S', 'M', 'L', 'XL', 'A medida'], 'talla'),
+        makeGroup('Color', colors, 'color', true),
+        makeGroup('Mangas', ['Larga', 'Tres cuartos', 'Amplia / Globo'], 'mangas'),
+        makeGroup('Cuello', ['Redondo', 'En V', 'Alto / Tortuga', 'Solapa'], 'cuello')
+      );
+    }
 
-    customizer.append(gPrenda, gTalla, gColor, gMangas, gCuello, summary);
+    customizer.appendChild(summary);
 
     // Hide original static size label/pills and insert customizer
     const prevLabel = pillsContainer.previousElementSibling;
@@ -360,7 +378,8 @@
 
     const updateAll = () => {
       customizer.querySelectorAll('button').forEach((b) => b._sync && b._sync());
-      const desc = `${state.prenda} · Talla ${state.talla} · Color ${state.color} · Mangas: ${state.mangas} · Cuello: ${state.cuello}`;
+      const parts = Object.entries(state).map(([k, v]) => `${k.charAt(0).toUpperCase() + k.slice(1)}: ${v}`);
+      const desc = `${productType} · ${parts.join(' · ')}`;
       summary.textContent = `Tu personalización: ${desc}`;
       if (enquiryLink) {
         enquiryLink.href = `${rootPrefix}contacto/?prenda=${encodeURIComponent(desc)}#enquiry`;
