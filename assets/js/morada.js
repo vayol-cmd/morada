@@ -158,7 +158,29 @@
       [data-framer-name="Benefits"] {
         display: flex !important;
         flex-direction: column !important;
-        gap: 16px !important;
+        gap: 0 !important;
+        width: 100% !important;
+      }
+      [data-framer-name="Benefit"] {
+        display: flex !important;
+        flex-flow: row wrap !important;
+        align-items: baseline !important;
+        gap: 6px 12px !important;
+        padding: 16px 0 !important;
+        width: 100% !important;
+      }
+      [data-framer-name="Benefit"] > div:nth-child(1) {
+        flex: 0 0 auto !important;
+        width: auto !important;
+      }
+      [data-framer-name="Benefit"] > div:nth-child(2) {
+        flex: 1 1 auto !important;
+        width: auto !important;
+      }
+      [data-framer-name="Benefit"] > div:nth-child(3) {
+        flex: 1 0 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
       }
       [data-framer-name="Text Reveal"] p {
         font-size: clamp(23px, 6vw, 29px) !important;
