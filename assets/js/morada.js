@@ -89,13 +89,13 @@
     revealTargets.forEach((el) => observer.observe(el));
   }
 
-  // 3. Odometer digit-roller animation (reads aria-label like "93%", "68%", "2×")
-  const odometers = Array.from(document.querySelectorAll('[data-framer-name="Odometer"]'));
-  const animateOdometer = (odo) => {
-    const labelEl = odo.querySelector('[aria-label]');
-    if (!labelEl) return;
+  // 3. Odometer digit-roller animation (reads aria-label like "93%", "68%", "2×", "2021", "500+", "5")
+  const odometers = Array.from(document.querySelectorAll('[aria-label]')).filter((el) =>
+    el.querySelector('span[style*="flex-direction:column"], span[style*="flex-direction: column"]')
+  );
+  const animateOdometer = (labelEl) => {
     const digits = (labelEl.getAttribute('aria-label') || '').match(/\d/g) || [];
-    const columns = Array.from(odo.querySelectorAll('span[style*="flex-direction:column"], span[style*="flex-direction: column"]'));
+    const columns = Array.from(labelEl.querySelectorAll('span[style*="flex-direction:column"], span[style*="flex-direction: column"]'));
     columns.forEach((col, idx) => {
       const targetDigit = parseInt(digits[idx] ?? '0', 10);
       col.style.transition = prefersReducedMotion
