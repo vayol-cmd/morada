@@ -5,9 +5,14 @@
   const scriptEl = document.querySelector('script[src*="assets/js/morada.js"]');
   const rootPrefix = scriptEl && scriptEl.getAttribute('src').startsWith('../') ? '../' : '';
 
-  // Inject interactive hover & transition CSS (Discover pill + photo zoom + smooth word reveal)
+  // Inject interactive hover, transition & mobile responsive CSS
   const style = document.createElement('style');
+  style.id = 'morada-responsive-styles';
   style.textContent = `
+    html, body {
+      overflow-x: clip;
+      max-width: 100%;
+    }
     a[data-framer-name="Default"] [data-framer-name="Photo"] img,
     .framer-jtaJE [data-framer-name="Photo"] img {
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
@@ -29,6 +34,105 @@
     [data-framer-name="Text Reveal"] span[aria-hidden="true"] > span {
       transition: color 0.35s ease;
     }
+
+    /* Mobile navbar (shown <= 809.98px) */
+    #morada-mobile-nav {
+      display: none;
+    }
+    @media (max-width: 809.98px) {
+      /* Un-hide SSR desktop-only blocks that had no mobile SSR duplicate */
+      .ssr-variant.hidden-bmbaiy,
+      .ssr-variant.hidden-1p70bhz,
+      [data-framer-name="Text Reveal"] .ssr-variant,
+      [data-framer-name="Benefits"].hidden-bmbaiy,
+      [data-framer-name="Chips"].hidden-bmbaiy {
+        display: block !important;
+      }
+      [data-framer-name="Products grid"],
+      .framer-128zq46 {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 28px !important;
+        width: 100% !important;
+      }
+      [data-framer-name="Counters"] {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 28px !important;
+        align-items: flex-start !important;
+      }
+      [data-framer-name="Benefits"] {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 16px !important;
+      }
+      [data-framer-name="Text Reveal"] p {
+        font-size: clamp(26px, 6.8vw, 38px) !important;
+        line-height: 1.24 !important;
+      }
+      [data-framer-name="Hero"] h1,
+      [data-framer-name="Hero"] .framer-1617iy4 p {
+        font-size: clamp(44px, 12.5vw, 68px) !important;
+        line-height: 1.02 !important;
+      }
+      [data-framer-name="Hero"] {
+        padding-top: 92px !important;
+      }
+      /* Scale down oversized odometer numbers on mobile */
+      [aria-label] > span[aria-hidden="true"] {
+        font-size: clamp(54px, 17vw, 96px) !important;
+      }
+      /* Stack 2-column rows on mobile */
+      [data-framer-name="Row"],
+      [data-framer-name="Stats"] {
+        flex-direction: column !important;
+        gap: 24px !important;
+      }
+      [data-framer-name="Sticky image"] {
+        position: relative !important;
+        top: 0 !important;
+        width: 100% !important;
+        max-height: 440px !important;
+      }
+      /* Mobile floating glass nav */
+      #morada-mobile-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: fixed;
+        top: 12px;
+        left: 16px;
+        right: 16px;
+        z-index: 9999;
+        padding: 10px 14px 10px 18px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: 0 10px 24px rgba(26, 20, 15, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+        font-family: "Hanken Grotesk", sans-serif;
+      }
+      #morada-mobile-nav .morada-m-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      #morada-mobile-nav button {
+        width: 38px;
+        height: 38px;
+        border-radius: 999px;
+        border: 1px solid rgba(26, 20, 15, 0.1);
+        background: rgba(255, 255, 255, 0.6);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: #1a140f;
+        padding: 0;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       a[data-framer-name="Default"] [data-framer-name="Photo"] img,
       .framer-jtaJE [data-framer-name="Photo"] img,
@@ -39,6 +143,78 @@
     }
   `;
   document.head.appendChild(style);
+
+  // 0. Mobile Hamburger Navbar + Drawer (<dialog closedby="any">)
+  const desktopLogo = document.querySelector('header img');
+  const logoSrc = desktopLogo ? desktopLogo.getAttribute('src') : `${rootPrefix}assets/MORADA%20antiguas/logos/morada-isotipo-m-negro.webp`;
+
+  const mobileNav = document.createElement('nav');
+  mobileNav.id = 'morada-mobile-nav';
+  mobileNav.setAttribute('aria-label', 'Navegación móvil');
+  mobileNav.innerHTML = `
+    <a href="${rootPrefix}index.html" style="display:inline-flex;align-items:center;text-decoration:none;">
+      <img src="${logoSrc}" alt="Morada" style="height:22px;width:auto;object-fit:contain;display:block;">
+    </a>
+    <div class="morada-m-actions">
+      <button type="button" id="morada-m-search" aria-label="Buscar">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      </button>
+      <button type="button" id="morada-m-menu" aria-label="Abrir menú" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+    </div>
+  `;
+  document.body.prepend(mobileNav);
+
+  const drawer = document.createElement('dialog');
+  drawer.id = 'morada-mobile-drawer';
+  drawer.setAttribute('closedby', 'any');
+  drawer.setAttribute('aria-label', 'Menú de navegación');
+  drawer.style.cssText = 'margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(86vw, 340px);border:none;border-left:1px solid rgba(26,20,15,0.1);padding:24px;background:#faf8f5;color:#1a140f;font-family:"Hanken Grotesk",sans-serif;box-shadow:-16px 0 48px rgba(26,20,15,0.16);box-sizing:border-box;';
+  drawer.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;">
+      <img src="${logoSrc}" alt="Morada" style="height:22px;width:auto;object-fit:contain;">
+      <button type="button" id="morada-drawer-close" aria-label="Cerrar menú" style="width:38px;height:38px;border-radius:999px;border:1px solid rgba(26,20,15,0.14);background:#fff;font-size:20px;cursor:pointer;color:#1a140f;display:inline-flex;align-items:center;justify-content:center;">×</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <a href="${rootPrefix}index.html" style="padding:12px 4px;font-size:18px;text-decoration:none;color:#1a140f;border-bottom:1px solid rgba(26,20,15,0.08);">Inicio</a>
+      <a href="${rootPrefix}tienda/" style="padding:12px 4px;font-size:18px;text-decoration:none;color:#1a140f;border-bottom:1px solid rgba(26,20,15,0.08);">Tienda</a>
+      <div style="padding:10px 4px 12px;border-bottom:1px solid rgba(26,20,15,0.08);display:flex;flex-direction:column;gap:8px;">
+        <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#7a746c;">Prendas personalizables</span>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a href="${rootPrefix}sueteres/" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);font-size:13px;text-decoration:none;color:#1a140f;">Suéteres</a>
+          <a href="${rootPrefix}chalecos/" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);font-size:13px;text-decoration:none;color:#1a140f;">Chalecos</a>
+          <a href="${rootPrefix}chompas/" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);font-size:13px;text-decoration:none;color:#1a140f;">Chompas</a>
+          <a href="${rootPrefix}accesorios/" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);font-size:13px;text-decoration:none;color:#1a140f;">Accesorios</a>
+        </div>
+      </div>
+      <a href="${rootPrefix}nosotros/" style="padding:12px 4px;font-size:18px;text-decoration:none;color:#1a140f;border-bottom:1px solid rgba(26,20,15,0.08);">Nosotros</a>
+      <a href="${rootPrefix}el-proceso/" style="padding:12px 4px;font-size:18px;text-decoration:none;color:#1a140f;border-bottom:1px solid rgba(26,20,15,0.08);">El proceso</a>
+      <a href="${rootPrefix}fibras/" style="padding:12px 4px;font-size:18px;text-decoration:none;color:#1a140f;border-bottom:1px solid rgba(26,20,15,0.08);">Fibras y materiales</a>
+      <a href="${rootPrefix}resenas/" style="padding:12px 4px;font-size:18px;text-decoration:none;color:#1a140f;border-bottom:1px solid rgba(26,20,15,0.08);">Reseñas</a>
+      <a href="${rootPrefix}contacto/" style="margin-top:16px;padding:14px 20px;border-radius:999px;background:#1a140f;color:#faf8f5;text-align:center;font-size:15px;font-weight:500;text-decoration:none;">Contacto · Gualaceo</a>
+    </div>
+    <p style="margin-top:24px;font-size:12px;color:#7a746c;line-height:1.5;">100% lana de oveja con teñidos artesanales · Taller en Gualaceo, Ecuador · Envíos internacionales</p>
+  `;
+  document.body.appendChild(drawer);
+
+  const menuBtn = mobileNav.querySelector('#morada-m-menu');
+  const drawerClose = drawer.querySelector('#morada-drawer-close');
+  menuBtn.addEventListener('click', () => {
+    menuBtn.setAttribute('aria-expanded', 'true');
+    drawer.showModal();
+  });
+  drawerClose.addEventListener('click', () => drawer.close());
+  drawer.addEventListener('close', () => menuBtn.setAttribute('aria-expanded', 'false'));
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    drawer.addEventListener('click', (event) => {
+      if (event.target !== drawer) return;
+      const rect = drawer.getBoundingClientRect();
+      const inside = rect.top <= event.clientY && event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX && event.clientX <= rect.left + rect.width;
+      if (!inside) drawer.close();
+    });
+  }
 
   // 1. Hero word-by-word entrance animation
   const heroWords = Array.from(document.querySelectorAll('.framer-665qfn span, .framer-1617iy4 span'));
