@@ -9,9 +9,58 @@
   const style = document.createElement('style');
   style.id = 'morada-responsive-styles';
   style.textContent = `
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
     html, body {
       overflow-x: clip;
       max-width: 100%;
+    }
+    /* Tablet & smaller (<= 1199.98px): prevent right-edge clipping */
+    @media (max-width: 1199.98px) {
+      section,
+      [data-framer-name="Inner"],
+      [data-framer-name="Header"],
+      [data-framer-name="Row"] {
+        max-width: 100% !important;
+      }
+      [data-framer-name="Header"] {
+        flex-wrap: wrap !important;
+        gap: 12px !important;
+      }
+      [data-framer-name="Header"] p {
+        white-space: normal !important;
+      }
+      header[data-framer-name="Nav Wrap"] {
+        left: 16px !important;
+        right: 16px !important;
+        width: auto !important;
+        max-width: calc(100vw - 32px) !important;
+      }
+      header[data-framer-name="Nav Wrap"] .framer-1ylwip1-container,
+      nav[data-framer-name="Desktop"] {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      nav[data-framer-name="Desktop"] [data-framer-name="Top Bar"] {
+        padding-inline: 16px !important;
+        gap: 10px !important;
+      }
+      [data-framer-name="Products grid"],
+      [data-framer-name="Masonry"],
+      [data-framer-name="Articles"] {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 20px !important;
+        width: 100% !important;
+      }
+      [data-framer-name="Card item"],
+      [data-framer-name="Tile"],
+      [data-framer-name="Article"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+      }
     }
     a[data-framer-name="Default"] [data-framer-name="Photo"] img,
     .framer-jtaJE [data-framer-name="Photo"] img {
@@ -49,10 +98,34 @@
         display: block !important;
       }
       [data-framer-name="Products grid"],
+      [data-framer-name="Masonry"],
+      [data-framer-name="Articles"],
       .framer-128zq46 {
         display: grid !important;
-        grid-template-columns: 1fr !important;
-        gap: 28px !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 24px !important;
+        width: 100% !important;
+      }
+      [data-framer-name="Card item"] > div,
+      [data-framer-name="Card item"] a,
+      [data-framer-name="Article"] a,
+      [data-framer-name="Tile"] > div {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      [data-framer-name="Card item"] [data-framer-name="Media"],
+      [data-framer-name="Article"] [data-framer-name="Media"] {
+        width: 100% !important;
+        aspect-ratio: 3 / 4 !important;
+        height: auto !important;
+      }
+      [data-framer-name="Tile"][data-framer-name="Tile"] {
+        height: auto !important;
+        min-height: 0 !important;
+      }
+      [data-framer-name="Image tile"] {
+        aspect-ratio: 4 / 5 !important;
+        height: auto !important;
         width: 100% !important;
       }
       [data-framer-name="Counters"] {
@@ -67,8 +140,8 @@
         gap: 16px !important;
       }
       [data-framer-name="Text Reveal"] p {
-        font-size: clamp(26px, 6.8vw, 38px) !important;
-        line-height: 1.24 !important;
+        font-size: clamp(22px, 5.8vw, 34px) !important;
+        line-height: 1.25 !important;
       }
       [data-framer-name="Hero"] h1,
       [data-framer-name="Hero"] .framer-1617iy4 p {
