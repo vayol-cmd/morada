@@ -217,7 +217,7 @@
       { title: 'Notas del Taller — Mañanas lentas', url: `${rootPrefix}diario/`, keywords: 'notas fundadora proceso lento' },
       { title: 'Fibras y Materiales — Índice textil', url: `${rootPrefix}fibras/`, keywords: 'fibras materiales alpaca algodon lana tintes' },
       { title: 'Reseñas — Voces de quienes visten Morada', url: `${rootPrefix}resenas/`, keywords: 'resenas testimonios opiniones clientes' },
-      { title: 'Contacto y Talleres — Gualaceo, Cuenca, Quito', url: `${rootPrefix}contacto/`, keywords: 'contacto talleres tiendas cuenca quito gualaceo' }
+      { title: 'Contacto — Taller en Gualaceo y Envíos Internacionales', url: `${rootPrefix}contacto/`, keywords: 'contacto taller gualaceo envios internacionales ecuador' }
     ];
 
     const dialog = document.createElement('dialog');
