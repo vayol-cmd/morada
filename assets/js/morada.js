@@ -178,8 +178,10 @@
         width: 100% !important;
         max-width: 100% !important;
       }
-      /* Scale down oversized odometer numbers on mobile */
-      [aria-label] > span[aria-hidden="true"] {
+      /* Scale down oversized odometer numbers on mobile (only inside Counter/Odometer, not Text Reveal) */
+      [data-framer-name="Counter"] [aria-label] > span[aria-hidden="true"],
+      [data-framer-name="Odometer"] [aria-label] > span[aria-hidden="true"],
+      [data-framer-name="Counters"] [aria-label] > span[aria-hidden="true"] {
         font-size: clamp(54px, 17vw, 96px) !important;
       }
       /* Stack 2-column rows on mobile */
