@@ -619,14 +619,17 @@
   document.querySelectorAll('form').forEach((form) => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      const textarea = form.querySelector('textarea');
+      const textVal = textarea ? textarea.value.trim() : '';
       let msg = form.querySelector('.morada-form-status');
       if (!msg) {
         msg = document.createElement('p');
         msg.className = 'morada-form-status';
-        msg.style.cssText = 'margin-top:12px;font-size:14px;color:#2e5a36;font-family:"Hanken Grotesk",sans-serif;';
+        msg.style.cssText = 'margin-top:12px;font-size:14px;color:#2e5a36;font-family:"Hanken Grotesk",sans-serif;line-height:1.5;';
         form.appendChild(msg);
       }
-      msg.textContent = '¡Gracias por escribirnos! Hemos recibido tu mensaje y te responderemos pronto.';
+      const waUrl = `https://wa.me/593987053759?text=${encodeURIComponent(textVal || 'Hola Morada, quisiera más información sobre sus prendas tejidas a mano.')}`;
+      msg.innerHTML = `¡Gracias por escribirnos! También puedes enviarnos tu consulta directo por <a href="${waUrl}" target="_blank" rel="noopener" style="color:#1a140f;text-decoration:underline;font-weight:500;">WhatsApp (0987053759)</a> o escribirnos a <a href="mailto:caridadcarrionvidal@gmail.com" style="color:#1a140f;text-decoration:underline;">caridadcarrionvidal@gmail.com</a>.`;
       form.reset();
     });
   });
