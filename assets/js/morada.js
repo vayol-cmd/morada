@@ -110,9 +110,10 @@
         max-width: 100% !important;
       }
       [data-framer-name="Manifesto — Text Reveal"] [data-framer-name="Text Reveal"] p,
+      [data-framer-name="Text Reveal"] p,
       [data-framer-name="Text Reveal"] p[style] {
-        font-size: clamp(22px, 5.5vw, 32px) !important;
-        line-height: 1.28 !important;
+        font-size: clamp(18px, 4.6vw, 24px) !important;
+        line-height: 1.35 !important;
         width: 100% !important;
         max-width: 100% !important;
         overflow-wrap: break-word !important;
@@ -160,8 +161,8 @@
         gap: 16px !important;
       }
       [data-framer-name="Text Reveal"] p {
-        font-size: clamp(22px, 5.8vw, 34px) !important;
-        line-height: 1.25 !important;
+        font-size: clamp(18px, 4.6vw, 24px) !important;
+        line-height: 1.35 !important;
       }
       [data-framer-name="Hero"] h1,
       [data-framer-name="Hero"] .framer-1617iy4 p {
@@ -402,6 +403,20 @@
   // 4. Scroll-driven Hero Zoom Reveal + Manifesto word-by-word color reveal
   const heroZoom = document.querySelector('[data-framer-name="Hero image — Scroll Zoom Reveal"] .framer-1haje66');
   const manifesto = document.querySelector('[data-framer-name="Text Reveal"]');
+  const manifestoP = manifesto ? manifesto.querySelector('p') : null;
+  if (manifestoP) {
+    const syncManifestoSize = () => {
+      if (window.innerWidth <= 809.98) {
+        manifestoP.style.setProperty('font-size', 'clamp(18px, 4.6vw, 24px)', 'important');
+        manifestoP.style.setProperty('line-height', '1.35', 'important');
+      } else {
+        manifestoP.style.fontSize = '56px';
+        manifestoP.style.lineHeight = '1.18em';
+      }
+    };
+    syncManifestoSize();
+    window.addEventListener('resize', syncManifestoSize, { passive: true });
+  }
   const manifestoWords = manifesto
     ? Array.from(manifesto.querySelectorAll('span[aria-hidden="true"] > span'))
     : [];
