@@ -398,6 +398,48 @@
     }
   }
 
+  // 9. Interactive Before/After Comparison Slider ("Desliza para comparar")
+  document.querySelectorAll('img[style*="clip-path"]').forEach((topImg) => {
+    const container = topImg.parentElement;
+    if (!container || container.dataset.moradaCompareInit) return;
+    container.dataset.moradaCompareInit = '1';
+    container.style.cursor = 'ew-resize';
+    container.style.touchAction = 'pan-y';
+
+    const divider = Array.from(container.children).find(
+      (el) => el.tagName === 'DIV' && (el.style.width === '1px' || el.style.left === '50%') && !el.querySelector('svg')
+    );
+    const handle = Array.from(container.children).find(
+      (el) => el.tagName === 'DIV' && el.querySelector('svg')
+    );
+
+    const setSplit = (clientX) => {
+      const rect = container.getBoundingClientRect();
+      if (!rect.width) return;
+      const pct = Math.min(98, Math.max(2, ((clientX - rect.left) / rect.width) * 100));
+      topImg.style.clipPath = `inset(0 0 0 ${pct.toFixed(2)}%)`;
+      if (divider) divider.style.left = `${pct.toFixed(2)}%`;
+      if (handle) handle.style.left = `${pct.toFixed(2)}%`;
+    };
+
+    let dragging = false;
+    container.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      container.setPointerCapture?.(e.pointerId);
+      setSplit(e.clientX);
+    });
+    container.addEventListener('pointermove', (e) => {
+      if (dragging) setSplit(e.clientX);
+    });
+    const stopDrag = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      container.releasePointerCapture?.(e.pointerId);
+    };
+    container.addEventListener('pointerup', stopDrag);
+    container.addEventListener('pointercancel', stopDrag);
+  });
+
   document.querySelectorAll('form').forEach((form) => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
