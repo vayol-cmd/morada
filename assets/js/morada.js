@@ -215,7 +215,7 @@
       { title: 'Nuestra Historia — Gualaceo y Diseño', url: `${rootPrefix}nosotros/`, keywords: 'historia nosotros artesanas ecuador gualaceo' },
       { title: 'El Proceso — Diario de Taller', url: `${rootPrefix}el-proceso/`, keywords: 'proceso diario journal taller oficio' },
       { title: 'Notas del Taller — Mañanas lentas', url: `${rootPrefix}diario/`, keywords: 'notas fundadora proceso lento' },
-      { title: 'Fibras y Materiales — Índice textil', url: `${rootPrefix}fibras/`, keywords: 'fibras materiales alpaca algodon lana tintes' },
+      { title: 'Fibras y Materiales — Índice textil', url: `${rootPrefix}fibras/`, keywords: 'fibras materiales lana oveja tenidos artesanales fibras' },
       { title: 'Reseñas — Voces de quienes visten Morada', url: `${rootPrefix}resenas/`, keywords: 'resenas testimonios opiniones clientes' },
       { title: 'Contacto — Taller en Gualaceo y Envíos Internacionales', url: `${rootPrefix}contacto/`, keywords: 'contacto taller gualaceo envios internacionales ecuador' }
     ];
