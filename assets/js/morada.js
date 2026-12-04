@@ -121,13 +121,60 @@
       [data-framer-name="Announcement"] {
         display: none !important;
       }
-      /* Un-hide SSR desktop-only blocks that had no mobile SSR duplicate */
-      .ssr-variant.hidden-bmbaiy,
-      .ssr-variant.hidden-1p70bhz,
-      [data-framer-name="Text Reveal"] .ssr-variant,
-      [data-framer-name="Benefits"].hidden-bmbaiy,
-      [data-framer-name="Chips"].hidden-bmbaiy {
+      /* Un-hide ALL SSR section/footer variants on mobile (except Nav Wrap & Scroll cue) */
+      section .ssr-variant,
+      footer .ssr-variant,
+      [data-framer-name="Benefits"],
+      [data-framer-name="Chips"] {
         display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      [data-framer-name="Scroll cue"] {
+        display: none !important;
+      }
+      /* Universal H1 / H2 mobile scaling across all 16 pages */
+      h1,
+      [data-framer-name="Hero"] h1,
+      [data-framer-name="Hero"] .framer-1617iy4 p {
+        font-size: clamp(36px, 10vw, 56px) !important;
+        line-height: 1.06 !important;
+        overflow-wrap: break-word !important;
+      }
+      h2 {
+        font-size: clamp(28px, 7.8vw, 42px) !important;
+        line-height: 1.12 !important;
+        overflow-wrap: break-word !important;
+      }
+      /* Stack multi-column containers across Product, Tienda, Contacto, Fibras, Diario, Footer */
+      [data-framer-name="Product"],
+      [data-framer-name="Split"],
+      [data-framer-name="Featured"],
+      [data-framer-name="Maisons"],
+      [data-framer-name="FAQ"],
+      [data-framer-name="Row"],
+      [data-framer-name="Stats"],
+      [data-framer-name="Columns"],
+      footer [data-framer-name="Top"],
+      footer [data-framer-name="Newsletter"] form {
+        flex-direction: column !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 24px !important;
+        width: 100% !important;
+      }
+      footer [data-framer-name="Links"] {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 24px 16px !important;
+        width: 100% !important;
+      }
+      [data-framer-name="Grid"],
+      [data-framer-name="List"] {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 20px !important;
+      }
+      [data-framer-name="Gallery"],
+      [data-framer-name="Gallery"] > div {
         width: 100% !important;
         max-width: 100% !important;
       }
