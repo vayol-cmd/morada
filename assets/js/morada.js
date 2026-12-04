@@ -89,6 +89,21 @@
       display: none;
     }
     @media (max-width: 809.98px) {
+      /* Stack all section Headers vertically on mobile */
+      [data-framer-name="Header"] {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+        width: 100% !important;
+      }
+      [data-framer-name="Header"] > div {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      [data-framer-name="Header"] h2 {
+        font-size: clamp(32px, 8.5vw, 48px) !important;
+        line-height: 1.08 !important;
+      }
       /* Hide desktop navbar and top announcement bar on mobile */
       header[data-framer-name="Nav Wrap"],
       [data-framer-name="Announcement"] {
