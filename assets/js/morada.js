@@ -5,6 +5,18 @@
   const scriptEl = document.querySelector('script[src*="assets/js/morada.js"]');
   const rootPrefix = scriptEl && scriptEl.getAttribute('src').startsWith('../') ? '../' : '';
 
+  // Enforce minimum 14px for body/running text
+  requestAnimationFrame(() => {
+    document.querySelectorAll('p, li, input, textarea').forEach((el) => {
+      if (el.closest('[data-framer-name="Odometer"], [data-framer-name="Counter"]')) return;
+      const cs = window.getComputedStyle(el);
+      const size = parseFloat(cs.fontSize);
+      if (size > 0 && size < 14 && cs.textTransform !== 'uppercase') {
+        el.style.setProperty('font-size', '14px', 'important');
+      }
+    });
+  });
+
   // Inject interactive hover, transition & mobile responsive CSS
   const style = document.createElement('style');
   style.id = 'morada-responsive-styles';
