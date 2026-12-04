@@ -193,14 +193,19 @@
         overflow-wrap: break-word !important;
       }
       [data-framer-name="Products grid"],
+      [data-framer-name="Products A"],
+      [data-framer-name="Products B"],
+      [data-framer-name="Grid"] > div,
       [data-framer-name="Masonry"],
       [data-framer-name="Articles"],
       .framer-128zq46 {
         display: grid !important;
         grid-template-columns: minmax(0, 1fr) !important;
-        gap: 24px !important;
+        gap: 28px !important;
         width: 100% !important;
       }
+      [data-framer-name="Products A"] > div,
+      [data-framer-name="Products B"] > div,
       [data-framer-name="Card item"] > div,
       [data-framer-name="Card item"] a,
       [data-framer-name="Article"] a,
@@ -265,6 +270,7 @@
         font-size: clamp(44px, 12.5vw, 68px) !important;
         line-height: 1.02 !important;
       }
+      [data-framer-root] > section:first-of-type,
       [data-framer-name="Hero"] {
         padding-top: 96px !important;
         padding-inline: 20px !important;
