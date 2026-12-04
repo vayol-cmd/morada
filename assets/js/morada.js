@@ -89,6 +89,11 @@
       display: none;
     }
     @media (max-width: 809.98px) {
+      /* Hide desktop navbar and top announcement bar on mobile */
+      header[data-framer-name="Nav Wrap"],
+      [data-framer-name="Announcement"] {
+        display: none !important;
+      }
       /* Un-hide SSR desktop-only blocks that had no mobile SSR duplicate */
       .ssr-variant.hidden-bmbaiy,
       .ssr-variant.hidden-1p70bhz,
@@ -96,6 +101,21 @@
       [data-framer-name="Benefits"].hidden-bmbaiy,
       [data-framer-name="Chips"].hidden-bmbaiy {
         display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      [data-framer-name="Manifesto — Text Reveal"] [data-framer-name="Text Reveal"],
+      .framer-1x6mop4-container {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      [data-framer-name="Manifesto — Text Reveal"] [data-framer-name="Text Reveal"] p,
+      [data-framer-name="Text Reveal"] p[style] {
+        font-size: clamp(22px, 5.5vw, 32px) !important;
+        line-height: 1.28 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-wrap: break-word !important;
       }
       [data-framer-name="Products grid"],
       [data-framer-name="Masonry"],
@@ -149,7 +169,13 @@
         line-height: 1.02 !important;
       }
       [data-framer-name="Hero"] {
-        padding-top: 92px !important;
+        padding-top: 96px !important;
+        padding-inline: 20px !important;
+      }
+      [data-framer-name="Inner"] {
+        padding-inline: 20px !important;
+        width: 100% !important;
+        max-width: 100% !important;
       }
       /* Scale down oversized odometer numbers on mobile */
       [aria-label] > span[aria-hidden="true"] {
