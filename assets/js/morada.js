@@ -1116,21 +1116,37 @@
         }
       }
 
-      const labelMap = {
-        corte: 'Corte',
-        talla: 'Talla',
-        edicion: 'Edición',
-        bordes: 'Color de bordes',
-        referencia: 'Referencia',
-        colorPrincipal: 'Color principal',
-        colorSecundario: 'Color secundario',
-        pago: 'Forma de pago',
-      };
+      const isEn = (localStorage.getItem('morada_lang') || 'es') === 'en';
+      const labelMap = isEn
+        ? {
+            corte: 'Fit',
+            talla: 'Size',
+            edicion: 'Edition',
+            bordes: 'Trim color',
+            referencia: 'Reference',
+            colorPrincipal: 'Main color',
+            colorSecundario: 'Secondary color',
+            pago: 'Payment plan',
+          }
+        : {
+            corte: 'Corte',
+            talla: 'Talla',
+            edicion: 'Edición',
+            bordes: 'Color de bordes',
+            referencia: 'Referencia',
+            colorPrincipal: 'Color principal',
+            colorSecundario: 'Color secundario',
+            pago: 'Forma de pago',
+          };
       const entries = Object.entries(state);
       const parts = entries.map(([k, v]) => `${labelMap[k] || k}: ${v}`);
-      summary.textContent = `Tu Morada · ${productType} (${currentPriceText}): ${parts.join(' · ')}`;
+      summary.textContent = isEn
+        ? `Your Morada · ${productType} (${currentPriceText}): ${parts.join(' · ')}`
+        : `Tu Morada · ${productType} (${currentPriceText}): ${parts.join(' · ')}`;
 
-      const waMsg = `Hola Morada, quiero construir mi prenda de la colección MUDANZA 2026:\n• Prenda: ${productType}\n• Valor estimado: ${currentPriceText}\n${entries.map(([k, v]) => `• ${labelMap[k] || k}: ${v}`).join('\n')}`;
+      const waMsg = isEn
+        ? `Hello Morada, I would like to build my MUDANZA 2026 piece:\n• Piece: ${productType}\n• Estimated price: ${currentPriceText}\n${entries.map(([k, v]) => `• ${labelMap[k] || k}: ${v}`).join('\n')}`
+        : `Hola Morada, quiero construir mi prenda de la colección MUDANZA 2026:\n• Prenda: ${productType}\n• Valor estimado: ${currentPriceText}\n${entries.map(([k, v]) => `• ${labelMap[k] || k}: ${v}`).join('\n')}`;
       const waHref = `https://wa.me/593987053759?text=${encodeURIComponent(waMsg)}`;
       enquiryLinks.forEach((link) => {
         link.href = waHref;
@@ -1138,6 +1154,7 @@
         link.rel = 'noopener';
       });
     };
+    window.addEventListener('morada:langchange', updateAll);
     updateAll();
   }
 
@@ -1230,4 +1247,245 @@
       form.reset();
     });
   });
+  // 10. Language Switcher (Español / English) for international visitors
+  (() => {
+    const LANG_KEY = 'morada_lang';
+    const urlLang = new URLSearchParams(window.location.search).get('lang');
+    let currentLang = (urlLang === 'en' || urlLang === 'es')
+      ? urlLang
+      : (localStorage.getItem(LANG_KEY) || 'es');
+
+    const langStyle = document.createElement('style');
+    langStyle.textContent = `
+      .morada-lang-select {
+        appearance: none;
+        -webkit-appearance: none;
+        background-color: rgba(255, 255, 255, 0.72);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%231a140f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        border: 1px solid rgba(26, 20, 15, 0.16);
+        border-radius: 999px;
+        padding: 6px 26px 6px 12px;
+        font-family: "Hanken Grotesk", sans-serif;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #1a140f;
+        cursor: pointer;
+        outline: none;
+        line-height: 1.2;
+      }
+      .morada-lang-select:hover, .morada-lang-select:focus {
+        border-color: #1a140f;
+        background-color: #ffffff;
+      }
+      #morada-mobile-nav .morada-lang-select {
+        padding: 5px 22px 5px 9px;
+        font-size: 10px;
+      }
+    `;
+    document.head.appendChild(langStyle);
+
+    const ES_TO_EN = new Map([
+      // Nav & Announcement & Footer
+      ['Inicio', 'Home'],
+      ['Tienda', 'Shop'],
+      ['Nosotros', 'About'],
+      ['El proceso', 'The Process'],
+      ['Contacto', 'Contact'],
+      ['Contacto · WhatsApp', 'Contact · WhatsApp'],
+      ['Marca de Cuenca, Ecuador · Tejido en Gualaceo', 'Cuenca, Ecuador Brand · Hand-knitted in Gualaceo'],
+      ['MUDANZA · Colección 2026 — Por Caridad Carrión', 'MUDANZA · 2026 Collection — By Caridad Carrión'],
+      ['Gualaceo, Ecuador · Envíos internacionales', 'Gualaceo, Ecuador · Worldwide shipping'],
+      ['Política de privacidad', 'Privacy Policy'],
+      ['Términos de servicio', 'Terms of Service'],
+      ['Privacidad', 'Privacy'],
+      ['Términos', 'Terms'],
+      ['Fibras y materiales', 'Fibers & Materials'],
+      ['Reseñas', 'Reviews'],
+      ['Preguntas frecuentes', 'FAQ'],
+      ['Índice de fibras', 'Fiber Index'],
+      ['Tiempos de taller', 'Workshop Lead Times'],
+      ['Descubrir', 'Discover'],
+      ['Ver toda la colección', 'View full collection'],
+      ['Explorar colección', 'Explore collection'],
+
+      // Home & Hero
+      ['El futuro', 'The future'],
+      ['Color, textura y libertad', 'Color, texture and freedom'],
+      ['Piezas esenciales.', 'Essential pieces.'],
+      ['El proceso, en tres tiempos.', 'The process, in three beats.'],
+      ['Fibra pura. Luego diseño.', 'Pure fiber. Then design.'],
+      ['En sus propias palabras.', 'In their own words.'],
+      ['Notas de taller.', 'Workshop notes.'],
+      ['Cartas desde el taller.', 'Letters from the workshop.'],
+      ['Hilar', 'Spinning'],
+      ['Tejer', 'Knitting'],
+      ['Habitar', 'Inhabiting'],
+      ['Suéteres', 'Sweaters'],
+      ['Chalecos', 'Vests'],
+
+      // Tienda & MUDANZA 2026
+      ['Colección Mudanza.', 'Mudanza Collection.'],
+      ['Seis piezas, casa como mudanza.', 'Six pieces, home as a move.'],
+      ['Colección MUDANZA 2026 por Caridad Carrión. Seis piezas oversized tejidas a mano en Gualaceo con 100% lana de oveja, personalizables en nuestra paleta de 25 colores.', 'MUDANZA 2026 Collection by Caridad Carrión. Six oversized pieces hand-knitted in Gualaceo from 100% sheep wool, customizable in our 25-color palette.'],
+      ['Pertenencia / Pasado + Presente + Futuro · Paleta 25 tonos', 'Belonging / Past + Present + Future · 25-shade palette'],
+      ['Doble lado / Dos maneras de habitar · Reversible', 'Double-sided / Two ways to inhabit · Reversible'],
+      ['Peso · Punto de partida / Ritual de paso', 'Weight · Starting point / Rite of passage'],
+      ['Dos direcciones · Reversible Lado A / Lado B', 'Two directions · Reversible Side A / Side B'],
+      ['Fragmentos de una casa · Ediciones únicas D01 y D02', 'Fragments of a home · Unique editions D01 & D02'],
+      ['Siembra / Futuro / Historia propia · Bordes personalizables', 'Sowing / Future / Own story · Customizable trims'],
+      ['Doble lado · Reversible · Paleta 25 tonos', 'Double-sided · Reversible · 25-shade palette'],
+      ['Pertenencia · Personalizable en paleta de color', 'Belonging · Customizable color palette'],
+      ['Siembra y futuro · Bordes personalizables', 'Sowing & future · Customizable trims'],
+      ['Fragmentos de una casa · Ediciones D01 y D02', 'Fragments of a home · Editions D01 & D02'],
+
+      // Protocol & Payments in Tienda
+      ['Protocolo · MUDANZA 2026', 'Protocol · MUDANZA 2026'],
+      ['¿Cómo construir tu Morada?', 'How to build your Morada?'],
+      ['Todas las piezas son oversized y se tejen únicamente bajo pedido en 3 a 4 semanas.', 'All pieces are oversized and hand-knitted strictly made-to-order in 3 to 4 weeks.'],
+      ['Elegir el diseño', 'Choose the design'],
+      ['Elige la prenda en la que quieras habitar: Trenza, Punto inglés, Pata de gallo, Doble lado, Deconstrucción o Levedad.', 'Choose the garment you want to inhabit: Trenza, Punto inglés, Pata de gallo, Doble lado, Deconstrucción, or Levedad.'],
+      ['Elegir los colores', 'Choose the colors'],
+      ['Personaliza desde nuestra paleta de 25 tonos. Morada no trabaja con negro para prendas completas, solo en detalles.', 'Customize from our 25-shade palette. Morada does not use black for full garments, only for small details.'],
+      ['Coordinar medidas', 'Coordinate measurements'],
+      ['Escoge corte Mujer (S 54 · M 57 · L 60 cm) u Hombre (S 60 · M 63 · L 65 cm), o personaliza según tu alto y ancho.', 'Choose Women’s fit (S 54 · M 57 · L 60 cm) or Men’s fit (S 60 · M 63 · L 65 cm), or tailor to your height and width.'],
+      ['Pagos · Bajo pedido', 'Payments · Made to order'],
+      ['Formas y métodos de pago.', 'Payment plans & methods.'],
+      ['Formas de pago', 'Payment plans'],
+      ['Métodos de pago', 'Payment methods'],
+      ['En dos partes: 50% de abono inicial y 50% contra entrega (3 a 4 semanas).', 'Two installments: 50% initial deposit and 50% upon delivery (3 to 4 weeks).'],
+      ['Alcancía: paga a tu ritmo en 8 semanas; tu Morada se empieza a construir al alcanzar el 75%.', 'Layaway (Alcancía): pay at your own pace over 8 weeks; your Morada begins knitting once you reach 75%.'],
+      ['Transferencia bancaria: Banco Pichincha · Cuenta de ahorro transaccional #2204943160 · C.I. 0105334296 · María Caridad Carrión Vidal.', 'Bank transfer: Banco Pichincha · Transactional savings #2204943160 · ID 0105334296 · María Caridad Carrión Vidal.'],
+      ['Tarjeta de crédito: mediante link de Payphone.', 'Credit card: via Payphone payment link.'],
+
+      // Product Pages
+      ['Consultar por esta prenda', 'Inquire about this piece'],
+      ['Composición y origen', 'Composition & origin'],
+      ['Tiempos de elaboración', 'Production lead time'],
+      ['Cuidado de la prenda', 'Garment care'],
+      ['Completa el conjunto.', 'Complete the look.'],
+      ['De la fibra, a tus manos.', 'From fiber, to your hands.'],
+      ['Desliza para comparar', 'Slide to compare'],
+      ['HILADO', 'YARN'],
+      ['PRENDA FINAL', 'FINAL PIECE'],
+      ['reseñas', 'reviews'],
+      ['tejido a mano en Ecuador', 'hand-knitted in Ecuador'],
+      ['horas de oficio artesanal', 'hours of artisan craft'],
+      ['volverían a elegir Morada', 'would choose Morada again'],
+      ['100% lana de oveja ecuatoriana con teñidos artesanales. Tejido a mano en Gualaceo (Azuay) para Morada, marca de Cuenca, Ecuador.', '100% Ecuadorian sheep wool with artisan dyes. Hand-knitted in Gualaceo (Azuay) for Morada, Cuenca, Ecuador.'],
+      ['Trabajamos únicamente bajo pedido. El tiempo de elaboración y entrega es de 3 a 4 semanas: lavado de hilo, entrega a las artesanas, tejido a palillo, doble control de calidad, lavado y secado, etiquetado y traslado Gualaceo/Cuenca.', 'Made strictly to order. Production and delivery take 3 to 4 weeks: yarn washing, hand-off to artisans, hand-knitting, double quality check, washing & drying, labeling, and Gualaceo/Cuenca transport.'],
+      ['Dar la vuelta antes de lavar. Lavar a mano en agua fría o tibia con detergente suave (sin remojo y sin exprimir), y secar a la sombra en superficie plana. No usar secadora.', 'Turn inside out before washing. Hand wash in cold or lukewarm water with mild soap (do not soak or wring), and dry flat in the shade. Do not tumble dry.'],
+
+      // Product Descriptions
+      ['Suéter oversized de la colección MUDANZA 2026: pertenencia, pasado + presente + futuro. Tejido a mano en Gualaceo con 100% lana de oveja. Referencias: T01, T02 y T03 — cada persona puede crear su propia combinación desde la paleta de color.', 'Oversized sweater from the MUDANZA 2026 collection: belonging, past + present + future. Hand-knitted in Gualaceo with 100% sheep wool. References: T01, T02 & T03 — create your own combination from our color palette.'],
+      ['Suéter oversized reversible de la colección MUDANZA 2026: doble lado, dos maneras de habitar. Una misma pieza tejida a mano en Gualaceo con 100% lana de oveja. Referencias: P01, P02, P03 y P04 — personalizable desde nuestra paleta de 25 colores.', 'Reversible oversized sweater from the MUDANZA 2026 collection: double-sided, two ways to inhabit. Hand-knitted in Gualaceo with 100% sheep wool. References: P01–P04 — customizable from our 25-color palette.'],
+      ['Suéter oversized de la colección MUDANZA 2026: peso, punto de partida y ritual de paso. Tejido a mano en Gualaceo con 100% lana de oveja. Referencias: PG01, PD02 y PG03 — personalizable desde nuestra paleta de 25 colores.', 'Oversized sweater from the MUDANZA 2026 collection: weight, starting point, and rite of passage. Hand-knitted in Gualaceo with 100% sheep wool. References: PG01, PD02 & PG03 — customizable from our 25-color palette.'],
+      ['Chaleco oversized reversible de la colección MUDANZA 2026: dos direcciones, una misma pieza y dos maneras de habitar (Lado A / Lado B). Referencias: DD01, DD02 y DD03 — personalizable desde nuestra paleta de 25 colores.', 'Reversible oversized vest from the MUDANZA 2026 collection: two directions, one piece, two ways to inhabit (Side A / Side B). References: DD01, DD02 & DD03 — customizable from our 25-color palette.'],
+      ['La pieza más conceptual de la colección MUDANZA 2026: fragmentos de una casa. Chaleco oversized tejido a mano en Gualaceo con 100% lana de oveja. Únicos colores disponibles: ediciones D01 y D02.', 'The most conceptual piece of MUDANZA 2026: fragments of a home. Oversized vest hand-knitted in Gualaceo with 100% sheep wool. Available exclusively in editions D01 and D02.'],
+      ['Suéter oversized de la colección MUDANZA 2026: siembra, futuro e historia propia. Después del peso y todo el proceso de cambio, queda espacio para comenzar de nuevo. En esta pieza (Ref. L01) lo único que cambia de color son los bordes.', 'Oversized sweater from the MUDANZA 2026 collection: sowing, future, and your own story. After the weight and change comes space to begin anew. In this piece (Ref. L01), only the trim colors are customized.'],
+
+      // El Proceso 8 steps
+      ['Proceso de una Morada', 'Process of a Morada'],
+      ['Cada pieza atraviesa distintas manos, tiempos y lugares antes de llegar a su nueva casa. En MORADA trabajamos únicamente bajo pedido: el tiempo de entrega de una prenda es de 3 a 4 semanas, tejida a palillo y con diferentes técnicas hechas a mano.', 'Each piece passes through different hands, times, and places before reaching its new home. At MORADA we work strictly made-to-order: delivery takes 3 to 4 weeks, hand-knitted with traditional techniques.'],
+      ['Lavado de hilo', 'Yarn washing'],
+      ['Entregar materia prima a las artesanas', 'Delivering raw wool to artisans'],
+      ['Elaboración de la prenda', 'Hand-knitting the garment'],
+      ['Primer control de calidad', 'First quality check'],
+      ['Lavado y secado de la prenda', 'Garment washing & drying'],
+      ['Etiquetado', 'Labeling'],
+      ['Traslado Gualaceo / Cuenca', 'Gualaceo / Cuenca transport'],
+      ['Control de calidad final, empaque y envío', 'Final quality check, packing & shipping'],
+
+      // Customizer labels
+      ['Corte base', 'Base fit'],
+      ['Talla (Oversized)', 'Size (Oversized)'],
+      ['Forma de pago', 'Payment plan'],
+      ['Referencia / Inspiración', 'Reference / Inspiration'],
+      ['Color principal (Paleta 2026)', 'Main color (2026 Palette)'],
+      ['Color secundario / detalle', 'Secondary / trim color'],
+      ['Color de bordes (Base Beige origen 101)', 'Trim color (Beige origen 101 base)'],
+      ['Únicos colores disponibles', 'Only available editions'],
+      ['Cuadro de medidas base (ancho de espalda)', 'Base size chart (back width)'],
+      ['Nota: Las prendas son oversized. Morada no trabaja con el negro para prendas completas, únicamente para detalles.', 'Note: Garments are oversized. Morada does not use black for full pieces, only for small details.'],
+      ['Nota: Las prendas son oversized. En esta pieza lo único que cambia de color son los bordes.', 'Note: Garments are oversized. In this piece, only the trim colors change.'],
+      ['Nota: Las prendas son oversized. Pieza de edición única disponible exclusivamente en D01 y D02.', 'Note: Garments are oversized. Unique edition available exclusively in D01 and D02.'],
+      ['Cada prenda permite personalizar medidas según tu alto y ancho.', 'Every piece can be custom-sized to your height and width.'],
+
+      // Contacto
+      ['Escríbenos, cotiza por WhatsApp.', 'Write to us, quote via WhatsApp.'],
+      ['Nuestros Taller y Envíos.', 'Our Workshop & Shipping.'],
+      ['Envíos nacionales', 'Domestic shipping'],
+      ['Envíos internacionales', 'International shipping'],
+      ['Preguntas, respondidas.', 'Questions, answered.'],
+    ]);
+
+    const originals = new WeakMap();
+    const textTargetsSelector = 'h1, h2, h3, h4, h5, p, a, span, button, label, th, td, strong';
+
+    const applyLang = (lang) => {
+      currentLang = lang;
+      localStorage.setItem(LANG_KEY, lang);
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('.morada-lang-select').forEach((sel) => {
+        sel.value = lang;
+      });
+
+      document.querySelectorAll(textTargetsSelector).forEach((el) => {
+        if (el.closest('.morada-lang-select')) return;
+        // Only translate leaf-ish text containers or elements without child elements (except simple inline formatting)
+        const hasBlockChild = Array.from(el.children).some((c) => !['EM', 'STRONG', 'BR', 'SPAN'].includes(c.tagName));
+        if (hasBlockChild) return;
+
+        if (!originals.has(el)) {
+          originals.set(el, el.innerHTML);
+        }
+        const origHTML = originals.get(el);
+        const plain = el.textContent.replace(/\s+/g, ' ').trim();
+
+        if (lang === 'en') {
+          if (ES_TO_EN.has(plain)) {
+            const translated = ES_TO_EN.get(plain);
+            // Preserve simple <em> wrapper if the whole element had one
+            if (el.tagName === 'H1' && el.querySelector('em') && !el.textContent.includes(' ')) {
+              el.innerHTML = `<span><em class="framer-text" style="font-style:italic">${translated}</em></span>`;
+            } else {
+              el.textContent = translated;
+            }
+          }
+        } else {
+          el.innerHTML = origHTML;
+        }
+      });
+
+      // Notify customizer if present so summary & WhatsApp link update language
+      window.dispatchEvent(new CustomEvent('morada:langchange', { detail: { lang } }));
+    };
+
+    const makeLangSelect = () => {
+      const sel = document.createElement('select');
+      sel.className = 'morada-lang-select';
+      sel.setAttribute('aria-label', 'Language / Idioma');
+      sel.innerHTML = '<option value="es">Español</option><option value="en">English</option>';
+      sel.value = currentLang;
+      sel.addEventListener('change', () => applyLang(sel.value));
+      return sel;
+    };
+
+    const desktopActions = document.querySelector('nav[data-framer-name="Desktop"] [data-framer-name="Actions"]');
+    if (desktopActions) {
+      desktopActions.prepend(makeLangSelect());
+    }
+    const mobileActions = document.querySelector('#morada-mobile-nav .morada-m-actions');
+    if (mobileActions) {
+      mobileActions.prepend(makeLangSelect());
+    }
+
+    if (currentLang === 'en') {
+      applyLang('en');
+    }
+  })();
 })();
