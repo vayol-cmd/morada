@@ -150,6 +150,9 @@
       [data-framer-name="Announcement"] {
         display: none !important;
       }
+      #main > div > section:first-of-type {
+        padding-top: 88px !important;
+      }
       /* Un-hide ALL SSR section/footer variants on mobile (except Nav Wrap & Scroll cue) */
       section .ssr-variant,
       footer .ssr-variant,
@@ -197,6 +200,23 @@
         font-size: clamp(28px, 7.8vw, 42px) !important;
         line-height: 1.12 !important;
         overflow-wrap: break-word !important;
+      }
+      h3,
+      [data-framer-name="Maison"] h3,
+      [data-framer-name="Maisons"] h3 {
+        font-size: clamp(26px, 7.5vw, 38px) !important;
+        line-height: 1.1 !important;
+        overflow-wrap: break-word !important;
+        max-width: 100% !important;
+      }
+      [data-framer-name="Maison"],
+      [data-framer-name="Maison"] [data-framer-name="Text"],
+      [data-framer-name="Maison"] [data-framer-name="Info"],
+      [data-framer-name="Maison"] [data-framer-name="Actions"] {
+        max-width: 100% !important;
+        width: 100% !important;
+        flex-wrap: wrap !important;
+        box-sizing: border-box !important;
       }
       h1 span, h1 em, h2 span, h2 em, h3 span, h3 em, .framer-1tn588d span {
         font-size: inherit !important;
@@ -1565,6 +1585,29 @@
       ['Esta página se ha perdido en el camino.', 'This page got lost along the way.'],
       ['La página que buscas pudo haber cambiado de lugar o ya no existe.', 'The page you are looking for may have moved or no longer exists.'],
       ['Volver al inicio', 'Back to home'],
+
+      // Diario
+      ['Una mañana lenta.', 'A slower morning.'],
+      ['por Caridad Carrión, dueña y fundadora de Morada', 'by Caridad Carrión, owner & founder of Morada'],
+      ['12 de septiembre de 2026', 'September 12, 2026'],
+      ['En esta nota', 'In this note'],
+      ['Luz de taller', 'Workshop light'],
+      ['Tiempo y manos', 'Time & hands'],
+      ['Una prenda', 'One garment'],
+      ['Qué evitar', 'What to avoid'],
+      ['En el taller de Gualaceo la jornada empieza sin prisa, con el sonido de las agujas y la luz de la mañana sobre las madejas de lana.', 'In the Gualaceo workshop the day begins unhurried, with the sound of knitting needles and morning light across skeins of wool.'],
+      ['Durante años la industria nos hizo creer que vestir bien significaba acumular más prendas. Hoy sabemos que menos piezas, mejor hechas, lo cambian todo. El cambio llegó cuando empezamos a entender el vestir como una pausa consciente, no como una acumulación sin sentido.', 'For years the industry made us believe dressing well meant owning more clothes. Today we know fewer, better-made pieces change everything. The shift came when we began to see dressing as a mindful pause, not mindless accumulation.'],
+      ['Tiempo, manos y territorio', 'Time, hands & territory'],
+      ['Elegir una fibra noble, respetar el ritmo de quien la teje y habitar la prenda con libertad. Cuanto más respetamos el tiempo de las manos, más alma guarda cada pieza.', 'Choosing a noble fiber, honoring the rhythm of the maker, and inhabiting the garment with freedom. The more we respect handmade time, the more soul each piece holds.'],
+      ['“Cada prenda de Morada lleva la historia de las manos que la tejen. Transforman la lana en abrigo y el tiempo en arte.”', '“Every Morada piece carries the story of the hands that knit it. They turn wool into warmth and time into art.”'],
+      ['Lo que dejamos atrás: la producción en serie, los materiales sintéticos descartables y la prisa de la moda rápida.', 'What we leave behind: mass production, disposable synthetics, and the rush of fast fashion.'],
+      ['Suéter Trenza', 'Trenza Sweater'],
+      ['Colección MUDANZA 2026 · 100% lana de oveja', 'MUDANZA 2026 Collection · 100% sheep wool'],
+      ['Descubrir →', 'Discover →'],
+      ['Compartir', 'Share'],
+      ['Copiar enlace', 'Copy link'],
+      ['Seguir leyendo.', 'Keep reading.'],
+      ['lectura', 'read'],
     ]);
 
     const originals = new WeakMap();
