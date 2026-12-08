@@ -464,6 +464,66 @@
       max-width: 92% !important;
     }
   }
+  /* Featured garment card ("En esta nota") */
+  a:has(.framer-11xquex) {
+    border-radius: 20px !important;
+    background: rgba(255, 255, 255, 0.72) !important;
+    border: 1px solid rgba(26, 20, 15, 0.09) !important;
+    padding: 22px !important;
+    gap: 24px !important;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease !important;
+  }
+  a:has(.framer-11xquex):hover {
+    transform: translateY(-4px) !important;
+    border-color: rgba(26, 20, 15, 0.22) !important;
+    box-shadow: 0 14px 32px rgba(26, 20, 15, 0.06) !important;
+  }
+  a:has(.framer-11xquex) > div:first-child {
+    border-radius: 14px !important;
+    overflow: hidden !important;
+  }
+  a:has(.framer-11xquex) > div:first-child img {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  a:has(.framer-11xquex):hover > div:first-child img {
+    transform: scale(1.04) !important;
+  }
+  .framer-11xquex {
+    gap: 10px !important;
+  }
+  .framer-gx3rc8 {
+    margin-top: 6px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 9px 18px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(26, 20, 15, 0.22) !important;
+    background: #ffffff !important;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease !important;
+  }
+  .framer-gx3rc8 p {
+    text-decoration: none !important;
+  }
+  a:has(.framer-11xquex):hover .framer-gx3rc8 {
+    background: #1a140f !important;
+    border-color: #1a140f !important;
+  }
+  a:has(.framer-11xquex):hover .framer-gx3rc8 p {
+    color: #faf8f5 !important;
+  }
+  @media (max-width: 639.98px) {
+    a:has(.framer-11xquex) {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      padding: 18px !important;
+      gap: 16px !important;
+    }
+    a:has(.framer-11xquex) > div:first-child {
+      width: 100% !important;
+      height: auto !important;
+      aspect-ratio: 4 / 3 !important;
+    }
+  }
 </style>
 </head>
 <body>
