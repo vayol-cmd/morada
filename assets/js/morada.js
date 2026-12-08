@@ -402,9 +402,9 @@
       <a href="${rootPrefix}el-proceso/" style="padding:12px 4px;font-size:18px;text-decoration:none;color:#1a140f;border-bottom:1px solid rgba(26,20,15,0.08);">El proceso</a>
       <a href="${rootPrefix}fibras/" style="padding:12px 4px;font-size:18px;text-decoration:none;color:#1a140f;border-bottom:1px solid rgba(26,20,15,0.08);">Fibras y materiales</a>
       <a href="${rootPrefix}resenas/" style="padding:12px 4px;font-size:18px;text-decoration:none;color:#1a140f;border-bottom:1px solid rgba(26,20,15,0.08);">Reseñas</a>
-      <a href="${rootPrefix}contacto/" style="margin-top:16px;padding:14px 20px;border-radius:999px;background:#1a140f;color:#faf8f5;text-align:center;font-size:15px;font-weight:500;text-decoration:none;">Contacto · Gualaceo</a>
+      <a href="${rootPrefix}contacto/" style="margin-top:16px;padding:14px 20px;border-radius:999px;background:#1a140f;color:#faf8f5;text-align:center;font-size:15px;font-weight:500;text-decoration:none;">Contacto · WhatsApp</a>
     </div>
-    <p style="margin-top:24px;font-size:12px;color:#7a746c;line-height:1.5;">100% lana de oveja con teñidos artesanales · Taller en Gualaceo, Ecuador · Envíos internacionales</p>
+    <p style="margin-top:24px;font-size:12px;color:#7a746c;line-height:1.5;">100% lana de oveja con teñidos artesanales · Marca de Cuenca, Ecuador · Tejido en Gualaceo · Envíos internacionales</p>
   `;
   document.body.appendChild(drawer);
 
@@ -617,7 +617,7 @@
       { title: 'Notas del Taller — Mañanas lentas', url: `${rootPrefix}diario/`, keywords: 'notas fundadora proceso lento' },
       { title: 'Fibras y Materiales — Índice textil', url: `${rootPrefix}fibras/`, keywords: 'fibras materiales lana oveja tenidos artesanales fibras' },
       { title: 'Reseñas — Voces de quienes visten Morada', url: `${rootPrefix}resenas/`, keywords: 'resenas testimonios opiniones clientes' },
-      { title: 'Contacto — Taller en Gualaceo y Envíos Internacionales', url: `${rootPrefix}contacto/`, keywords: 'contacto taller gualaceo envios internacionales ecuador' }
+      { title: 'Contacto — Atención por WhatsApp y Envíos Internacionales', url: `${rootPrefix}contacto/`, keywords: 'contacto taller gualaceo envios internacionales ecuador' }
     ];
 
     const dialog = document.createElement('dialog');
@@ -782,7 +782,10 @@
       const desc = `${productType} · ${parts.join(' · ')}`;
       summary.textContent = `Tu personalización: ${desc}`;
       if (enquiryLink) {
-        enquiryLink.href = `${rootPrefix}contacto/?prenda=${encodeURIComponent(desc)}#enquiry`;
+        const waMsg = `Hola Morada, quiero personalizar/consultar esta prenda:\n${desc}`;
+        enquiryLink.href = `https://wa.me/593987053759?text=${encodeURIComponent(waMsg)}`;
+        enquiryLink.target = '_blank';
+        enquiryLink.rel = 'noopener';
       }
     };
     updateAll();
@@ -838,6 +841,16 @@
     };
     container.addEventListener('pointerup', stopDrag);
     container.addEventListener('pointercancel', stopDrag);
+  });
+
+  // Route all "Escribir por WhatsApp" / "Consultar talla por WhatsApp" links directly to WhatsApp
+  document.querySelectorAll('a').forEach((a) => {
+    const txt = (a.textContent || '').trim();
+    if (/whatsapp/i.test(txt) && !a.href.includes('wa.me')) {
+      a.href = 'https://wa.me/593987053759?text=' + encodeURIComponent('Hola Morada, quisiera consultar sobre sus prendas tejidas a mano.');
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
   });
 
   document.querySelectorAll('form').forEach((form) => {
