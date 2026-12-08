@@ -674,13 +674,13 @@
   const pillsContainer = document.querySelector('[data-framer-name="Pills"]');
   if (pillsContainer) {
     const sizeWrapper = pillsContainer.parentElement;
-    const enquiryLink = document.querySelector('[data-framer-name="Enquiry actions"] a');
+    const enquiryLinks = Array.from(document.querySelectorAll('[data-framer-name="Enquiry actions"] a'));
     const productType = (document.body.dataset.moradaProduct || document.title.split('—')[0] || 'Prenda').trim();
     const isVest = /chaleco/i.test(productType);
     const isAccessory = /accesorio|bufanda|gorro/i.test(productType);
 
     const state = isAccessory
-      ? { talla: 'Única', color: 'Morado Andino', textura: 'Punto grueso' }
+      ? { formato: 'Estándar', color: 'Morado Andino', textura: 'Punto grueso' }
       : isVest
         ? { talla: 'M', color: 'Morado Andino', cuello: 'En V' }
         : { talla: 'M', color: 'Morado Andino', mangas: 'Larga', cuello: 'Redondo' };
@@ -749,7 +749,7 @@
 
     if (isAccessory) {
       customizer.append(
-        makeGroup('Formato', ['Estándar', 'Oversize / Largo', 'A medida'], 'talla'),
+        makeGroup('Formato', ['Estándar', 'Oversize / Largo', 'A medida'], 'formato'),
         makeGroup('Color', colors, 'color', true),
         makeGroup('Textura', ['Punto grueso', 'Punto acanalado', 'Tejido liso'], 'textura')
       );
@@ -781,12 +781,13 @@
       const parts = Object.entries(state).map(([k, v]) => `${k.charAt(0).toUpperCase() + k.slice(1)}: ${v}`);
       const desc = `${productType} · ${parts.join(' · ')}`;
       summary.textContent = `Tu personalización: ${desc}`;
-      if (enquiryLink) {
-        const waMsg = `Hola Morada, quiero personalizar/consultar esta prenda:\n${desc}`;
-        enquiryLink.href = `https://wa.me/593987053759?text=${encodeURIComponent(waMsg)}`;
-        enquiryLink.target = '_blank';
-        enquiryLink.rel = 'noopener';
-      }
+      const waMsg = `Hola Morada, quiero personalizar y consultar esta prenda:\n• ${productType}\n${Object.entries(state).map(([k, v]) => `• ${k.charAt(0).toUpperCase() + k.slice(1)}: ${v}`).join('\n')}`;
+      const waHref = `https://wa.me/593987053759?text=${encodeURIComponent(waMsg)}`;
+      enquiryLinks.forEach((link) => {
+        link.href = waHref;
+        link.target = '_blank';
+        link.rel = 'noopener';
+      });
     };
     updateAll();
   }
@@ -843,8 +844,9 @@
     container.addEventListener('pointercancel', stopDrag);
   });
 
-  // Route all "Escribir por WhatsApp" / "Consultar talla por WhatsApp" links directly to WhatsApp
+  // Route all other "Escribir por WhatsApp" links directly to WhatsApp (skip Enquiry actions which already carry customizer options)
   document.querySelectorAll('a').forEach((a) => {
+    if (a.closest('[data-framer-name="Enquiry actions"]')) return;
     const txt = (a.textContent || '').trim();
     if (/whatsapp/i.test(txt) && !a.href.includes('wa.me')) {
       a.href = 'https://wa.me/593987053759?text=' + encodeURIComponent('Hola Morada, quisiera consultar sobre sus prendas tejidas a mano.');
