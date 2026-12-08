@@ -150,8 +150,8 @@
       [data-framer-name="Announcement"] {
         display: none !important;
       }
-      #main > div > section:first-of-type {
-        padding-top: 88px !important;
+      #main {
+        padding-top: 76px !important;
       }
       /* Un-hide ALL SSR section/footer variants on mobile (except Nav Wrap & Scroll cue) */
       section .ssr-variant,
@@ -1625,7 +1625,7 @@
       document.querySelectorAll(textTargetsSelector).forEach((el) => {
         if (el.closest('.morada-lang-select')) return;
         // Only translate leaf-ish text containers or elements without child elements (except simple inline formatting)
-        const hasBlockChild = Array.from(el.children).some((c) => !['EM', 'STRONG', 'BR', 'SPAN'].includes(c.tagName));
+        const hasBlockChild = Array.from(el.children).some((c) => !['EM', 'STRONG', 'BR', 'SPAN', 'TIME'].includes(c.tagName));
         if (hasBlockChild) return;
 
         if (!originals.has(el)) {
