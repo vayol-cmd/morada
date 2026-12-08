@@ -43,6 +43,20 @@
         padding-left: 140px !important;
       }
     }
+    @media (min-width: 810px) {
+      [data-framer-name="Header"] > div:has(p.framer-styles-preset-ego8hj),
+      section.framer-1xsnmrq > .morada-proceso-intro,
+      .framer-1ru7ht9 {
+        width: auto !important;
+        flex: 1 1 380px !important;
+        max-width: 460px !important;
+      }
+      [data-framer-name="Header"] p.framer-styles-preset-ego8hj,
+      section.framer-1xsnmrq > .morada-proceso-intro p {
+        font-size: 17px !important;
+        line-height: 1.55 !important;
+      }
+    }
     /* Product page single-line title scaling */
     body[data-morada-slug] [data-framer-name="Title"] .framer-1tn588d {
       display: none !important;
