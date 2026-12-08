@@ -43,6 +43,16 @@
         padding-left: 140px !important;
       }
     }
+    /* Product page single-line title scaling */
+    body[data-morada-slug] [data-framer-name="Title"] .framer-1tn588d {
+      display: none !important;
+    }
+    body[data-morada-slug] [data-framer-name="Title"] h1,
+    body[data-morada-slug] [data-framer-name="Title"] h1 span {
+      font-size: clamp(38px, 4.4vw, 66px) !important;
+      line-height: 1.05 !important;
+      white-space: nowrap !important;
+    }
     /* Tablet & smaller (<= 1199.98px): prevent right-edge clipping */
     @media (max-width: 1199.98px) {
       section,
@@ -176,6 +186,12 @@
         font-size: clamp(36px, 9.5vw, 54px) !important;
         line-height: 1.06 !important;
         overflow-wrap: break-word !important;
+      }
+      body[data-morada-slug] [data-framer-name="Title"] h1,
+      body[data-morada-slug] [data-framer-name="Title"] h1 span {
+        font-size: clamp(28px, 7.6vw, 44px) !important;
+        line-height: 1.08 !important;
+        white-space: nowrap !important;
       }
       h2 {
         font-size: clamp(28px, 7.8vw, 42px) !important;
