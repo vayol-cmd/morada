@@ -1260,13 +1260,16 @@
       .morada-lang-select {
         appearance: none;
         -webkit-appearance: none;
+        width: auto !important;
+        min-width: max-content !important;
+        flex-shrink: 0 !important;
         background-color: rgba(255, 255, 255, 0.72);
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%231a140f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
         background-repeat: no-repeat;
         background-position: right 10px center;
         border: 1px solid rgba(26, 20, 15, 0.16);
         border-radius: 999px;
-        padding: 6px 26px 6px 12px;
+        padding: 6px 28px 6px 12px;
         font-family: "Hanken Grotesk", sans-serif;
         font-size: 11px;
         font-weight: 500;
@@ -1420,6 +1423,148 @@
       ['Envíos nacionales', 'Domestic shipping'],
       ['Envíos internacionales', 'International shipping'],
       ['Preguntas, respondidas.', 'Questions, answered.'],
+      ['Escríbenos por WhatsApp.', 'Write to us on WhatsApp.'],
+      ['Escribir por WhatsApp', 'Chat on WhatsApp'],
+      ['Todas las provincias del Ecuador', 'All provinces of Ecuador'],
+      ['Envíos a todo el mundo', 'Worldwide shipping'],
+      ['Cuenca, Ecuador · Tejido en Gualaceo', 'Cuenca, Ecuador · Hand-knitted in Gualaceo'],
+
+      // Index / Home
+      ['DISEÑO DE AUTOR · HECHO A MANO EN ECUADOR', 'AUTHOR DESIGN · HANDMADE IN ECUADOR'],
+      ['es artesanal.', 'is handmade.'],
+      ['Marca de diseño de autor hecha a mano por artesanas de Gualaceo: Victoria Ruiz, Ana Ruiz, María Ruiz, Martha Ruiz, Elsa Borja, Ana Borja, Maribel Lucero, Ruth Lucero, Carmita Cuji y Luisa Muy.', 'Author knitwear brand handmade by women artisans of Gualaceo: Victoria Ruiz, Ana Ruiz, María Ruiz, Martha Ruiz, Elsa Borja, Ana Borja, Maribel Lucero, Ruth Lucero, Carmita Cuji & Luisa Muy.'],
+      ['Cada prenda contiene tiempo.', 'Every garment holds time.'],
+      ['DESLIZA', 'SCROLL'],
+      ['NUESTRA ESENCIA', 'OUR ESSENCE'],
+      ['Creemos en por forma de vestir que respeta los tiempos, reconoce las manos y celebra la individualidad. Creamos desde el diseño, la innovación y la responsabilidad social.', 'We believe in a way of dressing that respects time, honors the hands behind it, and celebrates individuality. We create through design, innovation, and social responsibility.'],
+      ['(02) EL LENGUAJE DEL TEJIDO', '(02) THE LANGUAGE OF KNITWEAR'],
+      ['Cada pieza es un encuentro entre el diseño contemporáneo y el saber artesanal. Siluetas amplias, combinaciones de color y detalles que invitan a vestir desde tu propia identidad.', 'Each piece is a meeting point between contemporary design and ancestral craft. Generous silhouettes, color combinations, and details made to dress your own identity.'],
+      ['Diseño de autor', 'Author design'],
+      ['Siluetas amplias, unisex y atemporales que celebran tu libertad.', 'Generous, unisex, timeless silhouettes celebrating your freedom.'],
+      ['Innovación artesanal', 'Artisan innovation'],
+      ['Cocreación entre saber ancestral y diseño contemporáneo.', 'Co-creation between ancestral craft and contemporary design.'],
+      ['Producción responsable', 'Responsible production'],
+      ['Pequeñas cantidades y ritmos humanos.', 'Small batches and human-paced rhythms.'],
+      ['Descubrir las prendas', 'Discover the pieces'],
+      ['o escríbenos directo por WhatsApp', 'or message us directly on WhatsApp'],
+      ['(04) LA COLECCIÓN', '(04) THE COLLECTION'],
+      ['(05) Oficio y territorio', '(05) Craft & territory'],
+      ['Desde el hilado hasta tus manos. Sin prisas.', 'From spinning to your hands. Without rush.'],
+      ['Paso', 'Step'],
+      ['Fibras seleccionadas en origen. 100% lana de oveja con teñidos artesanales hilados con cuidado y respeto por la tierra.', 'Fibers selected at origin. 100% sheep wool with artisan dyes, spun with care and respect for the land.'],
+      ['Cada punto toma forma en las manos de artesanas de Gualaceo. Horas de oficio que quedan en la trama.', 'Every stitch takes shape in the hands of Gualaceo artisans. Hours of craft woven into every thread.'],
+      ['Prendas unisex pensadas para acompañarte durante años, adaptándose a tu cuerpo y tu historia.', 'Unisex garments designed to stay with you for years, adapting to your body and your story.'],
+      ['(06) Impacto artesanal · Cocreación · Gualaceo', '(06) Artisan impact · Co-creation · Gualaceo'],
+      ['Trabajo justo y directo con talleres locales en Ecuador.', 'Fair, direct collaboration with local workshops in Ecuador.'],
+      ['tejido íntegramente a mano en Ecuador', '100% hand-knitted in Ecuador'],
+      ['horas de oficio en cada prenda', 'hours of craft in every piece'],
+      ['durabilidad frente al tejido industrial', 'durability vs. industrial knitwear'],
+      ['(07) Materias primas', '(07) Raw materials'],
+      ['Cada prenda nace de fibras naturales de origen trazable — lana de oveja y teñidos artesanales — trabajadas sin procesos industriales.', 'Each piece is born from traceable natural fibers — sheep wool and artisan dyes — crafted without industrial processes.'],
+      ['Lana de Oveja 100%', '100% Sheep Wool'],
+      ['Hilado Artesanal', 'Hand-Spun Yarn'],
+      ['Teñidos Artesanales', 'Artisan Dyes'],
+      ['Tejido a Mano', 'Hand-Knitted'],
+      ['Explorar índice de fibras', 'Explore fiber index'],
+      ['(08) 4.9 / 5 de quienes visten Morada', '(08) 4.9 / 5 from those who wear Morada'],
+      ['Leer todas las reseñas', 'Read all reviews'],
+      ['“La textura del suéter se siente viva, suave y con una caída increíble. Es mi prenda favorita.”', '“The sweater texture feels alive, soft, and drapes beautifully. It is my favorite piece.”'],
+      ['“Se nota el tiempo y el cariño detrás de cada puntada. Abriga sin pesar.”', '“You can feel the time and care behind every stitch. Warm without feeling heavy.”'],
+      ['“Tres prendas de Morada reemplazaron medio clóset. Versátiles, unisex y atemporales.”', '“Three Morada pieces replaced half my closet. Versatile, unisex, and timeless.”'],
+      ['“Diseño limpio, fibras honestas y producción en Ecuador. No se puede pedir más.”', '“Clean design, honest fibers, and made in Ecuador. You could not ask for more.”'],
+      ['(09) Diario', '(09) Journal'],
+      ['Todas las notas', 'All notes'],
+      ['Oficio', 'Craft'],
+      ['Materiales', 'Materials'],
+      ['Taller', 'Workshop'],
+      ['Las manos detrás de Morada: Ana, Maribel, Martha y más', 'The hands behind Morada: Ana, Maribel, Martha & more'],
+      ['Cuida tu prenda, cuida el planeta: guía de lana artesanal', 'Care for your garment, care for the planet: artisan wool guide'],
+      ['Del hilo al abrigo: así nace una prenda Morada', 'From yarn to warmth: how a Morada piece is born'],
+      ['Ocasionales, pensadas, nunca más de dos veces al mes.', 'Occasional, thoughtful, never more than twice a month.'],
+      ['Suscribirse', 'Subscribe'],
+      ['COLECCIÓN', 'COLLECTION'],
+      ['Todas las prendas', 'All pieces'],
+      ['MORADA', 'MORADA'],
+      ['Nuestra historia', 'Our story'],
+      ['Impacto artesanal', 'Artisan impact'],
+      ['ATENCIÓN', 'SUPPORT'],
+      ['LEGAL', 'LEGAL'],
+
+      // Nosotros
+      ['Nosotros — Nuestra historia', 'About — Our story'],
+      ['El diseño fracasa cuando se aleja de la vida.', 'Design fails when it drifts away from life.'],
+      ['Morada nace en diciembre de 2020 de la mano de Caridad Carrión, dueña, fundadora y diseñadora textil y de modas, junto a tejedoras rurales de Gualaceo. En 2024 retomamos nuestra producción demostrando que Morada tiene su propio tiempo y proceso.', 'Morada was born in December 2020 by Caridad Carrión—owner, founder, and textile & fashion designer—together with rural knitters from Gualaceo. In 2024 we resumed production, proving Morada moves to its own time and rhythm.'],
+      ['(01) El Origen', '(01) The Origin'],
+      ['“El diseño fracasa cuando se aleja de la vida; se trata de generar diálogo, empatía, respeto y responsabilidad.”', '“Design fails when it drifts away from life; it is about creating dialogue, empathy, respect, and responsibility.”'],
+      ['Caridad Carrión, dueña y fundadora de Morada, trabaja en cocreación con Victoria Ruiz, Ana Ruiz, María Ruiz, Martha Ruiz, Elsa Borja, Ana Borja, Maribel Lucero, Ruth Lucero, Carmita Cuji y Luisa Muy. Cada pieza traduce introspección, memoria y territorio en hilo, textura y estructura.', 'Caridad Carrión, owner and founder of Morada, co-creates with Victoria Ruiz, Ana Ruiz, María Ruiz, Martha Ruiz, Elsa Borja, Ana Borja, Maribel Lucero, Ruth Lucero, Carmita Cuji & Luisa Muy. Every piece translates introspection, memory, and territory into yarn, texture, and form.'],
+      ['Morada — Cuenca, Ecuador · Tejido en Gualaceo', 'Morada — Cuenca, Ecuador · Hand-knitted in Gualaceo'],
+      ['fundado en Gualaceo', 'founded in Gualaceo'],
+      ['prendas tejidas a mano', 'hand-knitted garments'],
+      ['años en el mercado', 'years in the market'],
+      ['procesos industriales', 'industrial processes'],
+      ['(02) Principios', '(02) Principles'],
+      ['Tres promesas esenciales.', 'Three essential promises.'],
+      ['Producción responsable.', 'Responsible production.'],
+      ['Morada produce desde la conciencia, no desde la prisa: pequeñas cantidades, ritmos humanos, transparencia en costos y pago justo a nuestras tejedoras.', 'Morada produces from awareness, never from haste: small batches, human-paced rhythms, cost transparency, and fair pay for our knitters.'],
+      ['Hecho a mano como acto político.', 'Handmade as a political act.'],
+      ['Cada prenda contiene tiempo. El error es parte de la belleza, el tejido es memoria material y lo manual no es imperfecto: es humano.', 'Every garment holds time. Imperfection is part of its beauty, knitwear is material memory, and handmade is not flawed: it is human.'],
+      ['Diseño unisex y libertad corporal.', 'Unisex design & body freedom.'],
+      ['La prenda no tiene género. Siluetas amplias, neutralidad intencional y libertad para habitar cada pieza como quieras.', 'Garments have no gender. Generous silhouettes, intentional neutrality, and freedom to inhabit each piece your own way.'],
+      ['(03) Atención por WhatsApp', '(03) WhatsApp Support'],
+
+      // El Proceso & Diario
+      ['Desde la lana de oveja y los teñidos artesanales hasta el tejido a mano en Gualaceo. Historias, procesos y cuidado textil de Morada.', 'From sheep wool and artisan dyes to hand-knitting in Gualaceo. Stories, processes, and textile care by Morada.'],
+      ['Las manos detrás de Morada', 'The hands behind Morada'],
+      ['Ana, Maribel, Martha, Victoria, Elsa, Ruth, Carmita y Luisa transforman la lana de oveja en abrigo y el tiempo en arte.', 'Ana, Maribel, Martha, Victoria, Elsa, Ruth, Carmita & Luisa turn sheep wool into warmth and time into art.'],
+      ['Leer la historia →', 'Read the story →'],
+      ['Entre la tradición y la forma: el diseño en Morada', 'Between tradition and form: design at Morada'],
+      ['Talleres que transforman: cuando el tejido se vuelve encuentro', 'Workshops that transform: when knitting becomes gathering'],
+      ['Cuida tu prenda, cuida el planeta', 'Care for your piece, care for the planet'],
+      ['Vestir con propósito: por qué elegir moda lenta', 'Dressing with purpose: why choose slow fashion'],
+      ['Morada: un espacio que abraza la diferencia', 'Morada: a space that embraces difference'],
+
+      // Fibras
+      ['Índice de fibras — 100% lana de oveja', 'Fiber Index — 100% sheep wool'],
+      ['Índice de fibras y materiales.', 'Fiber & material index.'],
+      ['Cada fibra que utilizamos en Morada — su origen, su textura y su papel en la prenda. Trazabilidad total desde el hilado.', 'Every fiber we use at Morada — its origin, texture, and role in the garment. Full traceability from spinning.'],
+      ['Actualizado 2026 · Gualaceo, Azuay', 'Updated 2026 · Gualaceo, Azuay'],
+      ['(01) Por función', '(01) By function'],
+      ['Qué aporta cada etapa.', 'What each stage brings.'],
+      ['100% lana de oveja con teñidos artesanales en Ecuador.', '100% sheep wool with artisan dyes in Ecuador.'],
+      ['Material / Técnica', 'Material / Technique'],
+      ['Función', 'Function'],
+      ['Proporción', 'Share'],
+      ['Presente en', 'Used in'],
+      ['Lana de Oveja', 'Sheep Wool'],
+      ['Lavado Artesanal', 'Artisan Washing'],
+      ['Hilado Manual', 'Hand Spinning'],
+      ['Lana Cardada', 'Carded Wool'],
+      ['Remates a Mano', 'Hand-Finished Trims'],
+      ['Tejido en Telar', 'Loom Weaving'],
+      ['Punto a Dos Agujas', 'Hand-Knitting Needles'],
+
+      // Privacidad, Términos, 404
+      ['Política de privacidad.', 'Privacy Policy.'],
+      ['Actualizado 2026 · Cuenca, Ecuador', 'Updated 2026 · Cuenca, Ecuador'],
+      ['En esta página', 'On this page'],
+      ['Quiénes somos', 'Who we are'],
+      ['Qué datos recopilamos', 'What data we collect'],
+      ['Cómo los utilizamos', 'How we use it'],
+      ['Base legal', 'Legal basis'],
+      ['Conservación y terceros', 'Retention & third parties'],
+      ['Tus derechos', 'Your rights'],
+      ['¿Tienes dudas?', 'Have questions?'],
+      ['Términos de servicio.', 'Terms of Service.'],
+      ['En resumen: nuestras prendas se tejen a mano en Gualaceo bajo pedido (3 a 4 semanas), la atención es directa por WhatsApp y siempre seremos transparentes contigo.', 'In short: our pieces are hand-knitted in Gualaceo made-to-order (3 to 4 weeks), support is direct via WhatsApp, and we are always transparent with you.'],
+      ['Sobre estos términos', 'About these terms'],
+      ['Consultas y pedidos', 'Inquiries & orders'],
+      ['Cambios y devoluciones', 'Exchanges & returns'],
+      ['Propiedad intelectual', 'Intellectual property'],
+      ['Responsabilidad', 'Liability'],
+      ['Legislación aplicable', 'Governing law'],
+      ['Esta página se ha perdido en el camino.', 'This page got lost along the way.'],
+      ['La página que buscas pudo haber cambiado de lugar o ya no existe.', 'The page you are looking for may have moved or no longer exists.'],
+      ['Volver al inicio', 'Back to home'],
     ]);
 
     const originals = new WeakMap();
@@ -1458,6 +1603,20 @@
           }
         } else {
           el.innerHTML = origHTML;
+        }
+      });
+
+      document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((inp) => {
+        if (!originals.has(inp)) {
+          originals.set(inp, inp.getAttribute('placeholder') || '');
+        }
+        const origPh = originals.get(inp);
+        if (lang === 'en') {
+          if (origPh.includes('correo')) inp.setAttribute('placeholder', 'Your email address');
+          else if (origPh.includes('Buscar')) inp.setAttribute('placeholder', 'Search pieces, story, fibers, contact…');
+          else if (origPh.includes('mensaje') || origPh.includes('Cuéntanos')) inp.setAttribute('placeholder', 'Tell us about the piece you would like…');
+        } else {
+          inp.setAttribute('placeholder', origPh);
         }
       });
 
