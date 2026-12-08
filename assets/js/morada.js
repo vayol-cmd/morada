@@ -523,12 +523,14 @@
       <a href="${rootPrefix}index.html" style="padding:12px 4px;font-size:18px;text-decoration:none;color:#1a140f;border-bottom:1px solid rgba(26,20,15,0.08);">Inicio</a>
       <a href="${rootPrefix}tienda/" style="padding:12px 4px;font-size:18px;text-decoration:none;color:#1a140f;border-bottom:1px solid rgba(26,20,15,0.08);">Tienda</a>
       <div style="padding:10px 4px 12px;border-bottom:1px solid rgba(26,20,15,0.08);display:flex;flex-direction:column;gap:8px;">
-        <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#7a746c;">Prendas personalizables</span>
+        <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#7a746c;">MUDANZA · Colección 2026</span>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <a href="${rootPrefix}sueteres/" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);font-size:13px;text-decoration:none;color:#1a140f;">Suéteres</a>
-          <a href="${rootPrefix}chalecos/" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);font-size:13px;text-decoration:none;color:#1a140f;">Chalecos</a>
-          <a href="${rootPrefix}chompas/" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);font-size:13px;text-decoration:none;color:#1a140f;">Chompas</a>
-          <a href="${rootPrefix}accesorios/" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);font-size:13px;text-decoration:none;color:#1a140f;">Accesorios</a>
+          <a href="${rootPrefix}trenza/" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);font-size:13px;text-decoration:none;color:#1a140f;">01. Trenza</a>
+          <a href="${rootPrefix}punto-ingles/" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);font-size:13px;text-decoration:none;color:#1a140f;">02. Punto inglés</a>
+          <a href="${rootPrefix}pata-de-gallo/" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);font-size:13px;text-decoration:none;color:#1a140f;">03. Pata de gallo</a>
+          <a href="${rootPrefix}doble-lado/" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);font-size:13px;text-decoration:none;color:#1a140f;">04. Doble lado</a>
+          <a href="${rootPrefix}deconstruccion/" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);font-size:13px;text-decoration:none;color:#1a140f;">05. Deconstrucción</a>
+          <a href="${rootPrefix}levedad/" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);font-size:13px;text-decoration:none;color:#1a140f;">06. Levedad</a>
         </div>
       </div>
       <a href="${rootPrefix}nosotros/" style="padding:12px 4px;font-size:18px;text-decoration:none;color:#1a140f;border-bottom:1px solid rgba(26,20,15,0.08);">Nosotros</a>
@@ -739,18 +741,20 @@
   const searchBtns = document.querySelectorAll('button[aria-label="Search"], button[aria-label="Buscar"]');
   if (searchBtns.length) {
     const pages = [
-      { title: 'Inicio — Morada', url: `${rootPrefix}index.html`, keywords: 'inicio home morada gualaceo tejido' },
-      { title: 'Tienda — Todas las prendas', url: `${rootPrefix}tienda/`, keywords: 'coleccion tienda prendas' },
-      { title: 'Suéter Andino — Personalizar', url: `${rootPrefix}sueteres/`, keywords: 'sueter sueteres personalizar color talla mangas cuello' },
-      { title: 'Chaleco Páramo — Personalizar', url: `${rootPrefix}chalecos/`, keywords: 'chaleco chalecos personalizar color talla cuello' },
-      { title: 'Chompa Solsticio — Personalizar', url: `${rootPrefix}chompas/`, keywords: 'chompa chompas personalizar color talla mangas cuello' },
-      { title: 'Accesorios Niebla — Personalizar', url: `${rootPrefix}accesorios/`, keywords: 'accesorios bufanda gorro personalizar color textura' },
-      { title: 'Nuestra Historia — Gualaceo y Diseño', url: `${rootPrefix}nosotros/`, keywords: 'historia nosotros artesanas ecuador gualaceo' },
-      { title: 'El Proceso — Diario de Taller', url: `${rootPrefix}el-proceso/`, keywords: 'proceso diario journal taller oficio' },
+      { title: 'Inicio — Morada | MUDANZA 2026', url: `${rootPrefix}index.html`, keywords: 'inicio home morada mudanza 2026 gualaceo tejido casa' },
+      { title: 'Tienda — Colección MUDANZA 2026', url: `${rootPrefix}tienda/`, keywords: 'coleccion mudanza 2026 tienda prendas sueteres chalecos' },
+      { title: '01. Trenza — Pertenencia', url: `${rootPrefix}trenza/`, keywords: 'trenza pertenencia pasado presente futuro t01 t02 t03 sueter' },
+      { title: '02. Punto inglés — Doble lado', url: `${rootPrefix}punto-ingles/`, keywords: 'punto ingles doble lado reversible p01 p02 p03 p04 sueter' },
+      { title: '03. Pata de gallo — Peso', url: `${rootPrefix}pata-de-gallo/`, keywords: 'pata de gallo peso ritual de paso pg01 pd02 pg03 sueter' },
+      { title: '04. Doble lado — Dos direcciones', url: `${rootPrefix}doble-lado/`, keywords: 'doble lado dos direcciones reversible chaleco dd01 dd02 dd03' },
+      { title: '05. Deconstrucción — Fragmentos de una casa', url: `${rootPrefix}deconstruccion/`, keywords: 'deconstruccion fragmentos casa conceptual chaleco d01 d02' },
+      { title: '06. Levedad — Siembra y futuro', url: `${rootPrefix}levedad/`, keywords: 'levedad siembra futuro historia propia bordes l01 sueter' },
+      { title: 'Nuestra Historia — Gualaceo y Diseño', url: `${rootPrefix}nosotros/`, keywords: 'historia nosotros artesanas ecuador gualaceo caridad carrion' },
+      { title: 'El Proceso — 8 pasos y diario de taller', url: `${rootPrefix}el-proceso/`, keywords: 'proceso diario journal taller oficio 8 pasos 3 a 4 semanas' },
       { title: 'Notas del Taller — Mañanas lentas', url: `${rootPrefix}diario/`, keywords: 'notas fundadora proceso lento' },
-      { title: 'Fibras y Materiales — Índice textil', url: `${rootPrefix}fibras/`, keywords: 'fibras materiales lana oveja tenidos artesanales fibras' },
+      { title: 'Fibras y Materiales — Índice textil', url: `${rootPrefix}fibras/`, keywords: 'fibras materiales lana oveja tenidos artesanales paleta color' },
       { title: 'Reseñas — Voces de quienes visten Morada', url: `${rootPrefix}resenas/`, keywords: 'resenas testimonios opiniones clientes' },
-      { title: 'Contacto — Atención por WhatsApp y Envíos Internacionales', url: `${rootPrefix}contacto/`, keywords: 'contacto taller gualaceo envios internacionales ecuador' }
+      { title: 'Contacto — Pagos, WhatsApp y Envíos', url: `${rootPrefix}contacto/`, keywords: 'contacto taller gualaceo envios pagos alcancia banco pichincha payphone' }
     ];
 
     const dialog = document.createElement('dialog');
@@ -803,47 +807,97 @@
     });
   }
 
-  // 7. Interactive Garment Customizer on Product Pages (no Prenda selector; inferred from page)
+  // 7. Interactive Garment Customizer on Product Pages (MUDANZA 2026 Protocol)
   const pillsContainer = document.querySelector('[data-framer-name="Pills"]');
   if (pillsContainer) {
     const sizeWrapper = pillsContainer.parentElement;
     const enquiryLinks = Array.from(document.querySelectorAll('[data-framer-name="Enquiry actions"] a'));
+    const priceEl = document.querySelector('[data-morada-price="true"]');
+    const slug = (document.body.dataset.moradaSlug || '').trim();
     const productType = (document.body.dataset.moradaProduct || document.title.split('—')[0] || 'Prenda').trim();
-    const isVest = /chaleco/i.test(productType);
-    const isAccessory = /accesorio|bufanda|gorro/i.test(productType);
 
-    const state = isAccessory
-      ? { formato: 'Estándar', fondo: 'Crudo Natural', diseno: 'Manchas', detalle: 'Negro', textura: 'Punto grueso' }
-      : isVest
-        ? { talla: 'M', fondo: 'Crudo Natural', diseno: 'Manchas', detalle: 'Negro', cuello: 'En V' }
-        : { talla: 'M', fondo: 'Crudo Natural', diseno: 'Cuadros', detalle: 'Fucsia / Rosa', mangas: 'Larga', cuello: 'Redondo' };
-
-    const baseColors = [
-      { name: 'Crudo Natural', hex: '#ebe4d8' },
-      { name: 'Lila', hex: '#b8a1c9' },
-      { name: 'Rosa', hex: '#eab3c6' },
-      { name: 'Fucsia', hex: '#b8296e' },
-      { name: 'Verde Oliva', hex: '#646b47' },
-      { name: 'Azul Marino', hex: '#223659' },
-      { name: 'Gris Topo', hex: '#857b75' },
-      { name: 'Carbón', hex: '#22201e' },
+    const MUDANZA_PALETTE = [
+      { name: 'Beige origen (101)', hex: '#ebe4d8' },
+      { name: 'Cafe jaspe claro (102)', hex: '#9e8f80' },
+      { name: 'Cafe medio (103)', hex: '#634c3c' },
+      { name: 'Cafe chocolate (207)', hex: '#3d2a1f' },
+      { name: 'Amarillo sol intenso (104)', hex: '#e6c624' },
+      { name: 'Naranja atardecer (204)', hex: '#df851d' },
+      { name: 'Mostaza (204)', hex: '#b67d20' },
+      { name: 'Verde hoja (218)', hex: '#647634' },
+      { name: 'Verde jardin (219)', hex: '#4b6633' },
+      { name: 'Verde que te gusta (223)', hex: '#414f3d' },
+      { name: 'Verde bosque (221)', hex: '#14332a' },
+      { name: 'Rojo naranja (208)', hex: '#c72c1c' },
+      { name: 'Rojo sangre (209)', hex: '#a61414' },
+      { name: 'Vino por favor (238)', hex: '#5a1618' },
+      { name: 'Celeste cielo (225)', hex: '#5c8cb6' },
+      { name: 'Azul mora oscuro (227)', hex: '#46526d' },
+      { name: 'Lavanda (224)', hex: '#71788a' },
+      { name: 'Turquesa agua (226)', hex: '#0b707a' },
+      { name: 'Azul esfero (236)', hex: '#182b6e' },
+      { name: 'Azul marino (228)', hex: '#161f2b' },
+      { name: 'Lila (214)', hex: '#9f8799' },
+      { name: 'Morado (215)', hex: '#5b396c' },
+      { name: 'Rosa barbie (210)', hex: '#de8ca5' },
+      { name: 'Fucsia oscuro (231)', hex: '#a12554' },
+      { name: 'Rosa coral (211)', hex: '#c9715b' },
     ];
 
-    const detailColors = [
-      { name: 'Negro', hex: '#22201e' },
-      { name: 'Fucsia / Rosa', hex: '#d9488a' },
-      { name: 'Naranja / Mostaza', hex: '#d9822b' },
-      { name: 'Lila', hex: '#b8a1c9' },
-      { name: 'Verde', hex: '#4c6e51' },
-      { name: 'Azul', hex: '#3867a6' },
-      { name: 'Crudo', hex: '#ebe4d8' },
-    ];
+    const MUDANZA_PRICES = {
+      trenza: {
+        Mujer: { S: 185, M: 185, L: 190 },
+        Hombre: { S: 190, M: 190, L: 195 },
+      },
+      'punto-ingles': {
+        Mujer: { S: 190, M: 190, L: 196.5 },
+        Hombre: { S: 196.5, M: 196.5, L: 202.99 },
+      },
+      'pata-de-gallo': {
+        Mujer: { S: 188.8, M: 188.8, L: 194.52 },
+        Hombre: { S: 194.52, M: 194.52, L: 200.24 },
+      },
+      'doble-lado': {
+        Mujer: { S: 150.22, M: 150.22, L: 154.92 },
+        Hombre: { S: 154.92, M: 159.61, L: 159.61 },
+      },
+      deconstruccion: {
+        Mujer: { S: 175.6, M: 175.6, L: 181.09 },
+        Hombre: { S: 181.09, M: 192.06, L: 192.06 },
+      },
+      levedad: {
+        Mujer: { S: 145, M: 145, L: 148 },
+        Hombre: { S: 148, M: 152, L: 152 },
+      },
+    };
+
+    const REF_OPTIONS = {
+      trenza: ['Personalizado (paleta)', 'T01 (Azul esfero / Beige)', 'T02 (Fucsia / Vino)', 'T03 (Morado / Chocolate)'],
+      'punto-ingles': ['Personalizado (paleta)', 'P01 (Rosa / Azul / Marino)', 'P02 (Fucsia / Rojo / Beige)', 'P03 (Azul esfero / Celeste)', 'P04 (Morado / Lila reversible)'],
+      'pata-de-gallo': ['Personalizado (paleta)', 'PG01 (Lila / Negro / Borde rojo)', 'PD02 (Verde bosque / Azul)', 'PG03 (Morado / Negro / Mostaza)'],
+      'doble-lado': ['Personalizado (paleta)', 'DD01 (Lila pata de gallo / Verde hoja)', 'DD02 (Azul pata de gallo / Azul marino)', 'DD03 (Fucsia / Beige origen)'],
+    };
+
+    const isDeconstruccion = slug === 'deconstruccion';
+    const isLevedad = slug === 'levedad';
+
+    const state = isDeconstruccion
+      ? { corte: 'Mujer', talla: 'M', edicion: 'D01 (Rojo sobre crudo)', pago: 'En dos partes (50% / 50%)' }
+      : isLevedad
+        ? { corte: 'Mujer', talla: 'M', bordes: 'Fucsia oscuro (231)', pago: 'En dos partes (50% / 50%)' }
+        : {
+            corte: 'Mujer',
+            talla: 'M',
+            referencia: (REF_OPTIONS[slug] || ['Personalizado (paleta)'])[0],
+            colorPrincipal: 'Beige origen (101)',
+            colorSecundario: 'Fucsia oscuro (231)',
+            pago: 'En dos partes (50% / 50%)',
+          };
 
     const customizer = document.createElement('div');
     customizer.id = 'morada-customizer';
     customizer.style.cssText = 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;font-family:"Hanken Grotesk",sans-serif;margin-top:6px;';
 
-    // Responsive 1-col on very narrow phones (<= 460px)
     const mqStyle = document.createElement('style');
     mqStyle.textContent = `
       @media (max-width: 460px) {
@@ -868,6 +922,41 @@
       }
       #morada-customizer select:focus {
         border-color: #1a140f;
+      }
+      #morada-size-guide {
+        grid-column: 1 / -1;
+        border: 1px solid rgba(26, 20, 15, 0.12);
+        border-radius: 14px;
+        padding: 10px 14px;
+        background: rgba(255, 255, 255, 0.65);
+        font-size: 13px;
+        color: #4a453f;
+      }
+      #morada-size-guide summary {
+        cursor: pointer;
+        font-weight: 500;
+        color: #1a140f;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      #morada-size-guide table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        font-size: 12.5px;
+      }
+      #morada-size-guide th, #morada-size-guide td {
+        text-align: left;
+        padding: 5px 6px;
+        border-bottom: 1px solid rgba(26, 20, 15, 0.08);
+      }
+      #morada-size-guide th {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #6f6a63;
       }
     `;
     document.head.appendChild(mqStyle);
@@ -920,41 +1009,64 @@
       return group;
     };
 
-    const summary = document.createElement('p');
-    summary.style.cssText = 'grid-column:1/-1;margin:4px 0 0;font-size:14px;color:#4a453f;line-height:1.45;';
+    const gCorte = makeSelectGroup('Corte base', ['Mujer', 'Hombre'], 'corte');
+    const gTalla = makeSelectGroup('Talla (Oversized)', ['S', 'M', 'L', 'A medida'], 'talla');
+    const gPago = makeSelectGroup('Forma de pago', ['En dos partes (50% / 50%)', 'Alcancía (8 semanas · inicia al 75%)'], 'pago');
 
-    const gFondo = makeSelectGroup('Color de fondo', baseColors, 'fondo', baseColors);
-    const gDiseno = makeSelectGroup('Diseño / Trama', ['Liso', 'Manchas', 'Cuadros', 'Rayas / Franjas', 'Bicolor'], 'diseno');
-    const gDetalle = makeSelectGroup('Color de diseño', detailColors, 'detalle', detailColors);
+    customizer.append(gCorte, gTalla);
 
-    if (isAccessory) {
+    if (isDeconstruccion) {
       customizer.append(
-        makeSelectGroup('Formato', ['Estándar', 'Oversize / Largo', 'A medida'], 'formato'),
-        makeSelectGroup('Textura', ['Punto grueso', 'Punto acanalado', 'Tejido liso'], 'textura'),
-        gDiseno,
-        gFondo,
-        gDetalle
+        makeSelectGroup('Únicos colores disponibles', ['D01 (Rojo sobre crudo)', 'D02 (Azul sobre crudo)'], 'edicion'),
+        gPago
       );
-    } else if (isVest) {
+    } else if (isLevedad) {
       customizer.append(
-        makeSelectGroup('Talla', ['XS', 'S', 'M', 'L', 'XL', 'A medida'], 'talla'),
-        makeSelectGroup('Cuello', ['En V', 'Redondo', 'Alto / Tortuga', 'Solapa'], 'cuello'),
-        gDiseno,
-        gFondo,
-        gDetalle
+        makeSelectGroup('Color de bordes (Base Beige origen 101)', MUDANZA_PALETTE, 'bordes', MUDANZA_PALETTE),
+        gPago
       );
     } else {
+      const refs = REF_OPTIONS[slug] || ['Personalizado (paleta)'];
       customizer.append(
-        makeSelectGroup('Talla', ['XS', 'S', 'M', 'L', 'XL', 'A medida'], 'talla'),
-        makeSelectGroup('Cuello', ['Redondo', 'En V', 'Alto / Tortuga', 'Solapa'], 'cuello'),
-        makeSelectGroup('Mangas', ['Larga', 'Tres cuartos', 'Amplia / Globo'], 'mangas'),
-        gDiseno,
-        gFondo,
-        gDetalle
+        makeSelectGroup('Referencia / Inspiración', refs, 'referencia'),
+        gPago,
+        makeSelectGroup('Color principal (Paleta 2026)', MUDANZA_PALETTE, 'colorPrincipal', MUDANZA_PALETTE),
+        makeSelectGroup('Color secundario / detalle', MUDANZA_PALETTE, 'colorSecundario', MUDANZA_PALETTE)
       );
     }
 
-    customizer.appendChild(summary);
+    const note = document.createElement('p');
+    note.style.cssText = 'grid-column:1/-1;margin:2px 0 0;font-size:12.5px;color:#6f6a63;line-height:1.4;';
+    note.textContent = isDeconstruccion
+      ? 'Nota: Las prendas son oversized. Pieza de edición única disponible exclusivamente en D01 y D02.'
+      : isLevedad
+        ? 'Nota: Las prendas son oversized. En esta pieza lo único que cambia de color son los bordes.'
+        : 'Nota: Las prendas son oversized. Morada no trabaja con el negro para prendas completas, únicamente para detalles.';
+
+    const summary = document.createElement('p');
+    summary.style.cssText = 'grid-column:1/-1;margin:2px 0 0;font-size:14px;color:#1a140f;line-height:1.45;font-weight:500;';
+
+    const sizeGuide = document.createElement('details');
+    sizeGuide.id = 'morada-size-guide';
+    sizeGuide.innerHTML = `
+      <summary><span>Cuadro de medidas base (ancho de espalda)</span><span>+</span></summary>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Corte</th><th>Talla S</th><th>Talla M</th><th>Talla L</th><th>Manga / Largo</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Mujer</strong></td><td>54 cm</td><td>57 cm</td><td>60 cm</td><td>Manga 51 cm · Largo 54–58 cm</td></tr>
+            <tr><td><strong>Hombre</strong></td><td>60 cm</td><td>63 cm</td><td>65 cm</td><td>Manga 55 cm · Largo 60–65 cm</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:8px 0 0;font-size:12px;color:#6f6a63;">Cada prenda permite personalizar medidas según tu alto y ancho.</p>
+      </div>
+    `;
+    sizeGuide.addEventListener('toggle', () => {
+      const icon = sizeGuide.querySelector('summary span:last-child');
+      if (icon) icon.textContent = sizeGuide.open ? '−' : '+';
+    });
+
+    customizer.append(note, summary, sizeGuide);
 
     // Hide original static size label/pills and insert customizer
     const prevLabel = pillsContainer.previousElementSibling;
@@ -962,23 +1074,38 @@
     pillsContainer.style.display = 'none';
     sizeWrapper.appendChild(customizer);
 
+    const formatPrice = (val) => {
+      if (val === undefined || val === null) return '';
+      return '$' + Number(val).toFixed(2);
+    };
+
     const updateAll = () => {
-      gDetalle.style.display = state.diseno === 'Liso' ? 'none' : 'flex';
-      const entries = Object.entries(state).filter(([k]) => !(k === 'detalle' && state.diseno === 'Liso'));
+      const priceTable = MUDANZA_PRICES[slug];
+      let currentPriceText = priceEl ? priceEl.textContent : '';
+      if (priceTable && priceTable[state.corte]) {
+        const sizeKey = state.talla === 'A medida' ? 'M' : state.talla;
+        const val = priceTable[state.corte][sizeKey];
+        if (val !== undefined) {
+          currentPriceText = state.talla === 'A medida' ? `Desde ${formatPrice(val)}` : formatPrice(val);
+          if (priceEl) priceEl.textContent = currentPriceText;
+        }
+      }
+
       const labelMap = {
-        formato: 'Formato',
+        corte: 'Corte',
         talla: 'Talla',
-        fondo: 'Color de fondo',
-        diseno: 'Diseño',
-        detalle: 'Color de diseño',
-        mangas: 'Mangas',
-        cuello: 'Cuello',
-        textura: 'Textura',
+        edicion: 'Edición',
+        bordes: 'Color de bordes',
+        referencia: 'Referencia',
+        colorPrincipal: 'Color principal',
+        colorSecundario: 'Color secundario',
+        pago: 'Forma de pago',
       };
+      const entries = Object.entries(state);
       const parts = entries.map(([k, v]) => `${labelMap[k] || k}: ${v}`);
-      const desc = `${productType} · ${parts.join(' · ')}`;
-      summary.textContent = `Tu personalización: ${desc}`;
-      const waMsg = `Hola Morada, quiero personalizar y consultar esta prenda:\n• ${productType}\n${entries.map(([k, v]) => `• ${labelMap[k] || k}: ${v}`).join('\n')}`;
+      summary.textContent = `Tu Morada (${currentPriceText}): ${parts.join(' · ')}`;
+
+      const waMsg = `Hola Morada, quiero construir mi prenda de la colección MUDANZA 2026:\n• Prenda: ${productType}\n• Valor estimado: ${currentPriceText}\n${entries.map(([k, v]) => `• ${labelMap[k] || k}: ${v}`).join('\n')}`;
       const waHref = `https://wa.me/593987053759?text=${encodeURIComponent(waMsg)}`;
       enquiryLinks.forEach((link) => {
         link.href = waHref;
