@@ -831,7 +831,15 @@
     const enquiryLinks = Array.from(document.querySelectorAll('[data-framer-name="Enquiry actions"] a'));
     const priceEl = document.querySelector('[data-morada-price="true"]');
     const slug = (document.body.dataset.moradaSlug || '').trim();
-    const productType = (document.body.dataset.moradaProduct || document.title.split('—')[0] || 'Prenda').trim();
+    const PRODUCT_NAMES = {
+      trenza: 'Suéter Trenza (01)',
+      'punto-ingles': 'Suéter Punto inglés (02)',
+      'pata-de-gallo': 'Suéter Pata de gallo (03)',
+      'doble-lado': 'Chaleco Doble lado (04)',
+      deconstruccion: 'Chaleco Deconstrucción (05)',
+      levedad: 'Suéter Levedad (06)',
+    };
+    const productType = PRODUCT_NAMES[slug] || (document.body.dataset.moradaProduct || document.title.split('—')[0] || 'Prenda').trim();
 
     const MUDANZA_PALETTE = [
       { name: 'Beige origen (101)', hex: '#ebe4d8' },
