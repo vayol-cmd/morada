@@ -367,6 +367,14 @@
       [data-framer-name="Counters"] [aria-label] > span[aria-hidden="true"] {
         font-size: clamp(54px, 17vw, 96px) !important;
       }
+      [data-framer-name="Stat"] {
+        min-width: 0 !important;
+        overflow: hidden !important;
+      }
+      [data-framer-name="Stat"] [aria-label] > span[aria-hidden="true"],
+      [data-framer-name="Stat"] [aria-label] span[style*="font-size"] {
+        font-size: clamp(34px, 9.5vw, 48px) !important;
+      }
       /* Stack 2-column rows on mobile, but keep FAQ accordion rows horizontal */
       [data-framer-name="Row"],
       [data-framer-name="Stats"] {
