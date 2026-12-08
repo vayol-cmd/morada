@@ -230,13 +230,17 @@
         line-height: 1.12 !important;
         overflow-wrap: break-word !important;
       }
-      h3,
       [data-framer-name="Maison"] h3,
       [data-framer-name="Maisons"] h3 {
         font-size: clamp(26px, 7.5vw, 38px) !important;
         line-height: 1.1 !important;
         overflow-wrap: break-word !important;
         max-width: 100% !important;
+      }
+      #mudanza-pagos .mpay-card h3,
+      #mudanza-protocolo .m-card h3 {
+        font-size: 18px !important;
+        line-height: 1.25 !important;
       }
       [data-framer-name="Maison"],
       [data-framer-name="Maison"] [data-framer-name="Text"],
