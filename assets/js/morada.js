@@ -132,14 +132,21 @@
     @media (max-width: 809.98px) {
       /* Stack all section Headers vertically on mobile */
       [data-framer-name="Header"] {
+        display: flex !important;
         flex-direction: column !important;
         align-items: flex-start !important;
-        gap: 12px !important;
+        gap: 14px !important;
         width: 100% !important;
       }
       [data-framer-name="Header"] > div {
         width: 100% !important;
         max-width: 100% !important;
+        grid-column: auto !important;
+        grid-row: auto !important;
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
       }
       [data-framer-name="Header"] h2 {
         font-size: clamp(32px, 8.5vw, 48px) !important;
