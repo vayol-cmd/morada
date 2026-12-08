@@ -538,9 +538,39 @@
       a[data-framer-name="Default"] [data-framer-name="Photo"] img,
       .framer-jtaJE [data-framer-name="Photo"] img,
       a[data-framer-name="Default"] [data-framer-name="Discover pill"],
-      .framer-jtaJE [data-framer-name="Discover pill"] {
+      .framer-jtaJE [data-framer-name="Discover pill"],
+      #mudanza-proceso-8 .mp-card,
+      #mudanza-protocolo .m-card,
+      #mudanza-proceso-8 .mp-icon,
+      #mudanza-protocolo .m-icon {
         transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
       }
+    }
+    #mudanza-proceso-8 .mp-card,
+    #mudanza-protocolo .m-card {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, box-shadow 0.35s ease, border-color 0.35s ease !important;
+    }
+    #mudanza-proceso-8 .mp-card.morada-card-hidden,
+    #mudanza-protocolo .m-card.morada-card-hidden {
+      opacity: 0 !important;
+      transform: translateY(22px) !important;
+    }
+    #mudanza-proceso-8 .mp-card:hover,
+    #mudanza-protocolo .m-card:hover {
+      transform: translateY(-4px) !important;
+      border-color: rgba(26, 20, 15, 0.22) !important;
+      box-shadow: 0 14px 32px rgba(26, 20, 15, 0.06) !important;
+    }
+    #mudanza-proceso-8 .mp-icon,
+    #mudanza-protocolo .m-icon {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease !important;
+    }
+    #mudanza-proceso-8 .mp-card:hover .mp-icon,
+    #mudanza-protocolo .m-card:hover .m-icon {
+      transform: scale(1.08) !important;
+      background-color: rgba(26, 20, 15, 0.09) !important;
     }
   `;
   document.head.appendChild(style);
@@ -1711,4 +1741,23 @@
       applyLang('en');
     }
   })();
+
+  // 11. Staggered reveal animation for MUDANZA 2026 protocol & process cards
+  if (!prefersReducedMotion) {
+    const mCards = document.querySelectorAll('#mudanza-proceso-8 .mp-card, #mudanza-protocolo .m-card');
+    if (mCards.length && 'IntersectionObserver' in window) {
+      mCards.forEach((card, idx) => {
+        card.classList.add('morada-card-hidden');
+        card.style.transitionDelay = `${(idx % 4) * 75}ms`;
+      });
+      const cardObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.remove('morada-card-hidden');
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.12 });
+      mCards.forEach((card) => cardObserver.observe(card));
+    }
+  }
 })();
