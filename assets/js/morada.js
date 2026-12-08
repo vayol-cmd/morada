@@ -680,17 +680,30 @@
     const isAccessory = /accesorio|bufanda|gorro/i.test(productType);
 
     const state = isAccessory
-      ? { formato: 'Estándar', color: 'Morado Andino', textura: 'Punto grueso' }
+      ? { formato: 'Estándar', fondo: 'Crudo Natural', diseno: 'Manchas', detalle: 'Negro', textura: 'Punto grueso' }
       : isVest
-        ? { talla: 'M', color: 'Morado Andino', cuello: 'En V' }
-        : { talla: 'M', color: 'Morado Andino', mangas: 'Larga', cuello: 'Redondo' };
+        ? { talla: 'M', fondo: 'Crudo Natural', diseno: 'Manchas', detalle: 'Negro', cuello: 'En V' }
+        : { talla: 'M', fondo: 'Crudo Natural', diseno: 'Cuadros', detalle: 'Fucsia / Rosa', mangas: 'Larga', cuello: 'Redondo' };
 
-    const colors = [
-      { name: 'Morado Andino', hex: '#5c3d6e' },
+    const baseColors = [
       { name: 'Crudo Natural', hex: '#ebe4d8' },
-      { name: 'Terracota', hex: '#b86144' },
-      { name: 'Verde Musgo', hex: '#52634c' },
+      { name: 'Lila', hex: '#b8a1c9' },
+      { name: 'Rosa', hex: '#eab3c6' },
+      { name: 'Fucsia', hex: '#b8296e' },
+      { name: 'Verde Oliva', hex: '#646b47' },
+      { name: 'Azul Marino', hex: '#223659' },
+      { name: 'Gris Topo', hex: '#857b75' },
       { name: 'Carbón', hex: '#22201e' },
+    ];
+
+    const detailColors = [
+      { name: 'Negro', hex: '#22201e' },
+      { name: 'Fucsia / Rosa', hex: '#d9488a' },
+      { name: 'Naranja / Mostaza', hex: '#d9822b' },
+      { name: 'Lila', hex: '#b8a1c9' },
+      { name: 'Verde', hex: '#4c6e51' },
+      { name: 'Azul', hex: '#3867a6' },
+      { name: 'Crudo', hex: '#ebe4d8' },
     ];
 
     const customizer = document.createElement('div');
@@ -747,22 +760,32 @@
     const summary = document.createElement('p');
     summary.style.cssText = 'margin:4px 0 0;font-size:13px;color:#4a453f;line-height:1.45;';
 
+    const gFondo = makeGroup('Color de fondo', baseColors, 'fondo', true);
+    const gDiseno = makeGroup('Diseño / Trama', ['Liso', 'Manchas', 'Cuadros', 'Rayas / Franjas', 'Bicolor'], 'diseno');
+    const gDetalle = makeGroup('Color de manchas / rayas / cuadros', detailColors, 'detalle', true);
+
     if (isAccessory) {
       customizer.append(
         makeGroup('Formato', ['Estándar', 'Oversize / Largo', 'A medida'], 'formato'),
-        makeGroup('Color', colors, 'color', true),
+        gFondo,
+        gDiseno,
+        gDetalle,
         makeGroup('Textura', ['Punto grueso', 'Punto acanalado', 'Tejido liso'], 'textura')
       );
     } else if (isVest) {
       customizer.append(
         makeGroup('Talla', ['XS', 'S', 'M', 'L', 'XL', 'A medida'], 'talla'),
-        makeGroup('Color', colors, 'color', true),
+        gFondo,
+        gDiseno,
+        gDetalle,
         makeGroup('Cuello', ['En V', 'Redondo', 'Alto / Tortuga', 'Solapa'], 'cuello')
       );
     } else {
       customizer.append(
         makeGroup('Talla', ['XS', 'S', 'M', 'L', 'XL', 'A medida'], 'talla'),
-        makeGroup('Color', colors, 'color', true),
+        gFondo,
+        gDiseno,
+        gDetalle,
         makeGroup('Mangas', ['Larga', 'Tres cuartos', 'Amplia / Globo'], 'mangas'),
         makeGroup('Cuello', ['Redondo', 'En V', 'Alto / Tortuga', 'Solapa'], 'cuello')
       );
@@ -777,11 +800,23 @@
     sizeWrapper.appendChild(customizer);
 
     const updateAll = () => {
+      gDetalle.style.display = state.diseno === 'Liso' ? 'none' : 'flex';
       customizer.querySelectorAll('button').forEach((b) => b._sync && b._sync());
-      const parts = Object.entries(state).map(([k, v]) => `${k.charAt(0).toUpperCase() + k.slice(1)}: ${v}`);
+      const entries = Object.entries(state).filter(([k]) => !(k === 'detalle' && state.diseno === 'Liso'));
+      const labelMap = {
+        formato: 'Formato',
+        talla: 'Talla',
+        fondo: 'Color de fondo',
+        diseno: 'Diseño',
+        detalle: 'Color de diseño',
+        mangas: 'Mangas',
+        cuello: 'Cuello',
+        textura: 'Textura',
+      };
+      const parts = entries.map(([k, v]) => `${labelMap[k] || k}: ${v}`);
       const desc = `${productType} · ${parts.join(' · ')}`;
       summary.textContent = `Tu personalización: ${desc}`;
-      const waMsg = `Hola Morada, quiero personalizar y consultar esta prenda:\n• ${productType}\n${Object.entries(state).map(([k, v]) => `• ${k.charAt(0).toUpperCase() + k.slice(1)}: ${v}`).join('\n')}`;
+      const waMsg = `Hola Morada, quiero personalizar y consultar esta prenda:\n• ${productType}\n${entries.map(([k, v]) => `• ${labelMap[k] || k}: ${v}`).join('\n')}`;
       const waHref = `https://wa.me/593987053759?text=${encodeURIComponent(waMsg)}`;
       enquiryLinks.forEach((link) => {
         link.href = waHref;
