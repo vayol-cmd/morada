@@ -8,7 +8,7 @@
   // Enforce minimum 14px for body/running text
   requestAnimationFrame(() => {
     document.querySelectorAll('p, li, input, textarea').forEach((el) => {
-      if (el.closest('[data-framer-name="Odometer"], [data-framer-name="Counter"]')) return;
+      if (el.closest('[data-framer-name="Odometer"], [data-framer-name="Counter"], [data-framer-name="Chip"]')) return;
       const cs = window.getComputedStyle(el);
       const size = parseFloat(cs.fontSize);
       if (size > 0 && size < 14 && cs.textTransform !== 'uppercase') {
@@ -143,11 +143,25 @@
       /* Un-hide ALL SSR section/footer variants on mobile (except Nav Wrap & Scroll cue) */
       section .ssr-variant,
       footer .ssr-variant,
-      [data-framer-name="Benefits"],
-      [data-framer-name="Chips"] {
+      [data-framer-name="Benefits"] {
         display: block !important;
         width: 100% !important;
         max-width: 100% !important;
+      }
+      [data-framer-name="Chips"] {
+        display: flex !important;
+        flex-flow: row wrap !important;
+        gap: 6px !important;
+        width: 100% !important;
+      }
+      [data-framer-name="Chip"] {
+        padding: 5px 10px !important;
+        width: auto !important;
+        flex: 0 1 auto !important;
+      }
+      [data-framer-name="Chip"] p {
+        font-size: 11px !important;
+        line-height: 1.2 !important;
       }
       [data-framer-name="Scroll cue"],
       .hidden-im3m4l,
