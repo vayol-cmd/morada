@@ -802,6 +802,15 @@
     }
   }
 
+  // Toggle "+" / "−" on .morada-accordion <details>
+  document.querySelectorAll('.morada-accordion details').forEach((det) => {
+    const icon = det.querySelector('summary span[aria-hidden]');
+    if (!icon) return;
+    det.addEventListener('toggle', () => {
+      icon.textContent = det.open ? '−' : '+';
+    });
+  });
+
   // 9. Interactive Before/After Comparison Slider ("Desliza para comparar")
   document.querySelectorAll('img[style*="clip-path"]').forEach((topImg) => {
     const container = topImg.parentElement;
