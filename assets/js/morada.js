@@ -708,86 +708,116 @@
 
     const customizer = document.createElement('div');
     customizer.id = 'morada-customizer';
-    customizer.style.cssText = 'display:flex;flex-direction:column;gap:14px;width:100%;font-family:"Hanken Grotesk",sans-serif;margin-top:4px;';
+    customizer.style.cssText = 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;font-family:"Hanken Grotesk",sans-serif;margin-top:6px;';
 
-    const makeGroup = (label, options, key, isColor = false) => {
+    // Responsive 1-col on very narrow phones (<= 460px)
+    const mqStyle = document.createElement('style');
+    mqStyle.textContent = `
+      @media (max-width: 460px) {
+        #morada-customizer { grid-template-columns: minmax(0, 1fr) !important; }
+      }
+      #morada-customizer select {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 100%;
+        padding: 10px 32px 10px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(26, 20, 15, 0.2);
+        background-color: #faf8f5;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231a140f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        font-family: "Hanken Grotesk", sans-serif;
+        font-size: 14px;
+        color: #1a140f;
+        cursor: pointer;
+        outline: none;
+      }
+      #morada-customizer select:focus {
+        border-color: #1a140f;
+      }
+    `;
+    document.head.appendChild(mqStyle);
+
+    const makeSelectGroup = (label, options, key, colorList = null) => {
       const group = document.createElement('div');
-      group.style.cssText = 'display:flex;flex-direction:column;gap:6px;';
-      const title = document.createElement('span');
+      group.style.cssText = 'display:flex;flex-direction:column;gap:5px;min-width:0;';
+      const title = document.createElement('label');
       title.textContent = label;
-      title.style.cssText = 'font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--token-d5ca471a-727d-442c-9739-46bafd5224e8, #6f6a63);';
+      title.style.cssText = 'font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--token-d5ca471a-727d-442c-9739-46bafd5224e8, #6f6a63);';
       group.appendChild(title);
 
-      const row = document.createElement('div');
-      row.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;';
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'position:relative;display:flex;align-items:center;';
+
+      let dot = null;
+      if (colorList) {
+        dot = document.createElement('span');
+        dot.style.cssText = 'position:absolute;left:12px;width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,0.18);pointer-events:none;';
+        wrap.appendChild(dot);
+      }
+
+      const sel = document.createElement('select');
+      if (colorList) sel.style.paddingLeft = '30px';
 
       options.forEach((opt) => {
-        const val = isColor ? opt.name : opt;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.dataset.value = val;
-        btn.style.cssText = 'display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid rgba(26,20,15,0.18);background:transparent;font-family:inherit;font-size:13px;cursor:pointer;transition:all 0.2s ease;color:#1a140f;';
-
-        if (isColor) {
-          const dot = document.createElement('span');
-          dot.style.cssText = `width:12px;height:12px;border-radius:50%;background:${opt.hex};border:1px solid rgba(0,0,0,0.15);display:inline-block;`;
-          btn.appendChild(dot);
-        }
-        const txt = document.createElement('span');
-        txt.textContent = val;
-        btn.appendChild(txt);
-
-        const sync = () => {
-          const active = state[key] === val;
-          btn.style.background = active ? '#1a140f' : 'transparent';
-          btn.style.color = active ? '#faf8f5' : '#1a140f';
-          btn.style.borderColor = active ? '#1a140f' : 'rgba(26,20,15,0.18)';
-        };
-
-        btn.addEventListener('click', () => {
-          state[key] = val;
-          updateAll();
-        });
-
-        row.appendChild(btn);
-        btn._sync = sync;
+        const val = colorList ? opt.name : opt;
+        const o = document.createElement('option');
+        o.value = val;
+        o.textContent = val;
+        if (state[key] === val) o.selected = true;
+        sel.appendChild(o);
       });
 
-      group.appendChild(row);
+      const syncDot = () => {
+        if (!dot || !colorList) return;
+        const found = colorList.find((c) => c.name === state[key]);
+        if (found) dot.style.background = found.hex;
+      };
+      syncDot();
+
+      sel.addEventListener('change', () => {
+        state[key] = sel.value;
+        syncDot();
+        updateAll();
+      });
+
+      wrap.appendChild(sel);
+      group.appendChild(wrap);
       return group;
     };
 
     const summary = document.createElement('p');
-    summary.style.cssText = 'margin:4px 0 0;font-size:13px;color:#4a453f;line-height:1.45;';
+    summary.style.cssText = 'grid-column:1/-1;margin:4px 0 0;font-size:14px;color:#4a453f;line-height:1.45;';
 
-    const gFondo = makeGroup('Color de fondo', baseColors, 'fondo', true);
-    const gDiseno = makeGroup('Diseño / Trama', ['Liso', 'Manchas', 'Cuadros', 'Rayas / Franjas', 'Bicolor'], 'diseno');
-    const gDetalle = makeGroup('Color de manchas / rayas / cuadros', detailColors, 'detalle', true);
+    const gFondo = makeSelectGroup('Color de fondo', baseColors, 'fondo', baseColors);
+    const gDiseno = makeSelectGroup('Diseño / Trama', ['Liso', 'Manchas', 'Cuadros', 'Rayas / Franjas', 'Bicolor'], 'diseno');
+    const gDetalle = makeSelectGroup('Color de diseño', detailColors, 'detalle', detailColors);
 
     if (isAccessory) {
       customizer.append(
-        makeGroup('Formato', ['Estándar', 'Oversize / Largo', 'A medida'], 'formato'),
-        gFondo,
+        makeSelectGroup('Formato', ['Estándar', 'Oversize / Largo', 'A medida'], 'formato'),
+        makeSelectGroup('Textura', ['Punto grueso', 'Punto acanalado', 'Tejido liso'], 'textura'),
         gDiseno,
-        gDetalle,
-        makeGroup('Textura', ['Punto grueso', 'Punto acanalado', 'Tejido liso'], 'textura')
+        gFondo,
+        gDetalle
       );
     } else if (isVest) {
       customizer.append(
-        makeGroup('Talla', ['XS', 'S', 'M', 'L', 'XL', 'A medida'], 'talla'),
-        gFondo,
+        makeSelectGroup('Talla', ['XS', 'S', 'M', 'L', 'XL', 'A medida'], 'talla'),
+        makeSelectGroup('Cuello', ['En V', 'Redondo', 'Alto / Tortuga', 'Solapa'], 'cuello'),
         gDiseno,
-        gDetalle,
-        makeGroup('Cuello', ['En V', 'Redondo', 'Alto / Tortuga', 'Solapa'], 'cuello')
+        gFondo,
+        gDetalle
       );
     } else {
       customizer.append(
-        makeGroup('Talla', ['XS', 'S', 'M', 'L', 'XL', 'A medida'], 'talla'),
-        gFondo,
+        makeSelectGroup('Talla', ['XS', 'S', 'M', 'L', 'XL', 'A medida'], 'talla'),
+        makeSelectGroup('Cuello', ['Redondo', 'En V', 'Alto / Tortuga', 'Solapa'], 'cuello'),
+        makeSelectGroup('Mangas', ['Larga', 'Tres cuartos', 'Amplia / Globo'], 'mangas'),
         gDiseno,
-        gDetalle,
-        makeGroup('Mangas', ['Larga', 'Tres cuartos', 'Amplia / Globo'], 'mangas'),
-        makeGroup('Cuello', ['Redondo', 'En V', 'Alto / Tortuga', 'Solapa'], 'cuello')
+        gFondo,
+        gDetalle
       );
     }
 
@@ -801,7 +831,6 @@
 
     const updateAll = () => {
       gDetalle.style.display = state.diseno === 'Liso' ? 'none' : 'flex';
-      customizer.querySelectorAll('button').forEach((b) => b._sync && b._sync());
       const entries = Object.entries(state).filter(([k]) => !(k === 'detalle' && state.diseno === 'Liso'));
       const labelMap = {
         formato: 'Formato',
