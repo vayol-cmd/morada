@@ -167,8 +167,12 @@
         line-height: 1.12 !important;
         overflow-wrap: break-word !important;
       }
+      h1 span, h1 em, h2 span, h2 em, h3 span, h3 em {
+        font-size: inherit !important;
+        line-height: inherit !important;
+      }
       /* Stack multi-column containers across Product, Tienda, Contacto, Fibras, Diario, Footer */
-      [data-framer-name="Product"],
+      section[data-framer-name="Product"],
       [data-framer-name="Split"],
       [data-framer-name="Featured"],
       [data-framer-name="Maisons"],
@@ -182,6 +186,24 @@
         grid-template-columns: minmax(0, 1fr) !important;
         gap: 24px !important;
         width: 100% !important;
+      }
+      /* Keep mini product link inside process cards horizontal & left-aligned */
+      a[data-framer-name="Product"] {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 16px !important;
+        width: 100% !important;
+      }
+      a[data-framer-name="Product"] > .ssr-variant {
+        display: contents !important;
+      }
+      a[data-framer-name="Product"] [data-framer-name="Text"] {
+        align-items: flex-start !important;
+        text-align: left !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
       }
       footer [data-framer-name="Links"] {
         display: grid !important;
