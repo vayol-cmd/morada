@@ -79,6 +79,10 @@
         max-width: 100% !important;
         min-width: 0 !important;
       }
+      /* Hide tablet/mobile-hidden columns (e.g. Presente en in Fibras) */
+      .hidden-1h56re5 {
+        display: none !important;
+      }
     }
     a[data-framer-name="Default"] [data-framer-name="Photo"] img,
     .framer-jtaJE [data-framer-name="Photo"] img {
@@ -136,7 +140,9 @@
         width: 100% !important;
         max-width: 100% !important;
       }
-      [data-framer-name="Scroll cue"] {
+      [data-framer-name="Scroll cue"],
+      .hidden-im3m4l,
+      aside.hidden-1hcad3t {
         display: none !important;
       }
       /* Universal H1 / H2 mobile scaling across all 16 pages */
@@ -183,6 +189,23 @@
       [data-framer-name="Gallery"] > div {
         width: 100% !important;
         max-width: 100% !important;
+      }
+      /* Product gallery thumbnails: 3-column horizontal row on mobile instead of narrow vertical stack */
+      [data-framer-name="Gallery grid"] {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        width: 100% !important;
+      }
+      [data-framer-name="Gallery grid"] > .ssr-variant {
+        display: contents !important;
+      }
+      [data-framer-name="Gallery image"] {
+        width: 100% !important;
+        min-width: 0 !important;
+        flex: none !important;
+        aspect-ratio: 3 / 4 !important;
+        height: auto !important;
       }
       [data-framer-name="Manifesto — Text Reveal"] [data-framer-name="Text Reveal"],
       .framer-1x6mop4-container {
@@ -286,17 +309,70 @@
         width: 100% !important;
         max-width: 100% !important;
       }
+      [data-framer-name="Hero"] [data-framer-name="Inner"] {
+        padding-inline: 0 !important;
+      }
       /* Scale down oversized odometer numbers on mobile (only inside Counter/Odometer, not Text Reveal) */
       [data-framer-name="Counter"] [aria-label] > span[aria-hidden="true"],
       [data-framer-name="Odometer"] [aria-label] > span[aria-hidden="true"],
       [data-framer-name="Counters"] [aria-label] > span[aria-hidden="true"] {
         font-size: clamp(54px, 17vw, 96px) !important;
       }
-      /* Stack 2-column rows on mobile */
+      /* Stack 2-column rows on mobile, but keep FAQ accordion rows horizontal */
       [data-framer-name="Row"],
       [data-framer-name="Stats"] {
         flex-direction: column !important;
         gap: 24px !important;
+      }
+      [data-framer-name="Row"][role="button"] {
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 16px !important;
+      }
+      [data-framer-name="Row"][role="button"] > div:first-child {
+        flex: 1 1 auto !important;
+        width: auto !important;
+        min-width: 0 !important;
+      }
+      /* Fix width:1px flex children collapsing to 1 letter per line when stacked on mobile */
+      [data-framer-name="Stats"] > div,
+      [data-framer-name="Split"] > div,
+      [data-framer-name="Featured"] > div,
+      [data-framer-name="Maisons"] > div,
+      footer [data-framer-name="Top"] > div {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: none !important;
+        min-width: 0 !important;
+      }
+      [data-framer-name="Stats"] > div {
+        padding: 16px 0 0 !important;
+        --border-left-width: 0px !important;
+        --border-top-width: 1px !important;
+      }
+      [data-framer-name="Stats"] > div:first-child {
+        padding-top: 0 !important;
+        --border-top-width: 0px !important;
+      }
+      [data-framer-name="Stats"] [data-framer-component-type="RichTextContainer"],
+      [data-framer-name="Stats"] p {
+        width: 100% !important;
+        max-width: 100% !important;
+        white-space: normal !important;
+      }
+      [data-framer-name="Stats"] p[style*="72px"] {
+        font-size: clamp(44px, 12vw, 60px) !important;
+      }
+      /* Fibras table rows on mobile: left-aligned and full-width */
+      #index article[data-framer-name="Row"] {
+        align-items: flex-start !important;
+        text-align: left !important;
+      }
+      #index article[data-framer-name="Row"] .framer-1t1sbqt {
+        width: 100% !important;
+        flex: none !important;
+        justify-content: flex-start !important;
       }
       [data-framer-name="Sticky image"] {
         position: relative !important;
