@@ -47,14 +47,22 @@
       [data-framer-name="Header"] > div:has(p.framer-styles-preset-ego8hj),
       section.framer-1xsnmrq > .morada-proceso-intro,
       .framer-1ru7ht9 {
-        width: auto !important;
+        width: 100% !important;
         flex: 1 1 380px !important;
         max-width: 460px !important;
       }
       [data-framer-name="Header"] p.framer-styles-preset-ego8hj,
-      section.framer-1xsnmrq > .morada-proceso-intro p {
+      section.framer-1xsnmrq > .morada-proceso-intro p,
+      .framer-1ru7ht9 p {
         font-size: 17px !important;
         line-height: 1.55 !important;
+      }
+    }
+    @media (min-width: 1200px) {
+      section#about-intro.framer-s6zzcm,
+      section.framer-1xsnmrq {
+        grid-template-columns: minmax(0, 1fr) minmax(360px, 460px) !important;
+        column-gap: 48px !important;
       }
     }
     /* Product page single-line title scaling */
