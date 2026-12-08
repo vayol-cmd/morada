@@ -171,8 +171,9 @@
       /* Universal H1 / H2 mobile scaling across all 16 pages */
       h1,
       [data-framer-name="Hero"] h1,
-      [data-framer-name="Hero"] .framer-1617iy4 p {
-        font-size: clamp(36px, 10vw, 56px) !important;
+      [data-framer-name="Hero"] .framer-1617iy4 p,
+      .framer-1tn588d p {
+        font-size: clamp(36px, 9.5vw, 54px) !important;
         line-height: 1.06 !important;
         overflow-wrap: break-word !important;
       }
@@ -181,7 +182,7 @@
         line-height: 1.12 !important;
         overflow-wrap: break-word !important;
       }
-      h1 span, h1 em, h2 span, h2 em, h3 span, h3 em {
+      h1 span, h1 em, h2 span, h2 em, h3 span, h3 em, .framer-1tn588d span {
         font-size: inherit !important;
         line-height: inherit !important;
       }
