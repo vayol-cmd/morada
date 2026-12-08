@@ -28,6 +28,15 @@
       overflow-x: clip;
       max-width: 100%;
     }
+    footer .framer-uo00mv {
+      width: 100% !important;
+      max-width: 1085px !important;
+      height: auto !important;
+      aspect-ratio: 1443 / 346 !important;
+    }
+    footer .framer-uo00mv img {
+      object-fit: contain !important;
+    }
     @media (min-width: 1200px) {
       .framer-c7hyf .framer-1e60uqi {
         justify-content: flex-start !important;
@@ -222,6 +231,7 @@
         overflow-wrap: break-word !important;
       }
       [data-framer-name="Products grid"],
+      [data-framer-name="Products"],
       [data-framer-name="Products A"],
       [data-framer-name="Products B"],
       [data-framer-name="Grid"] > div,
@@ -232,6 +242,9 @@
         grid-template-columns: minmax(0, 1fr) !important;
         gap: 28px !important;
         width: 100% !important;
+      }
+      [data-framer-name="Products"] > .ssr-variant {
+        display: contents !important;
       }
       [data-framer-name="Products A"] > div,
       [data-framer-name="Products B"] > div,
