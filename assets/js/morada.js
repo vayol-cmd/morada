@@ -1104,7 +1104,7 @@
       };
       const entries = Object.entries(state);
       const parts = entries.map(([k, v]) => `${labelMap[k] || k}: ${v}`);
-      summary.textContent = `Tu Morada (${currentPriceText}): ${parts.join(' · ')}`;
+      summary.textContent = `Tu Morada · ${productType} (${currentPriceText}): ${parts.join(' · ')}`;
 
       const waMsg = `Hola Morada, quiero construir mi prenda de la colección MUDANZA 2026:\n• Prenda: ${productType}\n• Valor estimado: ${currentPriceText}\n${entries.map(([k, v]) => `• ${labelMap[k] || k}: ${v}`).join('\n')}`;
       const waHref = `https://wa.me/593987053759?text=${encodeURIComponent(waMsg)}`;
