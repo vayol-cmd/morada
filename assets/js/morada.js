@@ -28,6 +28,12 @@
       overflow-x: clip;
       max-width: 100%;
     }
+    @media (min-width: 1200px) {
+      .framer-c7hyf .framer-1e60uqi {
+        justify-content: flex-start !important;
+        padding-left: 140px !important;
+      }
+    }
     /* Tablet & smaller (<= 1199.98px): prevent right-edge clipping */
     @media (max-width: 1199.98px) {
       section,
