@@ -33,8 +33,9 @@
         pointer-events: none;
       }
       #morada-preloader .mp-logo {
-        height: clamp(56px, 9vw, 88px);
+        height: clamp(44px, 5.5vw, 62px);
         width: auto;
+        max-width: 72vw;
         object-fit: contain;
         animation: moradaReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards, moradaBreathe 2.2s ease-in-out 1.1s infinite;
       }
@@ -88,7 +89,7 @@
     const preloader = document.createElement('div');
     preloader.id = 'morada-preloader';
     preloader.setAttribute('aria-hidden', 'true');
-    const preLogo = `${rootPrefix}assets/MORADA%20antiguas/logos/morada-isotipo-m-negro.webp`;
+    const preLogo = `${rootPrefix}assets/img/Jx6gq9SNb8PqnDbt01uM58SHCo8_Ujs1.avif`;
     preloader.innerHTML = `
       <img class="mp-logo" src="${preLogo}" alt="Morada">
       <div class="mp-bar"></div>
