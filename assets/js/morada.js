@@ -1528,6 +1528,7 @@
       ['DISEÑO DE AUTOR · HECHO A MANO EN ECUADOR', 'AUTHOR DESIGN · HANDMADE IN ECUADOR'],
       ['es artesanal.', 'is handmade.'],
       ['Marca de diseño de autor hecha a mano por artesanas de Gualaceo: Victoria Ruiz, Ana Ruiz, María Ruiz, Martha Ruiz, Elsa Borja, Ana Borja, Maribel Lucero, Ruth Lucero, Carmita Cuji y Luisa Muy.', 'Author knitwear brand handmade by women artisans of Gualaceo: Victoria Ruiz, Ana Ruiz, María Ruiz, Martha Ruiz, Elsa Borja, Ana Borja, Maribel Lucero, Ruth Lucero, Carmita Cuji & Luisa Muy.'],
+      ['Mi palabra favorita es casa: como abrigo, lugar, derecho, límite, punto de partida y lugar de paso. Colección MUDANZA 2026 por Caridad Carrión, tejida a mano en Gualaceo.', 'My favorite word is home: as shelter, place, right, boundary, starting point, and place of passage. MUDANZA 2026 Collection by Caridad Carrión, hand-knitted in Gualaceo.'],
       ['Cada prenda contiene tiempo.', 'Every garment holds time.'],
       ['DESLIZA', 'SCROLL'],
       ['NUESTRA ESENCIA', 'OUR ESSENCE'],
