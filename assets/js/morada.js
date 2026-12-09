@@ -5,6 +5,101 @@
   const scriptEl = document.querySelector('script[src*="assets/js/morada.js"]');
   const rootPrefix = scriptEl && scriptEl.getAttribute('src').startsWith('../') ? '../' : '';
 
+  // Editorial Preloader
+  if (!prefersReducedMotion && document.body) {
+    const isEnInit = (localStorage.getItem('morada_lang') || 'es') === 'en';
+    const preloaderStyle = document.createElement('style');
+    preloaderStyle.id = 'morada-preloader-style';
+    preloaderStyle.textContent = `
+      #morada-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 999999;
+        background: #faf8f5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.48s ease;
+        pointer-events: all;
+      }
+      #morada-preloader.is-done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      #morada-preloader img {
+        height: 30px;
+        width: auto;
+        object-fit: contain;
+        animation: moradaPulse 1.4s ease-in-out infinite;
+      }
+      #morada-preloader .mp-bar {
+        width: 140px;
+        height: 2px;
+        background: rgba(26, 20, 15, 0.12);
+        border-radius: 999px;
+        overflow: hidden;
+        position: relative;
+      }
+      #morada-preloader .mp-bar::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 45%;
+        background: #1a140f;
+        border-radius: 999px;
+        animation: moradaSlide 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+      #morada-preloader .mp-sub {
+        font-family: "Hanken Grotesk", sans-serif;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #6f6a63;
+        margin: 0;
+      }
+      @keyframes moradaPulse {
+        0%, 100% { opacity: 0.72; transform: scale(0.98); }
+        50% { opacity: 1; transform: scale(1); }
+      }
+      @keyframes moradaSlide {
+        0% { transform: translateX(-110%); }
+        100% { transform: translateX(240%); }
+      }
+    `;
+    document.head.appendChild(preloaderStyle);
+
+    const preloader = document.createElement('div');
+    preloader.id = 'morada-preloader';
+    preloader.setAttribute('aria-hidden', 'true');
+    const preLogo = `${rootPrefix}assets/MORADA%20antiguas/logos/morada-isotipo-m-negro.webp`;
+    preloader.innerHTML = `
+      <img src="${preLogo}" alt="Morada">
+      <div class="mp-bar"></div>
+      <p class="mp-sub">${isEnInit ? 'HAND-KNITTED · GUALACEO' : 'TEJIDO A MANO · GUALACEO'}</p>
+    `;
+    document.body.prepend(preloader);
+
+    let hidden = false;
+    const hidePreloader = () => {
+      if (hidden) return;
+      hidden = true;
+      preloader.classList.add('is-done');
+      setTimeout(() => preloader.remove(), 520);
+    };
+
+    if (document.readyState === 'complete') {
+      setTimeout(hidePreloader, 350);
+    } else {
+      window.addEventListener('load', () => setTimeout(hidePreloader, 260), { once: true });
+      setTimeout(hidePreloader, 1400);
+    }
+  }
+
   // Enforce minimum 14px for body/running text
   requestAnimationFrame(() => {
     document.querySelectorAll('p, li, input, textarea').forEach((el) => {
