@@ -92,7 +92,7 @@
     preloader.innerHTML = `
       <img class="mp-logo" src="${preLogo}" alt="Morada">
       <div class="mp-bar"></div>
-      <p class="mp-sub">${isEnInit ? 'MUDANZA 2026 · HAND-KNITTED' : 'MUDANZA 2026 · TEJIDO A MANO'}</p>
+      <p class="mp-sub">${isEnInit ? 'AUTHOR DESIGN · HAND-KNITTED' : 'DISEÑO DE AUTOR · TEJIDO A MANO'}</p>
     `;
     document.body.prepend(preloader);
 
