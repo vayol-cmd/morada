@@ -65,6 +65,18 @@
         column-gap: 48px !important;
       }
     }
+    /* Product card spacing & info breathing room across all pages */
+    .framer-wj73lf {
+      gap: 40px 22px !important;
+    }
+    a.framer-jtaJE [data-framer-name="Info"] {
+      padding: 14px 10px 8px !important;
+      gap: 8px !important;
+    }
+    a.framer-jtaJE .framer-nmgb2y {
+      margin-top: 2px !important;
+      line-height: 1.5 !important;
+    }
     /* Product page single-line title scaling */
     body[data-morada-slug] [data-framer-name="Title"] .framer-1tn588d {
       display: none !important;
