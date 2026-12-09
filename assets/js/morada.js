@@ -118,6 +118,10 @@
         gap: 10px !important;
       }
       [data-framer-name="Products grid"],
+      [data-framer-name="Products"],
+      .framer-wj73lf,
+      .framer-9arnr,
+      .framer-1ji816p,
       [data-framer-name="Masonry"],
       [data-framer-name="Articles"] {
         display: grid !important;
@@ -233,9 +237,14 @@
       }
       body[data-morada-slug] [data-framer-name="Title"] h1,
       body[data-morada-slug] [data-framer-name="Title"] h1 span {
-        font-size: clamp(28px, 7.6vw, 44px) !important;
+        font-size: clamp(24px, 7.2vw, 42px) !important;
         line-height: 1.08 !important;
         white-space: nowrap !important;
+      }
+      a.framer-4m6GE,
+      button.framer-BhRF8,
+      .framer-1sg2vk7 {
+        max-width: 100% !important;
       }
       h2 {
         font-size: clamp(28px, 7.8vw, 42px) !important;
