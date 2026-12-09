@@ -20,25 +20,26 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 18px;
+        gap: 24px;
         opacity: 1;
         visibility: visible;
-        transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.48s ease;
+        transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         pointer-events: all;
       }
       #morada-preloader.is-done {
         opacity: 0;
         visibility: hidden;
+        transform: translateY(-10px);
         pointer-events: none;
       }
-      #morada-preloader img {
-        height: 30px;
+      #morada-preloader .mp-logo {
+        height: clamp(56px, 9vw, 88px);
         width: auto;
         object-fit: contain;
-        animation: moradaPulse 1.4s ease-in-out infinite;
+        animation: moradaReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards, moradaBreathe 2.2s ease-in-out 1.1s infinite;
       }
       #morada-preloader .mp-bar {
-        width: 140px;
+        width: min(220px, 55vw);
         height: 2px;
         background: rgba(26, 20, 15, 0.12);
         border-radius: 999px;
@@ -49,26 +50,37 @@
         content: "";
         position: absolute;
         inset: 0;
-        width: 45%;
+        width: 100%;
         background: #1a140f;
         border-radius: 999px;
-        animation: moradaSlide 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        transform-origin: left center;
+        animation: moradaFill 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
       #morada-preloader .mp-sub {
         font-family: "Hanken Grotesk", sans-serif;
-        font-size: 11px;
-        letter-spacing: 0.16em;
+        font-size: 12px;
+        letter-spacing: 0.2em;
         text-transform: uppercase;
         color: #6f6a63;
         margin: 0;
+        opacity: 0;
+        animation: moradaSubIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
       }
-      @keyframes moradaPulse {
-        0%, 100% { opacity: 0.72; transform: scale(0.98); }
-        50% { opacity: 1; transform: scale(1); }
+      @keyframes moradaReveal {
+        0% { opacity: 0; transform: scale(0.88) translateY(8px); filter: blur(6px); }
+        100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
       }
-      @keyframes moradaSlide {
-        0% { transform: translateX(-110%); }
-        100% { transform: translateX(240%); }
+      @keyframes moradaBreathe {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.03); }
+      }
+      @keyframes moradaFill {
+        0% { transform: scaleX(0); }
+        100% { transform: scaleX(1); }
+      }
+      @keyframes moradaSubIn {
+        0% { opacity: 0; transform: translateY(6px); }
+        100% { opacity: 1; transform: translateY(0); }
       }
     `;
     document.head.appendChild(preloaderStyle);
@@ -78,25 +90,33 @@
     preloader.setAttribute('aria-hidden', 'true');
     const preLogo = `${rootPrefix}assets/MORADA%20antiguas/logos/morada-isotipo-m-negro.webp`;
     preloader.innerHTML = `
-      <img src="${preLogo}" alt="Morada">
+      <img class="mp-logo" src="${preLogo}" alt="Morada">
       <div class="mp-bar"></div>
-      <p class="mp-sub">${isEnInit ? 'HAND-KNITTED · GUALACEO' : 'TEJIDO A MANO · GUALACEO'}</p>
+      <p class="mp-sub">${isEnInit ? 'MUDANZA 2026 · HAND-KNITTED' : 'MUDANZA 2026 · TEJIDO A MANO'}</p>
     `;
     document.body.prepend(preloader);
 
+    const startTime = Date.now();
+    const MIN_DURATION = 1850;
     let hidden = false;
     const hidePreloader = () => {
       if (hidden) return;
       hidden = true;
       preloader.classList.add('is-done');
-      setTimeout(() => preloader.remove(), 520);
+      setTimeout(() => preloader.remove(), 680);
+    };
+
+    const scheduleHide = () => {
+      const elapsed = Date.now() - startTime;
+      const wait = Math.max(0, MIN_DURATION - elapsed);
+      setTimeout(hidePreloader, wait);
     };
 
     if (document.readyState === 'complete') {
-      setTimeout(hidePreloader, 350);
+      scheduleHide();
     } else {
-      window.addEventListener('load', () => setTimeout(hidePreloader, 260), { once: true });
-      setTimeout(hidePreloader, 1400);
+      window.addEventListener('load', scheduleHide, { once: true });
+      setTimeout(hidePreloader, 2600);
     }
   }
 
