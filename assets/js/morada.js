@@ -2055,21 +2055,35 @@
     heroVideo.playsInline = true;
     heroVideo.defaultMuted = true;
     heroVideo.muted = true;
+    heroVideo.setAttribute('muted', '');
+    heroVideo.setAttribute('autoplay', '');
+    heroVideo.setAttribute('loop', '');
+    heroVideo.setAttribute('playsinline', '');
+    heroVideo.setAttribute('webkit-playsinline', 'true');
     const ensureHeroPlay = () => {
       if (heroVideo.paused) {
-        heroVideo.play().catch(() => {});
+        const p = heroVideo.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
       }
     };
     ensureHeroPlay();
-    heroVideo.addEventListener('loadeddata', ensureHeroPlay);
-    heroVideo.addEventListener('canplay', ensureHeroPlay);
+    ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough'].forEach((ev) => {
+      heroVideo.addEventListener(ev, ensureHeroPlay);
+    });
+    setTimeout(ensureHeroPlay, 1950);
+    setTimeout(ensureHeroPlay, 2650);
     heroVideo.addEventListener('ended', () => {
       heroVideo.currentTime = 0;
-      heroVideo.play().catch(() => {});
+      ensureHeroPlay();
     });
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) ensureHeroPlay();
     });
+    const unlockOnGesture = () => {
+      ensureHeroPlay();
+    };
+    window.addEventListener('pointerdown', unlockOnGesture, { once: true, passive: true });
+    window.addEventListener('touchstart', unlockOnGesture, { once: true, passive: true });
 
     const iconMuted = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" x2="17" y1="9" y2="15"/><line x1="17" x2="23" y1="9" y2="15"/></svg>';
     const iconSound = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
