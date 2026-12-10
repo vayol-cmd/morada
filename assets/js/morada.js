@@ -1809,6 +1809,20 @@
       ['Copiar enlace', 'Copy link'],
       ['Seguir leyendo.', 'Keep reading.'],
       ['lectura', 'read'],
+
+      // Archive Collections & Artisans in Tienda
+      ['Archivo · Colecciones anteriores', 'Archive · Previous collections'],
+      ['Colección 1 y Colección 2.', 'Collection 1 & Collection 2.'],
+      ['Piezas de nuestras primeras colecciones tejidas a mano en Gualaceo, disponibles bajo pedido en tus colores favoritos.', 'Pieces from our earliest hand-knitted collections in Gualaceo, available made-to-order in your favorite colors.'],
+      ['Colección 1 · 6 piezas', 'Collection 1 · 6 pieces'],
+      ['Colección 2 · 3 piezas', 'Collection 2 · 3 pieces'],
+      ['Consultar →', 'Inquire →'],
+      ['Tejido a mano en Gualaceo · Colección 1', 'Hand-knitted in Gualaceo · Collection 1'],
+      ['Tejido a mano en Gualaceo · Colección 2', 'Hand-knitted in Gualaceo · Collection 2'],
+      ['Cárdigans', 'Cardigans'],
+      ['Manos detrás de Morada · Gualaceo', 'Hands behind Morada · Gualaceo'],
+      ['Nuestras artesanas.', 'Our artisans.'],
+      ['Cada prenda nace en cocreación con Victoria Ruiz, Ana Ruiz, María Ruiz, Martha Ruiz, Elsa Borja, Ana Borja, Maribel Lucero, Ruth Lucero, Carmita Cuji y Luisa Muy.', 'Every piece is co-created with Victoria Ruiz, Ana Ruiz, María Ruiz, Martha Ruiz, Elsa Borja, Ana Borja, Maribel Lucero, Ruth Lucero, Carmita Cuji & Luisa Muy.'],
     ]);
 
     const originals = new WeakMap();
