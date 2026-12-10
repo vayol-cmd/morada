@@ -2749,5 +2749,24 @@
       a.setAttribute('href', colItems[idx].href);
     });
   }
+
+  // 16. Make Desktop Header Brand Logo link to Home across all pages
+  document.querySelectorAll('header [data-framer-name="Brand"]').forEach((brand) => {
+    if (brand.closest('a[href]')) return;
+    brand.style.cursor = 'pointer';
+    brand.setAttribute('role', 'link');
+    brand.setAttribute('tabindex', '0');
+    brand.setAttribute('aria-label', 'Morada — Inicio');
+    const goHome = () => {
+      window.location.href = `${rootPrefix}index.html`;
+    };
+    brand.addEventListener('click', goHome);
+    brand.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        goHome();
+      }
+    });
+  });
   })();
 })();
