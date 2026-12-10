@@ -568,6 +568,30 @@
       [data-framer-name="Hero"] [data-framer-name="Inner"] {
         padding-inline: 0 !important;
       }
+      /* Mobile hero video: less tall to show wider scene + keep bottom pill inside bounds */
+      [data-framer-name="Hero image — Scroll Zoom Reveal"],
+      .framer-1haje66 {
+        height: auto !important;
+        min-height: 230px !important;
+        aspect-ratio: 4 / 3 !important;
+        max-height: 310px !important;
+      }
+      a.framer-ub8yxd {
+        left: 12px !important;
+        right: 12px !important;
+        bottom: 12px !important;
+        width: auto !important;
+        max-width: calc(100% - 24px) !important;
+        flex-wrap: wrap !important;
+        padding: 8px 14px !important;
+        gap: 3px 10px !important;
+        box-sizing: border-box !important;
+      }
+      a.framer-ub8yxd p {
+        white-space: normal !important;
+        font-size: 12px !important;
+        line-height: 1.3 !important;
+      }
       /* Scale down oversized odometer numbers on mobile (only inside Counter/Odometer, not Text Reveal) */
       [data-framer-name="Counter"] [aria-label] > span[aria-hidden="true"],
       [data-framer-name="Odometer"] [aria-label] > span[aria-hidden="true"],
