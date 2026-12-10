@@ -577,20 +577,20 @@
         max-height: 310px !important;
       }
       a.framer-ub8yxd {
-        left: 12px !important;
-        right: 12px !important;
-        bottom: 12px !important;
+        left: 10px !important;
+        right: 10px !important;
+        bottom: 10px !important;
         width: auto !important;
-        max-width: calc(100% - 24px) !important;
+        max-width: calc(100% - 20px) !important;
         flex-wrap: wrap !important;
-        padding: 8px 14px !important;
-        gap: 3px 10px !important;
+        padding: 6px 12px !important;
+        gap: 2px 8px !important;
         box-sizing: border-box !important;
       }
       a.framer-ub8yxd p {
         white-space: normal !important;
-        font-size: 12px !important;
-        line-height: 1.3 !important;
+        font-size: 10.5px !important;
+        line-height: 1.25 !important;
       }
       /* Scale down oversized odometer numbers on mobile (only inside Counter/Odometer, not Text Reveal) */
       [data-framer-name="Counter"] [aria-label] > span[aria-hidden="true"],
