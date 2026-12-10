@@ -1842,6 +1842,7 @@
       ['Colección 1 · 6 piezas', 'Collection 1 · 6 pieces'],
       ['Colección 2 · 3 piezas', 'Collection 2 · 3 pieces'],
       ['Consultar →', 'Inquire →'],
+      ['Personalizar →', 'Customize →'],
       ['Tejido a mano en Gualaceo · Colección 1', 'Hand-knitted in Gualaceo · Collection 1'],
       ['Tejido a mano en Gualaceo · Colección 2', 'Hand-knitted in Gualaceo · Collection 2'],
       ['Cárdigans', 'Cardigans'],
@@ -1953,6 +1954,193 @@
     window.addEventListener('morada:langchange', syncAudioUI);
     syncAudioUI();
   }
+
+  // 13. Interactive Customizer Modal for Colección 1 & Colección 2 cards in Tienda
+  const archCards = document.querySelectorAll('#colecciones-anteriores .m-arch-card');
+  if (archCards.length) {
+    const ARCH_PALETTE = [
+      { name: 'Beige origen (101)', hex: '#ebe4d8' },
+      { name: 'Cafe jaspe claro (102)', hex: '#9e8f80' },
+      { name: 'Cafe medio (103)', hex: '#634c3c' },
+      { name: 'Cafe chocolate (207)', hex: '#3d2a1f' },
+      { name: 'Amarillo sol intenso (104)', hex: '#e6c624' },
+      { name: 'Naranja atardecer (204)', hex: '#df851d' },
+      { name: 'Mostaza (204)', hex: '#b67d20' },
+      { name: 'Verde hoja (218)', hex: '#647634' },
+      { name: 'Verde jardin (219)', hex: '#4b6633' },
+      { name: 'Verde que te gusta (223)', hex: '#414f3d' },
+      { name: 'Verde bosque (221)', hex: '#14332a' },
+      { name: 'Rojo naranja (208)', hex: '#c72c1c' },
+      { name: 'Rojo sangre (209)', hex: '#a61414' },
+      { name: 'Vino por favor (238)', hex: '#5a1618' },
+      { name: 'Celeste cielo (225)', hex: '#5c8cb6' },
+      { name: 'Azul mora oscuro (227)', hex: '#46526d' },
+      { name: 'Lavanda (224)', hex: '#71788a' },
+      { name: 'Turquesa agua (226)', hex: '#0b707a' },
+      { name: 'Azul esfero (236)', hex: '#182b6e' },
+      { name: 'Azul marino (228)', hex: '#161f2b' },
+      { name: 'Lila (214)', hex: '#9f8799' },
+      { name: 'Morado (215)', hex: '#5b396c' },
+      { name: 'Rosa barbie (210)', hex: '#de8ca5' },
+      { name: 'Fucsia oscuro (231)', hex: '#a12554' },
+      { name: 'Rosa coral (211)', hex: '#c9715b' },
+    ];
+
+    const archStyle = document.createElement('style');
+    archStyle.textContent = `
+      #morada-arch-dialog {
+        border: 1px solid rgba(26, 20, 15, 0.12);
+        border-radius: 24px;
+        padding: 24px;
+        max-width: 720px;
+        width: calc(100% - 28px);
+        max-height: 90dvh;
+        overflow-y: auto;
+        background: #faf8f5;
+        color: #1a140f;
+        font-family: "Hanken Grotesk", sans-serif;
+        box-shadow: 0 24px 60px rgba(26, 20, 15, 0.22);
+      }
+      #morada-arch-dialog::backdrop {
+        background: rgba(26, 20, 15, 0.45);
+        backdrop-filter: blur(4px);
+      }
+      #morada-arch-dialog .mad-wrap {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+      }
+      #morada-arch-dialog .mad-img {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        border-radius: 14px;
+        display: block;
+      }
+      #morada-arch-dialog .mad-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 12px;
+      }
+      #morada-arch-dialog select {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 100%;
+        padding: 9px 30px 9px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(26, 20, 15, 0.2);
+        background-color: #ffffff;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231a140f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 11px center;
+        font-family: "Hanken Grotesk", sans-serif;
+        font-size: 13.5px;
+        color: #1a140f;
+        cursor: pointer;
+      }
+      @media (max-width: 639.98px) {
+        #morada-arch-dialog { padding: 18px; }
+        #morada-arch-dialog .mad-wrap { grid-template-columns: 1fr; gap: 14px; }
+        #morada-arch-dialog .mad-img { max-height: 240px; }
+        #morada-arch-dialog .mad-grid { grid-template-columns: 1fr; }
+      }
+    `;
+    document.head.appendChild(archStyle);
+
+    const archDlg = document.createElement('dialog');
+    archDlg.id = 'morada-arch-dialog';
+    archDlg.setAttribute('closedby', 'any');
+    document.body.appendChild(archDlg);
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      archDlg.addEventListener('click', (ev) => {
+        if (ev.target !== archDlg) return;
+        const r = archDlg.getBoundingClientRect();
+        if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) {
+          archDlg.close();
+        }
+      });
+    }
+
+    const openArchiveCustomizer = (card) => {
+      const isEn = (localStorage.getItem('morada_lang') || 'es') === 'en';
+      const imgEl = card.querySelector('.m-arch-media img');
+      const codeCat = (card.querySelector('.m-arch-eyebrow')?.textContent || '').trim();
+      const title = (card.querySelector('.m-arch-title')?.textContent || '').trim();
+      const desc = (card.querySelector('.m-arch-desc')?.textContent || '').trim();
+
+      const state = {
+        corte: isEn ? 'Women' : 'Mujer',
+        talla: 'M',
+        colorPrincipal: 'Beige origen (101)',
+        colorSecundario: 'Fucsia oscuro (231)',
+        cuello: isEn ? 'Round / Turtleneck' : 'Redondo / Tortuga',
+        pago: isEn ? 'Two installments (50% / 50%)' : 'En dos partes (50% / 50%)',
+      };
+
+      const colorOpts = ARCH_PALETTE.map((c) => `<option value="${c.name}">${c.name}</option>`).join('');
+
+      archDlg.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#6f6a63;">${codeCat}</span>
+          <button type="button" id="mad-close" aria-label="Cerrar" style="width:34px;height:34px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);background:#fff;font-size:18px;cursor:pointer;color:#1a140f;display:inline-flex;align-items:center;justify-content:center;">×</button>
+        </div>
+        <div class="mad-wrap">
+          <img class="mad-img" src="${imgEl?.getAttribute('src') || ''}" alt="${title}">
+          <div>
+            <h3 style="font-family:'Newsreader Variable',serif;font-weight:200;font-size:28px;line-height:1.1;margin:0 0 6px;">${title}</h3>
+            <p style="margin:0;font-size:14px;color:#4a453f;line-height:1.5;">${desc}</p>
+            <div class="mad-grid">
+              <div><label style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f6a63;margin-bottom:4px;">${isEn ? 'Base fit' : 'Corte base'}</label><select data-key="corte"><option>${isEn ? 'Women' : 'Mujer'}</option><option>${isEn ? 'Men' : 'Hombre'}</option></select></div>
+              <div><label style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f6a63;margin-bottom:4px;">${isEn ? 'Size' : 'Talla'}</label><select data-key="talla"><option>S</option><option selected>M</option><option>L</option><option>${isEn ? 'Custom' : 'A medida'}</option></select></div>
+              <div><label style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f6a63;margin-bottom:4px;">${isEn ? 'Main color' : 'Color principal'}</label><select data-key="colorPrincipal">${colorOpts}</select></div>
+              <div><label style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f6a63;margin-bottom:4px;">${isEn ? 'Secondary / trim' : 'Color secundario'}</label><select data-key="colorSecundario">${colorOpts}</select></div>
+              <div><label style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f6a63;margin-bottom:4px;">${isEn ? 'Collar' : 'Cuello'}</label><select data-key="cuello"><option>${isEn ? 'Round / Turtleneck' : 'Redondo / Tortuga'}</option><option>${isEn ? 'V-neck' : 'En V'}</option><option>${isEn ? 'Buttoned / Lapel' : 'Solapa / Botones'}</option></select></div>
+              <div><label style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f6a63;margin-bottom:4px;">${isEn ? 'Payment plan' : 'Forma de pago'}</label><select data-key="pago"><option>${isEn ? 'Two installments (50% / 50%)' : 'En dos partes (50% / 50%)'}</option><option>${isEn ? 'Layaway (8 weeks · starts at 75%)' : 'Alcancía (8 semanas · inicia al 75%)'}</option></select></div>
+            </div>
+            <p id="mad-summary" style="margin:12px 0 14px;font-size:13.5px;color:#1a140f;font-weight:500;line-height:1.45;"></p>
+            <a id="mad-wa" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 20px;border-radius:999px;background:#1a140f;color:#faf8f5;text-decoration:none;font-size:14px;font-weight:500;">${isEn ? 'Inquire about this piece →' : 'Consultar por esta prenda →'}</a>
+          </div>
+        </div>
+      `;
+
+      const secSel = archDlg.querySelector('select[data-key="colorSecundario"]');
+      if (secSel) secSel.value = state.colorSecundario;
+
+      const sumEl = archDlg.querySelector('#mad-summary');
+      const waBtn = archDlg.querySelector('#mad-wa');
+
+      const syncArchive = () => {
+        const summaryTxt = isEn
+          ? `Your Morada · ${title}: Fit ${state.corte} · Size ${state.talla} · Main ${state.colorPrincipal} · Trim ${state.colorSecundario} · Collar ${state.cuello} · ${state.pago}`
+          : `Tu Morada · ${title}: Corte ${state.corte} · Talla ${state.talla} · Principal ${state.colorPrincipal} · Secundario ${state.colorSecundario} · Cuello ${state.cuello} · ${state.pago}`;
+        sumEl.textContent = summaryTxt;
+        const msg = isEn
+          ? `Hello Morada, I would like to customize and inquire about this piece:\n• Piece: ${title} (${codeCat})\n• Fit: ${state.corte}\n• Size: ${state.talla}\n• Main color: ${state.colorPrincipal}\n• Secondary color: ${state.colorSecundario}\n• Collar: ${state.cuello}\n• Payment plan: ${state.pago}`
+          : `Hola Morada, quiero personalizar y consultar por esta prenda:\n• Prenda: ${title} (${codeCat})\n• Corte: ${state.corte}\n• Talla: ${state.talla}\n• Color principal: ${state.colorPrincipal}\n• Color secundario: ${state.colorSecundario}\n• Cuello: ${state.cuello}\n• Forma de pago: ${state.pago}`;
+        waBtn.href = `https://wa.me/593987053759?text=${encodeURIComponent(msg)}`;
+      };
+
+      archDlg.querySelectorAll('select[data-key]').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          state[sel.dataset.key] = sel.value;
+          syncArchive();
+        });
+      });
+      archDlg.querySelector('#mad-close').addEventListener('click', () => archDlg.close());
+      syncArchive();
+      archDlg.showModal();
+    };
+
+    archCards.forEach((card) => {
+      card.addEventListener('click', (e) => {
+        e.preventDefault();
+        openArchiveCustomizer(card);
+      });
+    });
+  }
 })();
 
   // 11. Staggered reveal animation for MUDANZA 2026 protocol & process cards
@@ -1996,5 +2184,192 @@
     });
     window.addEventListener('morada:langchange', syncAudioUI);
     syncAudioUI();
+  }
+
+  // 13. Interactive Customizer Modal for Colección 1 & Colección 2 cards in Tienda
+  const archCards = document.querySelectorAll('#colecciones-anteriores .m-arch-card');
+  if (archCards.length) {
+    const ARCH_PALETTE = [
+      { name: 'Beige origen (101)', hex: '#ebe4d8' },
+      { name: 'Cafe jaspe claro (102)', hex: '#9e8f80' },
+      { name: 'Cafe medio (103)', hex: '#634c3c' },
+      { name: 'Cafe chocolate (207)', hex: '#3d2a1f' },
+      { name: 'Amarillo sol intenso (104)', hex: '#e6c624' },
+      { name: 'Naranja atardecer (204)', hex: '#df851d' },
+      { name: 'Mostaza (204)', hex: '#b67d20' },
+      { name: 'Verde hoja (218)', hex: '#647634' },
+      { name: 'Verde jardin (219)', hex: '#4b6633' },
+      { name: 'Verde que te gusta (223)', hex: '#414f3d' },
+      { name: 'Verde bosque (221)', hex: '#14332a' },
+      { name: 'Rojo naranja (208)', hex: '#c72c1c' },
+      { name: 'Rojo sangre (209)', hex: '#a61414' },
+      { name: 'Vino por favor (238)', hex: '#5a1618' },
+      { name: 'Celeste cielo (225)', hex: '#5c8cb6' },
+      { name: 'Azul mora oscuro (227)', hex: '#46526d' },
+      { name: 'Lavanda (224)', hex: '#71788a' },
+      { name: 'Turquesa agua (226)', hex: '#0b707a' },
+      { name: 'Azul esfero (236)', hex: '#182b6e' },
+      { name: 'Azul marino (228)', hex: '#161f2b' },
+      { name: 'Lila (214)', hex: '#9f8799' },
+      { name: 'Morado (215)', hex: '#5b396c' },
+      { name: 'Rosa barbie (210)', hex: '#de8ca5' },
+      { name: 'Fucsia oscuro (231)', hex: '#a12554' },
+      { name: 'Rosa coral (211)', hex: '#c9715b' },
+    ];
+
+    const archStyle = document.createElement('style');
+    archStyle.textContent = `
+      #morada-arch-dialog {
+        border: 1px solid rgba(26, 20, 15, 0.12);
+        border-radius: 24px;
+        padding: 24px;
+        max-width: 720px;
+        width: calc(100% - 28px);
+        max-height: 90dvh;
+        overflow-y: auto;
+        background: #faf8f5;
+        color: #1a140f;
+        font-family: "Hanken Grotesk", sans-serif;
+        box-shadow: 0 24px 60px rgba(26, 20, 15, 0.22);
+      }
+      #morada-arch-dialog::backdrop {
+        background: rgba(26, 20, 15, 0.45);
+        backdrop-filter: blur(4px);
+      }
+      #morada-arch-dialog .mad-wrap {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+      }
+      #morada-arch-dialog .mad-img {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        border-radius: 14px;
+        display: block;
+      }
+      #morada-arch-dialog .mad-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 12px;
+      }
+      #morada-arch-dialog select {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 100%;
+        padding: 9px 30px 9px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(26, 20, 15, 0.2);
+        background-color: #ffffff;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231a140f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 11px center;
+        font-family: "Hanken Grotesk", sans-serif;
+        font-size: 13.5px;
+        color: #1a140f;
+        cursor: pointer;
+      }
+      @media (max-width: 639.98px) {
+        #morada-arch-dialog { padding: 18px; }
+        #morada-arch-dialog .mad-wrap { grid-template-columns: 1fr; gap: 14px; }
+        #morada-arch-dialog .mad-img { max-height: 240px; }
+        #morada-arch-dialog .mad-grid { grid-template-columns: 1fr; }
+      }
+    `;
+    document.head.appendChild(archStyle);
+
+    const archDlg = document.createElement('dialog');
+    archDlg.id = 'morada-arch-dialog';
+    archDlg.setAttribute('closedby', 'any');
+    document.body.appendChild(archDlg);
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      archDlg.addEventListener('click', (ev) => {
+        if (ev.target !== archDlg) return;
+        const r = archDlg.getBoundingClientRect();
+        if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) {
+          archDlg.close();
+        }
+      });
+    }
+
+    const openArchiveCustomizer = (card) => {
+      const isEn = (localStorage.getItem('morada_lang') || 'es') === 'en';
+      const imgEl = card.querySelector('.m-arch-media img');
+      const codeCat = (card.querySelector('.m-arch-eyebrow')?.textContent || '').trim();
+      const title = (card.querySelector('.m-arch-title')?.textContent || '').trim();
+      const desc = (card.querySelector('.m-arch-desc')?.textContent || '').trim();
+
+      const state = {
+        corte: isEn ? 'Women' : 'Mujer',
+        talla: 'M',
+        colorPrincipal: 'Beige origen (101)',
+        colorSecundario: 'Fucsia oscuro (231)',
+        cuello: isEn ? 'Round / Turtleneck' : 'Redondo / Tortuga',
+        pago: isEn ? 'Two installments (50% / 50%)' : 'En dos partes (50% / 50%)',
+      };
+
+      const colorOpts = ARCH_PALETTE.map((c) => `<option value="${c.name}">${c.name}</option>`).join('');
+
+      archDlg.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#6f6a63;">${codeCat}</span>
+          <button type="button" id="mad-close" aria-label="Cerrar" style="width:34px;height:34px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);background:#fff;font-size:18px;cursor:pointer;color:#1a140f;display:inline-flex;align-items:center;justify-content:center;">×</button>
+        </div>
+        <div class="mad-wrap">
+          <img class="mad-img" src="${imgEl?.getAttribute('src') || ''}" alt="${title}">
+          <div>
+            <h3 style="font-family:'Newsreader Variable',serif;font-weight:200;font-size:28px;line-height:1.1;margin:0 0 6px;">${title}</h3>
+            <p style="margin:0;font-size:14px;color:#4a453f;line-height:1.5;">${desc}</p>
+            <div class="mad-grid">
+              <div><label style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f6a63;margin-bottom:4px;">${isEn ? 'Base fit' : 'Corte base'}</label><select data-key="corte"><option>${isEn ? 'Women' : 'Mujer'}</option><option>${isEn ? 'Men' : 'Hombre'}</option></select></div>
+              <div><label style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f6a63;margin-bottom:4px;">${isEn ? 'Size' : 'Talla'}</label><select data-key="talla"><option>S</option><option selected>M</option><option>L</option><option>${isEn ? 'Custom' : 'A medida'}</option></select></div>
+              <div><label style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f6a63;margin-bottom:4px;">${isEn ? 'Main color' : 'Color principal'}</label><select data-key="colorPrincipal">${colorOpts}</select></div>
+              <div><label style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f6a63;margin-bottom:4px;">${isEn ? 'Secondary / trim' : 'Color secundario'}</label><select data-key="colorSecundario">${colorOpts}</select></div>
+              <div><label style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f6a63;margin-bottom:4px;">${isEn ? 'Collar' : 'Cuello'}</label><select data-key="cuello"><option>${isEn ? 'Round / Turtleneck' : 'Redondo / Tortuga'}</option><option>${isEn ? 'V-neck' : 'En V'}</option><option>${isEn ? 'Buttoned / Lapel' : 'Solapa / Botones'}</option></select></div>
+              <div><label style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f6a63;margin-bottom:4px;">${isEn ? 'Payment plan' : 'Forma de pago'}</label><select data-key="pago"><option>${isEn ? 'Two installments (50% / 50%)' : 'En dos partes (50% / 50%)'}</option><option>${isEn ? 'Layaway (8 weeks · starts at 75%)' : 'Alcancía (8 semanas · inicia al 75%)'}</option></select></div>
+            </div>
+            <p id="mad-summary" style="margin:12px 0 14px;font-size:13.5px;color:#1a140f;font-weight:500;line-height:1.45;"></p>
+            <a id="mad-wa" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 20px;border-radius:999px;background:#1a140f;color:#faf8f5;text-decoration:none;font-size:14px;font-weight:500;">${isEn ? 'Inquire about this piece →' : 'Consultar por esta prenda →'}</a>
+          </div>
+        </div>
+      `;
+
+      const secSel = archDlg.querySelector('select[data-key="colorSecundario"]');
+      if (secSel) secSel.value = state.colorSecundario;
+
+      const sumEl = archDlg.querySelector('#mad-summary');
+      const waBtn = archDlg.querySelector('#mad-wa');
+
+      const syncArchive = () => {
+        const summaryTxt = isEn
+          ? `Your Morada · ${title}: Fit ${state.corte} · Size ${state.talla} · Main ${state.colorPrincipal} · Trim ${state.colorSecundario} · Collar ${state.cuello} · ${state.pago}`
+          : `Tu Morada · ${title}: Corte ${state.corte} · Talla ${state.talla} · Principal ${state.colorPrincipal} · Secundario ${state.colorSecundario} · Cuello ${state.cuello} · ${state.pago}`;
+        sumEl.textContent = summaryTxt;
+        const msg = isEn
+          ? `Hello Morada, I would like to customize and inquire about this piece:\n• Piece: ${title} (${codeCat})\n• Fit: ${state.corte}\n• Size: ${state.talla}\n• Main color: ${state.colorPrincipal}\n• Secondary color: ${state.colorSecundario}\n• Collar: ${state.cuello}\n• Payment plan: ${state.pago}`
+          : `Hola Morada, quiero personalizar y consultar por esta prenda:\n• Prenda: ${title} (${codeCat})\n• Corte: ${state.corte}\n• Talla: ${state.talla}\n• Color principal: ${state.colorPrincipal}\n• Color secundario: ${state.colorSecundario}\n• Cuello: ${state.cuello}\n• Forma de pago: ${state.pago}`;
+        waBtn.href = `https://wa.me/593987053759?text=${encodeURIComponent(msg)}`;
+      };
+
+      archDlg.querySelectorAll('select[data-key]').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          state[sel.dataset.key] = sel.value;
+          syncArchive();
+        });
+      });
+      archDlg.querySelector('#mad-close').addEventListener('click', () => archDlg.close());
+      syncArchive();
+      archDlg.showModal();
+    };
+
+    archCards.forEach((card) => {
+      card.addEventListener('click', (e) => {
+        e.preventDefault();
+        openArchiveCustomizer(card);
+      });
+    });
   }
 })();
