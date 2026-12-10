@@ -1589,6 +1589,73 @@
       form.reset();
     });
   });
+  // 9b. Dynamic Diario Entry Hydration (?entrada=<slug>) so each card opens its assigned photo & story
+  const diarioArticle = document.querySelector('article.framer-1pg79nz');
+  if (diarioArticle) {
+    const entradaSlug = new URLSearchParams(window.location.search).get('entrada');
+    const DIARIO_ENTRIES = {
+      'las-manos-detras-de-morada': {
+        title: 'Las manos detrás de Morada.',
+        meta: 'Oficio · 5 min lectura',
+        lead: 'Diez maestras tejedoras de Gualaceo que dan vida, tiempo y memoria a cada prenda tejida a mano.',
+        img: '../assets/mudanza%20imagenes/campana/campana-mudanza-morada-modelo-sentada-sueter-azul-blanco-habitacion.jpg',
+      },
+      'entre-la-tradicion-y-la-forma': {
+        title: 'Entre la tradición y la forma: el diseño en Morada.',
+        meta: 'Oficio · 4 min lectura',
+        lead: 'Cómo el patronaje oversized y los puntos heredados dialogan con las siluetas contemporáneas.',
+        img: '../assets/mudanza%20imagenes/campana/campana-mudanza-morada-abuela-cama-sueter-pata-de-gallo-01.jpg',
+      },
+      'talleres-que-transforman': {
+        title: 'Talleres que transforman: cuando el tejido se vuelve encuentro.',
+        meta: 'Materiales · 7 min lectura',
+        lead: 'Tejer en comunidad en Gualaceo: historias de cocreación, autonomía económica y cuidado mutuo.',
+        img: '../assets/mudanza%20imagenes/campana/campana-mudanza-morada-pareja-separada-camino-rural-chalecos.jpg',
+      },
+      'cuida-tu-prenda': {
+        title: 'Cuida tu prenda, cuida el planeta.',
+        meta: 'Materiales · 6 min lectura',
+        lead: 'Guía práctica para lavar en frío, secar en plano a la sombra y alargar la vida de la lana pura de oveja.',
+        img: '../assets/mudanza%20imagenes/producto/sueter-tejido-cuello-tortuga-rayas-lila-morado-morada-02.jpg',
+      },
+      'vestir-con-proposito': {
+        title: 'Vestir con propósito: por qué elegir moda lenta.',
+        meta: 'Oficio · 3 min lectura',
+        lead: 'Elegir piezas hechas bajo pedido en 3 a 4 semanas frente a la prisa de la producción en serie.',
+        img: '../assets/mudanza%20imagenes/campana/campana-mudanza-morada-modelo-chaqueta-fucsia-rojo-perchero-01.jpg',
+      },
+      'del-hilo-al-abrigo': {
+        title: 'Del hilo al abrigo: así nace una prenda Morada.',
+        meta: 'Taller · 5 min lectura',
+        lead: 'El recorrido completo desde el teñido artesanal de la madeja hasta los acabados finales en dos agujas.',
+        img: '../assets/mudanza%20imagenes/campana/campana-mudanza-morada-modelo-chaleco-fucsia-camino-rural.jpg',
+      },
+      'espacio-que-abraza-la-diferencia': {
+        title: 'Morada: un espacio que abraza la diferencia.',
+        meta: 'Taller · 5 min lectura',
+        lead: 'Cada cuerpo y cada historia habitan distinto: por qué personalizamos medidas, cortes y colores.',
+        img: '../assets/mudanza%20imagenes/campana/campana-mudanza-morada-familia-cama-sueteres-tejidos-02.jpg',
+      },
+    };
+    const entry = entradaSlug && DIARIO_ENTRIES[entradaSlug];
+    if (entry) {
+      document.title = `${entry.title.replace(/\.$/, '')} — Diario | Morada`;
+      const heroImg = diarioArticle.previousElementSibling?.querySelector('img')
+        || document.querySelector('img[src*="campana-mudanza-morada-modelo-sentada-sueter-azul-blanco-habitacion"]');
+      if (heroImg) {
+        heroImg.src = entry.img;
+        heroImg.alt = entry.title;
+      }
+      const h1 = document.querySelector('.framer-ok4nij h1');
+      if (h1) h1.textContent = entry.title;
+      const leadEl = document.querySelector('.framer-1yri7nz p');
+      if (leadEl) leadEl.textContent = entry.lead;
+      const metaParts = entry.meta.split('·').map((x) => x.trim());
+      const catEl = document.querySelector('.framer-ok4nij')?.previousElementSibling?.querySelector('p');
+      if (catEl && metaParts[0]) catEl.textContent = metaParts[0];
+    }
+  }
+
   // 10. Language Switcher (Español / English) for international visitors
   (() => {
     const LANG_KEY = 'morada_lang';
