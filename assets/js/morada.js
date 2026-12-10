@@ -1946,6 +1946,10 @@
       ['Colección 2', 'Collection 2'],
       ['Mudanza · Colección 2026', 'Mudanza · 2026 Collection'],
       ['Fibras y colores', 'Fibers & colors'],
+      ['Eliges tu diseño, talla o medidas y combinación de colores de nuestra paleta de 25 tonos. Puedes pagar en dos partes (50% al iniciar y 50% al entregar) o mediante alcancía a 8 semanas (inicia producción al completar el 75%).', 'Choose your design, size or custom measurements, and color combination from our 25-shade palette. You can pay in two parts (50% upfront, 50% on delivery) or via an 8-week layaway plan (production starts at 75%).'],
+      ['Sí, realizamos envíos a todo Ecuador y envíos internacionales desde Cuenca/Gualaceo. Escríbenos por WhatsApp para coordinar el envío y los tiempos de entrega según tu ciudad o país.', 'Yes, we ship across Ecuador and internationally from Cuenca/Gualaceo. Message us on WhatsApp to coordinate shipping rates and delivery times for your destination.'],
+      ['Lava a mano del revés con agua fría o tibia y jabón suave. No exprimas ni uses secadora; retira el exceso de agua presionando con una toalla y seca a la sombra en superficie plana.', 'Hand wash inside out in cold or lukewarm water with mild soap. Do not wring or tumble dry; press out excess water with a towel and dry flat in the shade.'],
+      ['Cada prenda se teje a mano en Gualaceo bajo pedido en un plazo de 3 a 4 semanas. Para conservarla por años, lávala a mano del revés en agua fría o tibia, sin exprimir y sécala en plano a la sombra.', 'Each garment is hand-knitted to order in Gualaceo in 3 to 4 weeks. To keep it looking its best for years, hand wash inside out in cold or lukewarm water without wringing and dry flat in the shade.'],
       ['C1-01 — Colección 1', 'C1-01 — Collection 1'],
       ['C1-02 — Colección 1', 'C1-02 — Collection 1'],
       ['C1-03 — Colección 1', 'C1-03 — Collection 1'],
@@ -2766,6 +2770,65 @@
         e.preventDefault();
         goHome();
       }
+    });
+  });
+
+  // 17. Interactive FAQ Accordions (populate closed SSR answers & toggle open/close)
+  const FAQ_ANSWERS = {
+    '¿Cómo funciona el proceso de compra?': 'Eliges tu diseño, talla o medidas y combinación de colores de nuestra paleta de 25 tonos. Puedes pagar en dos partes (50% al iniciar y 50% al entregar) o mediante alcancía a 8 semanas (inicia producción al completar el 75%).',
+    '¿Hacen envíos internacionales?': 'Sí, realizamos envíos a todo Ecuador y envíos internacionales desde Cuenca/Gualaceo. Escríbenos por WhatsApp para coordinar el envío y los tiempos de entrega según tu ciudad o país.',
+    '¿Cómo cuido mi prenda artesanal de lana de oveja?': 'Lava a mano del revés con agua fría o tibia y jabón suave. No exprimas ni uses secadora; retira el exceso de agua presionando con una toalla y seca a la sombra en superficie plana.',
+    '¿Cuánto tarda una prenda bajo pedido y cómo la cuido?': 'Cada prenda se teje a mano en Gualaceo bajo pedido en un plazo de 3 a 4 semanas. Para conservarla por años, lávala a mano del revés en agua fría o tibia, sin exprimir y sécala en plano a la sombra.',
+  };
+
+  document.querySelectorAll('[data-framer-name="FAQ"] [data-framer-name="Row"][role="button"], .framer-WLdpL [data-framer-name="Row"][role="button"]').forEach((row) => {
+    const item = row.closest('.framer-WLdpL') || row.parentElement?.parentElement;
+    if (!item) return;
+
+    row.style.cursor = 'pointer';
+    const qText = (row.querySelector('h5, h4, p')?.textContent || '').trim();
+    let answer = item.querySelector('[data-framer-name="Answer"]');
+
+    if (!answer && FAQ_ANSWERS[qText]) {
+      answer = document.createElement('div');
+      answer.className = 'framer-1pld0t1';
+      answer.setAttribute('data-framer-name', 'Answer');
+      answer.style.cssText = 'padding:0 0 18px 0;display:none;';
+      const p = document.createElement('p');
+      p.className = 'framer-text';
+      p.style.cssText = 'font-family:"Hanken Grotesk",sans-serif;font-size:15px;line-height:1.55;color:var(--token-692b8633-804b-495f-bf19-85d93807fcbd, #4a4845);margin:0;';
+      p.textContent = FAQ_ANSWERS[qText];
+      answer.appendChild(p);
+      const rowWrap = row.parentElement;
+      if (rowWrap && rowWrap.parentElement) {
+        rowWrap.insertAdjacentElement('afterend', answer);
+      } else {
+        item.appendChild(answer);
+      }
+    }
+
+    const syncIcon = (expanded) => {
+      const useEl = row.querySelector('svg use');
+      if (useEl) {
+        useEl.setAttribute('href', expanded ? '#1154518178' : '#3356954461');
+      }
+      if (answer) {
+        answer.style.display = expanded ? 'block' : 'none';
+      }
+    };
+
+    const toggleFaq = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const isOpen = row.getAttribute('aria-expanded') === 'true';
+      const next = !isOpen;
+      row.setAttribute('aria-expanded', next ? 'true' : 'false');
+      syncIcon(next);
+    };
+
+    row.addEventListener('click', toggleFaq);
+    row.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') toggleFaq(e);
     });
   });
   })();
