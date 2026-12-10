@@ -2706,7 +2706,7 @@
       { label: 'Mudanza · Colección 2026', href: `${rootPrefix}tienda/` },
       { label: 'Colección 1', href: `${rootPrefix}tienda/#colecciones-anteriores` },
       { label: 'Colección 2', href: `${rootPrefix}tienda/#colecciones-anteriores` },
-      { label: 'Nuestras artesanas', href: `${rootPrefix}tienda/#tienda-artesanas` },
+      { label: 'Nuestras artesanas', href: `${rootPrefix}nosotros/#tienda-artesanas` },
       { label: 'Fibras y colores', href: `${rootPrefix}fibras/` },
     ];
     colLinks.forEach((a, idx) => {
