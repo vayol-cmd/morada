@@ -794,6 +794,21 @@
           <a href="${rootPrefix}levedad/" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);font-size:13px;text-decoration:none;color:#1a140f;">06. Levedad</a>
         </div>
       </div>
+      <div style="padding:10px 4px 12px;border-bottom:1px solid rgba(26,20,15,0.08);display:flex;flex-direction:column;gap:8px;">
+        <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#7a746c;">Colección 1</span>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a href="${rootPrefix}bloques-de-color/" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);font-size:13px;text-decoration:none;color:#1a140f;">Bloques de color</a>
+          <a href="${rootPrefix}juego-de-color/" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);font-size:13px;text-decoration:none;color:#1a140f;">Juego de color</a>
+          <a href="${rootPrefix}lineas/" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);font-size:13px;text-decoration:none;color:#1a140f;">Líneas</a>
+        </div>
+      </div>
+      <div style="padding:10px 4px 12px;border-bottom:1px solid rgba(26,20,15,0.08);display:flex;flex-direction:column;gap:8px;">
+        <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#7a746c;">Colección 2</span>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a href="${rootPrefix}chalecos/" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);font-size:13px;text-decoration:none;color:#1a140f;">Chalecos</a>
+          <a href="${rootPrefix}manchas/" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);font-size:13px;text-decoration:none;color:#1a140f;">Manchas</a>
+        </div>
+      </div>
       <a href="${rootPrefix}nosotros/" style="padding:12px 4px;font-size:18px;text-decoration:none;color:#1a140f;border-bottom:1px solid rgba(26,20,15,0.08);">Nosotros</a>
       <a href="${rootPrefix}el-proceso/" style="padding:12px 4px;font-size:18px;text-decoration:none;color:#1a140f;border-bottom:1px solid rgba(26,20,15,0.08);">El proceso</a>
       <a href="${rootPrefix}fibras/" style="padding:12px 4px;font-size:18px;text-decoration:none;color:#1a140f;border-bottom:1px solid rgba(26,20,15,0.08);">Fibras y materiales</a>
@@ -1927,6 +1942,10 @@
       ['Colección 2 · 3 piezas', 'Collection 2 · 3 pieces'],
       ['Colección 1 · 3 diseños', 'Collection 1 · 3 designs'],
       ['Colección 2 · 2 diseños', 'Collection 2 · 2 designs'],
+      ['Colección 1', 'Collection 1'],
+      ['Colección 2', 'Collection 2'],
+      ['Mudanza · Colección 2026', 'Mudanza · 2026 Collection'],
+      ['Fibras y colores', 'Fibers & colors'],
       ['C1-01 — Colección 1', 'C1-01 — Collection 1'],
       ['C1-02 — Colección 1', 'C1-02 — Collection 1'],
       ['C1-03 — Colección 1', 'C1-03 — Collection 1'],
@@ -2675,6 +2694,25 @@
       else if (e.key === 'ArrowRight') showSlide(curIdx + 1);
       else if (e.key === '+' || e.key === '=') setZoom(scale + 0.5);
       else if (e.key === '-') setZoom(scale - 0.5);
+    });
+  }
+
+  // 15. Update Footer Collection column across all pages to include Mudanza, Colección 1 & Colección 2
+  const footerColNav = document.querySelector('footer nav[data-framer-name="COLLECTION"]');
+  if (footerColNav) {
+    const colLinks = footerColNav.querySelectorAll('a');
+    const colItems = [
+      { label: 'Todas las prendas', href: `${rootPrefix}tienda/` },
+      { label: 'Mudanza · Colección 2026', href: `${rootPrefix}tienda/` },
+      { label: 'Colección 1', href: `${rootPrefix}tienda/#colecciones-anteriores` },
+      { label: 'Colección 2', href: `${rootPrefix}tienda/#colecciones-anteriores` },
+      { label: 'Nuestras artesanas', href: `${rootPrefix}tienda/#tienda-artesanas` },
+      { label: 'Fibras y colores', href: `${rootPrefix}fibras/` },
+    ];
+    colLinks.forEach((a, idx) => {
+      if (!colItems[idx]) return;
+      a.textContent = colItems[idx].label;
+      a.setAttribute('href', colItems[idx].href);
     });
   }
   })();
