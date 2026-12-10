@@ -1217,7 +1217,7 @@
         appearance: none;
         -webkit-appearance: none;
         width: 100%;
-        padding: 10px 32px 10px 14px;
+        padding: 8px 30px 8px 12px;
         border-radius: 999px;
         border: 1px solid rgba(26, 20, 15, 0.2);
         background-color: #faf8f5;
@@ -1336,6 +1336,7 @@
         gPago
       );
     } else if (isC12) {
+      gPago.style.gridColumn = '1 / -1';
       customizer.append(
         makeSelectGroup('Formato / Silueta', ['Suéter cerrado', 'Abierta / Cárdigan', 'Chaleco', 'Bufanda'], 'formato'),
         makeSelectGroup('Cuello', ['Redondo / Tortuga', 'En V', 'Solapa / Botones'], 'cuello'),
@@ -1400,13 +1401,25 @@
       if (icon) icon.textContent = sizeGuide.open ? '−' : '+';
     });
 
-    customizer.append(note, summary, sizeGuide);
+    customizer.append(summary);
 
     // Hide original static size label/pills and insert customizer
     const prevLabel = pillsContainer.previousElementSibling;
     if (prevLabel) prevLabel.style.display = 'none';
     pillsContainer.style.display = 'none';
     sizeWrapper.appendChild(customizer);
+
+    // Place note and size guide below the primary CTA button so the button stays above the fold
+    const enquiryWrap = document.querySelector('[data-framer-name="Enquiry actions"]');
+    if (enquiryWrap && enquiryWrap.parentElement) {
+      const postCta = document.createElement('div');
+      postCta.id = 'morada-post-cta';
+      postCta.style.cssText = 'display:flex;flex-direction:column;gap:10px;width:100%;margin-top:8px;font-family:"Hanken Grotesk",sans-serif;';
+      postCta.append(note, sizeGuide);
+      enquiryWrap.insertAdjacentElement('afterend', postCta);
+    } else {
+      customizer.append(note, sizeGuide);
+    }
 
     const formatPrice = (val) => {
       if (val === undefined || val === null) return '';
