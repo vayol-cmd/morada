@@ -1010,15 +1010,6 @@
       { title: '04. Doble lado — Dos direcciones', url: `${rootPrefix}doble-lado/`, keywords: 'doble lado dos direcciones reversible chaleco dd01 dd02 dd03' },
       { title: '05. Deconstrucción — Fragmentos de una casa', url: `${rootPrefix}deconstruccion/`, keywords: 'deconstruccion fragmentos casa conceptual chaleco d01 d02' },
       { title: '06. Levedad — Siembra y futuro', url: `${rootPrefix}levedad/`, keywords: 'levedad siembra futuro historia propia bordes l01 sueter' },
-      { title: 'C1-01. Cárdigan Gris Topo & Fucsia — Colección 1', url: `${rootPrefix}c1-gris-topo/`, keywords: 'coleccion 1 cardigan gris topo fucsia lineas cuadros' },
-      { title: 'C1-02. Cárdigan Rosa & Mangas Rojas — Colección 1', url: `${rootPrefix}c1-rosa-mangas-rojas/`, keywords: 'coleccion 1 cardigan rosa mangas rojas juego color' },
-      { title: 'C1-03. Suéter Azul Petróleo & Rosa — Colección 1', url: `${rootPrefix}c1-azul-petroleo/`, keywords: 'coleccion 1 sueter azul petroleo rosa bloques color' },
-      { title: 'C1-04. Suéter Bicolor Crema & Fucsia — Colección 1', url: `${rootPrefix}c1-bicolor-fucsia/`, keywords: 'coleccion 1 sueter bicolor crema fucsia cuadros' },
-      { title: 'C1-05. Suéter Crema Cuadros Fucsia — Colección 1', url: `${rootPrefix}c1-crema-cuadros/`, keywords: 'coleccion 1 sueter crema cuadros fucsia lineas' },
-      { title: 'C1-06. Suéter Fucsia Puño Crema — Colección 1', url: `${rootPrefix}c1-fucsia-puno-crema/`, keywords: 'coleccion 1 sueter fucsia puno crema juego color' },
-      { title: 'C2-01. Suéter Crema & Mangas Color — Colección 2', url: `${rootPrefix}c2-crema-mangas-color/`, keywords: 'coleccion 2 sueter crema mangas color manchas' },
-      { title: 'C2-02. Suéter Rosa Cuello Azul — Colección 2', url: `${rootPrefix}c2-rosa-cuello-azul/`, keywords: 'coleccion 2 sueter rosa cuello azul manchas' },
-      { title: 'C2-03. Suéter Verde Oliva Cuadros Crema — Colección 2', url: `${rootPrefix}c2-verde-oliva/`, keywords: 'coleccion 2 sueter verde oliva cuadros crema chaleco' },
       { title: 'Nuestra Historia — Gualaceo y Diseño', url: `${rootPrefix}nosotros/`, keywords: 'historia nosotros artesanas ecuador gualaceo caridad carrion' },
       { title: 'El Proceso — 8 pasos y diario de taller', url: `${rootPrefix}el-proceso/`, keywords: 'proceso diario journal taller oficio 8 pasos 3 a 4 semanas' },
       { title: 'Notas del Taller — Mañanas lentas', url: `${rootPrefix}diario/`, keywords: 'notas fundadora proceso lento' },
@@ -1091,15 +1082,6 @@
       'doble-lado': 'Chaleco Doble lado (04)',
       deconstruccion: 'Chaleco Deconstrucción (05)',
       levedad: 'Suéter Levedad (06)',
-      'c1-gris-topo': 'Cárdigan Gris Topo & Fucsia (C1-01)',
-      'c1-rosa-mangas-rojas': 'Cárdigan Rosa & Mangas Rojas (C1-02)',
-      'c1-azul-petroleo': 'Suéter Azul Petróleo & Rosa (C1-03)',
-      'c1-bicolor-fucsia': 'Suéter Bicolor Crema & Fucsia (C1-04)',
-      'c1-crema-cuadros': 'Suéter Crema Cuadros Fucsia (C1-05)',
-      'c1-fucsia-puno-crema': 'Suéter Fucsia Puño Crema (C1-06)',
-      'c2-crema-mangas-color': 'Suéter Crema & Mangas Color (C2-01)',
-      'c2-rosa-cuello-azul': 'Suéter Rosa Cuello Azul (C2-02)',
-      'c2-verde-oliva': 'Suéter Verde Oliva Cuadros Crema (C2-03)',
     };
     const productType = PRODUCT_NAMES[slug] || (document.body.dataset.moradaProduct || document.title.split('—')[0] || 'Prenda').trim();
 
@@ -1156,15 +1138,6 @@
         Mujer: { S: 145, M: 145, L: 148 },
         Hombre: { S: 148, M: 152, L: 152 },
       },
-      'c1-gris-topo': { Mujer: { S: 145, M: 150, L: 155 }, Hombre: { S: 155, M: 160, L: 165 } },
-      'c1-rosa-mangas-rojas': { Mujer: { S: 145, M: 150, L: 155 }, Hombre: { S: 155, M: 160, L: 165 } },
-      'c1-azul-petroleo': { Mujer: { S: 145, M: 150, L: 155 }, Hombre: { S: 155, M: 160, L: 165 } },
-      'c1-bicolor-fucsia': { Mujer: { S: 145, M: 150, L: 155 }, Hombre: { S: 155, M: 160, L: 165 } },
-      'c1-crema-cuadros': { Mujer: { S: 145, M: 150, L: 155 }, Hombre: { S: 155, M: 160, L: 165 } },
-      'c1-fucsia-puno-crema': { Mujer: { S: 145, M: 150, L: 155 }, Hombre: { S: 155, M: 160, L: 165 } },
-      'c2-crema-mangas-color': { Mujer: { S: 145, M: 150, L: 155 }, Hombre: { S: 155, M: 160, L: 165 } },
-      'c2-rosa-cuello-azul': { Mujer: { S: 145, M: 150, L: 155 }, Hombre: { S: 155, M: 160, L: 165 } },
-      'c2-verde-oliva': { Mujer: { S: 145, M: 150, L: 155 }, Hombre: { S: 155, M: 160, L: 165 } },
     };
 
     const REF_OPTIONS = {
@@ -1176,30 +1149,19 @@
 
     const isDeconstruccion = slug === 'deconstruccion';
     const isLevedad = slug === 'levedad';
-    const isArchiveCollection = slug.startsWith('c1-') || slug.startsWith('c2-');
-    const defaultArchiveFormat = (slug === 'c1-gris-topo' || slug === 'c1-rosa-mangas-rojas') ? 'Abierta (cárdigan)' : 'Suéter';
 
     const state = isDeconstruccion
       ? { corte: 'Mujer', talla: 'M', edicion: 'D01 (Rojo sobre crudo)', pago: 'En dos partes (50% / 50%)' }
       : isLevedad
         ? { corte: 'Mujer', talla: 'M', bordes: 'Fucsia oscuro (231)', pago: 'En dos partes (50% / 50%)' }
-        : isArchiveCollection
-          ? {
-              corte: 'Mujer',
-              talla: 'M',
-              formato: defaultArchiveFormat,
-              colorPrincipal: 'Beige origen (101)',
-              colorSecundario: 'Fucsia oscuro (231)',
-              pago: 'En dos partes (50% / 50%)',
-            }
-          : {
-              corte: 'Mujer',
-              talla: 'M',
-              referencia: (REF_OPTIONS[slug] || ['Personalizado (paleta)'])[0],
-              colorPrincipal: 'Beige origen (101)',
-              colorSecundario: 'Fucsia oscuro (231)',
-              pago: 'En dos partes (50% / 50%)',
-            };
+        : {
+            corte: 'Mujer',
+            talla: 'M',
+            referencia: (REF_OPTIONS[slug] || ['Personalizado (paleta)'])[0],
+            colorPrincipal: 'Beige origen (101)',
+            colorSecundario: 'Fucsia oscuro (231)',
+            pago: 'En dos partes (50% / 50%)',
+          };
 
     const customizer = document.createElement('div');
     customizer.id = 'morada-customizer';
@@ -1332,13 +1294,6 @@
         makeSelectGroup('Color de bordes (Base Beige origen 101)', MUDANZA_PALETTE, 'bordes', MUDANZA_PALETTE),
         gPago
       );
-    } else if (isArchiveCollection) {
-      customizer.append(
-        makeSelectGroup('Formato / Silueta', ['Suéter', 'Abierta (cárdigan)', 'Chaleco', 'Bufanda'], 'formato'),
-        gPago,
-        makeSelectGroup('Color principal', MUDANZA_PALETTE, 'colorPrincipal', MUDANZA_PALETTE),
-        makeSelectGroup('Color secundario / detalle', MUDANZA_PALETTE, 'colorSecundario', MUDANZA_PALETTE)
-      );
     } else {
       const refs = REF_OPTIONS[slug] || ['Personalizado (paleta)'];
       customizer.append(
@@ -1355,30 +1310,14 @@
       ? 'Nota: Las prendas son oversized. Pieza de edición única disponible exclusivamente en D01 y D02.'
       : isLevedad
         ? 'Nota: Las prendas son oversized. En esta pieza lo único que cambia de color son los bordes.'
-        : isArchiveCollection
-          ? 'Nota: Las prendas son oversized. También se puede confeccionar abierta (cárdigan), chaleco o bufanda dentro de la propuesta de la colección.'
-          : 'Nota: Las prendas son oversized. Morada no trabaja con el negro para prendas completas, únicamente para detalles.';
+        : 'Nota: Las prendas son oversized. Morada no trabaja con el negro para prendas completas, únicamente para detalles.';
 
     const summary = document.createElement('p');
     summary.style.cssText = 'grid-column:1/-1;margin:2px 0 0;font-size:14px;color:#1a140f;line-height:1.45;font-weight:500;';
 
     const sizeGuide = document.createElement('details');
     sizeGuide.id = 'morada-size-guide';
-    sizeGuide.innerHTML = isArchiveCollection
-      ? `
-      <summary><span>Cuadro de medidas base (ancho de espalda)</span><span>+</span></summary>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead><tr><th>Corte</th><th>Talla S</th><th>Talla M</th><th>Talla L</th><th>Manga / Largo</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Mujer</strong></td><td>42 cm ($145)</td><td>45 cm ($150)</td><td>50 cm ($155)</td><td>Manga 51 cm · Largo 54–58 cm</td></tr>
-            <tr><td><strong>Hombre</strong></td><td>50 cm ($155)</td><td>55 cm ($160)</td><td>60 cm ($165)</td><td>Manga 55 cm · Largo 60–65 cm</td></tr>
-          </tbody>
-        </table>
-        <p style="margin:8px 0 0;font-size:12px;color:#6f6a63;">Las prendas son oversized. Cada pieza permite personalizar color, formato y medidas según tu necesidad.</p>
-      </div>
-    `
-      : `
+    sizeGuide.innerHTML = `
       <summary><span>Cuadro de medidas base (ancho de espalda)</span><span>+</span></summary>
       <div style="overflow-x:auto;">
         <table>
@@ -1426,7 +1365,6 @@
         ? {
             corte: 'Fit',
             talla: 'Size',
-            formato: 'Format',
             edicion: 'Edition',
             bordes: 'Trim color',
             referencia: 'Reference',
@@ -1437,7 +1375,6 @@
         : {
             corte: 'Corte',
             talla: 'Talla',
-            formato: 'Formato',
             edicion: 'Edición',
             bordes: 'Color de bordes',
             referencia: 'Referencia',
@@ -1451,11 +1388,9 @@
         ? `Your Morada · ${productType} (${currentPriceText}): ${parts.join(' · ')}`
         : `Tu Morada · ${productType} (${currentPriceText}): ${parts.join(' · ')}`;
 
-      const colLabelEs = slug.startsWith('c1-') ? 'Colección 1' : slug.startsWith('c2-') ? 'Colección 2' : 'la colección MUDANZA 2026';
-      const colLabelEn = slug.startsWith('c1-') ? 'Collection 1' : slug.startsWith('c2-') ? 'Collection 2' : 'MUDANZA 2026';
       const waMsg = isEn
-        ? `Hello Morada, I would like to build my ${colLabelEn} piece:\n• Piece: ${productType}\n• Estimated price: ${currentPriceText}\n${entries.map(([k, v]) => `• ${labelMap[k] || k}: ${v}`).join('\n')}`
-        : `Hola Morada, quiero construir mi prenda de ${colLabelEs}:\n• Prenda: ${productType}\n• Valor estimado: ${currentPriceText}\n${entries.map(([k, v]) => `• ${labelMap[k] || k}: ${v}`).join('\n')}`;
+        ? `Hello Morada, I would like to build my MUDANZA 2026 piece:\n• Piece: ${productType}\n• Estimated price: ${currentPriceText}\n${entries.map(([k, v]) => `• ${labelMap[k] || k}: ${v}`).join('\n')}`
+        : `Hola Morada, quiero construir mi prenda de la colección MUDANZA 2026:\n• Prenda: ${productType}\n• Valor estimado: ${currentPriceText}\n${entries.map(([k, v]) => `• ${labelMap[k] || k}: ${v}`).join('\n')}`;
       const waHref = `https://wa.me/593987053759?text=${encodeURIComponent(waMsg)}`;
       enquiryLinks.forEach((link) => {
         link.href = waHref;
@@ -1904,8 +1839,23 @@
       ['Archivo · Colecciones anteriores', 'Archive · Previous collections'],
       ['Colección 1 y Colección 2.', 'Collection 1 & Collection 2.'],
       ['Piezas de nuestras primeras colecciones tejidas a mano en Gualaceo, disponibles bajo pedido en tus colores favoritos.', 'Pieces from our earliest hand-knitted collections in Gualaceo, available made-to-order in your favorite colors.'],
+      ['Diseños de nuestras primeras dos colecciones tejidos a mano en Gualaceo. Todos se personalizan en color, talla y formato (cerrada, abierta, chaleco o bufanda).', 'Designs from our first two collections hand-knitted in Gualaceo. All can be customized in color, size, and format (closed, open cardigan, vest, or scarf).'],
       ['Colección 1 · 6 piezas', 'Collection 1 · 6 pieces'],
       ['Colección 2 · 3 piezas', 'Collection 2 · 3 pieces'],
+      ['Colección 1 · 3 diseños', 'Collection 1 · 3 designs'],
+      ['Colección 2 · 2 diseños', 'Collection 2 · 2 designs'],
+      ['C1-01 — Colección 1', 'C1-01 — Collection 1'],
+      ['C1-02 — Colección 1', 'C1-02 — Collection 1'],
+      ['C1-03 — Colección 1', 'C1-03 — Collection 1'],
+      ['C2-01 — Colección 2', 'C2-01 — Collection 2'],
+      ['C2-02 — Colección 2', 'C2-02 — Collection 2'],
+      ['Bloques de color', 'Color Blocks'],
+      ['Juego de color', 'Color Play'],
+      ['Líneas', 'Lines'],
+      ['Chalecos', 'Vests'],
+      ['Manchas', 'Spots'],
+      ['Personalizable en color, talla y formato (cerrada, abierta, chaleco o bufanda)', 'Customizable in color, size, and format (closed, open cardigan, vest, or scarf)'],
+      ['Personalizable en color, talla y formato · Colección 2', 'Customizable in color, size, and format · Collection 2'],
       ['Consultar →', 'Inquire →'],
       ['Personalizar →', 'Customize →'],
       ['Tejido a mano en Gualaceo · Colección 1', 'Hand-knitted in Gualaceo · Collection 1'],
@@ -1914,17 +1864,6 @@
       ['Manos detrás de Morada · Gualaceo', 'Hands behind Morada · Gualaceo'],
       ['Nuestras artesanas.', 'Our artisans.'],
       ['Cada prenda nace en cocreación con Victoria Ruiz, Ana Ruiz, María Ruiz, Martha Ruiz, Elsa Borja, Ana Borja, Maribel Lucero, Ruth Lucero, Carmita Cuji y Luisa Muy.', 'Every piece is co-created with Victoria Ruiz, Ana Ruiz, María Ruiz, Martha Ruiz, Elsa Borja, Ana Borja, Maribel Lucero, Ruth Lucero, Carmita Cuji & Luisa Muy.'],
-      ['Colección 1 · Diseño de Archivo', 'Collection 1 · Archive Design'],
-      ['Colección 2 · Diseño de Archivo', 'Collection 2 · Archive Design'],
-      ['Cárdigan Gris Topo & Fucsia', 'Charcoal & Fuchsia Cardigan'],
-      ['Cárdigan Rosa & Mangas Rojas', 'Pink & Red-Sleeve Cardigan'],
-      ['Suéter Azul Petróleo & Rosa', 'Petrol Blue & Pink Sweater'],
-      ['Suéter Bicolor Crema & Fucsia', 'Cream & Fuchsia Bicolor Sweater'],
-      ['Suéter Crema Cuadros Fucsia', 'Cream & Fuchsia Grid Sweater'],
-      ['Suéter Fucsia Puño Crema', 'Fuchsia & Cream-Cuff Sweater'],
-      ['Suéter Crema & Mangas Color', 'Cream & Color-Sleeve Sweater'],
-      ['Suéter Rosa Cuello Azul', 'Pink & Blue-Collar Sweater'],
-      ['Suéter Verde Oliva Cuadros Crema', 'Olive & Cream Grid Sweater'],
     ]);
 
     const originals = new WeakMap();
@@ -2031,23 +1970,306 @@
     syncAudioUI();
   }
 
+  // 13. Interactive Customizer Modal for Colección 1 & Colección 2 cards in Tienda
+  const archCards = document.querySelectorAll('#colecciones-anteriores .m-arch-card');
+  if (archCards.length) {
+    const ARCH_PALETTE = [
+      { name: 'Beige origen (101)', hex: '#ebe4d8' },
+      { name: 'Cafe jaspe claro (102)', hex: '#9e8f80' },
+      { name: 'Cafe medio (103)', hex: '#634c3c' },
+      { name: 'Cafe chocolate (207)', hex: '#3d2a1f' },
+      { name: 'Amarillo sol intenso (104)', hex: '#e6c624' },
+      { name: 'Naranja atardecer (204)', hex: '#df851d' },
+      { name: 'Mostaza (204)', hex: '#b67d20' },
+      { name: 'Verde hoja (218)', hex: '#647634' },
+      { name: 'Verde jardin (219)', hex: '#4b6633' },
+      { name: 'Verde que te gusta (223)', hex: '#414f3d' },
+      { name: 'Verde bosque (221)', hex: '#14332a' },
+      { name: 'Rojo naranja (208)', hex: '#c72c1c' },
+      { name: 'Rojo sangre (209)', hex: '#a61414' },
+      { name: 'Vino por favor (238)', hex: '#5a1618' },
+      { name: 'Celeste cielo (225)', hex: '#5c8cb6' },
+      { name: 'Azul mora oscuro (227)', hex: '#46526d' },
+      { name: 'Lavanda (224)', hex: '#71788a' },
+      { name: 'Turquesa agua (226)', hex: '#0b707a' },
+      { name: 'Azul esfero (236)', hex: '#182b6e' },
+      { name: 'Azul marino (228)', hex: '#161f2b' },
+      { name: 'Lila (214)', hex: '#9f8799' },
+      { name: 'Morado (215)', hex: '#5b396c' },
+      { name: 'Rosa barbie (210)', hex: '#de8ca5' },
+      { name: 'Fucsia oscuro (231)', hex: '#a12554' },
+      { name: 'Rosa coral (211)', hex: '#c9715b' },
+    ];
 
-  // 11. Staggered reveal animation for MUDANZA 2026 protocol & process cards
-  if (!prefersReducedMotion) {
-    const mCards = document.querySelectorAll("#mudanza-proceso-8 .mp-card, #mudanza-protocolo .m-card");
-    if (mCards.length && "IntersectionObserver" in window) {
-      mCards.forEach((card, idx) => {
-        card.classList.add("morada-card-hidden");
-        card.style.transitionDelay = `${(idx % 4) * 75}ms`;
+    const archStyle = document.createElement('style');
+    archStyle.textContent = `
+      #morada-arch-dialog {
+        border: 1px solid rgba(26, 20, 15, 0.12);
+        border-radius: 24px;
+        padding: 24px;
+        max-width: 720px;
+        width: calc(100% - 28px);
+        max-height: 90dvh;
+        overflow-y: auto;
+        background: #faf8f5;
+        color: #1a140f;
+        font-family: "Hanken Grotesk", sans-serif;
+        box-shadow: 0 24px 60px rgba(26, 20, 15, 0.22);
+      }
+      #morada-arch-dialog::backdrop {
+        background: rgba(26, 20, 15, 0.45);
+        backdrop-filter: blur(4px);
+      }
+      #morada-arch-dialog .mad-wrap {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+      }
+      #morada-arch-dialog .mad-img {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        border-radius: 14px;
+        display: block;
+      }
+      #morada-arch-dialog .mad-thumbs {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding: 8px 2px 4px;
+        scrollbar-width: thin;
+      }
+      #morada-arch-dialog .mad-thumb {
+        flex: 0 0 auto;
+        width: 46px;
+        height: 60px;
+        padding: 0;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 2px solid transparent;
+        background: #ede9e0;
+        cursor: pointer;
+        opacity: 0.72;
+        transition: opacity 0.2s ease, border-color 0.2s ease;
+      }
+      #morada-arch-dialog .mad-thumb.is-active,
+      #morada-arch-dialog .mad-thumb:hover {
+        opacity: 1;
+        border-color: #1a140f;
+      }
+      #morada-arch-dialog .mad-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      #morada-arch-dialog .mad-price-row {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 6px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(26, 20, 15, 0.06);
+        font-size: 13px;
+        color: #1a140f;
+      }
+      #morada-arch-dialog .mad-size-guide {
+        margin-top: 10px;
+        padding: 9px 12px;
+        border-radius: 12px;
+        border: 1px solid rgba(26, 20, 15, 0.12);
+        background: rgba(255, 255, 255, 0.7);
+        font-size: 12px;
+        line-height: 1.5;
+        color: #4a453f;
+      }
+      #morada-arch-dialog .mad-size-guide summary {
+        cursor: pointer;
+        font-weight: 500;
+        color: #1a140f;
+      }
+      #morada-arch-dialog .mad-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 12px;
+      }
+      #morada-arch-dialog select {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 100%;
+        padding: 9px 30px 9px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(26, 20, 15, 0.2);
+        background-color: #ffffff;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231a140f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 11px center;
+        font-family: "Hanken Grotesk", sans-serif;
+        font-size: 13.5px;
+        color: #1a140f;
+        cursor: pointer;
+      }
+      @media (max-width: 639.98px) {
+        #morada-arch-dialog { padding: 18px; }
+        #morada-arch-dialog .mad-wrap { grid-template-columns: 1fr; gap: 14px; }
+        #morada-arch-dialog .mad-img { max-height: 240px; }
+        #morada-arch-dialog .mad-grid { grid-template-columns: 1fr; }
+      }
+    `;
+    document.head.appendChild(archStyle);
+
+    const archDlg = document.createElement('dialog');
+    archDlg.id = 'morada-arch-dialog';
+    archDlg.setAttribute('closedby', 'any');
+    document.body.appendChild(archDlg);
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      archDlg.addEventListener('click', (ev) => {
+        if (ev.target !== archDlg) return;
+        const r = archDlg.getBoundingClientRect();
+        if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) {
+          archDlg.close();
+        }
       });
-      const cardObserver = new IntersectionObserver((entries, obs) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.remove("morada-card-hidden");
-          obs.unobserve(entry.target);
-        });
-      }, { threshold: 0.12 });
-      mCards.forEach((card) => cardObserver.observe(card));
     }
+
+    const C12_PRICE_TABLE = {
+      Mujer: { S: '$145', M: '$150', L: '$155', 'A medida': 'Desde $150' },
+      Hombre: { S: '$155', M: '$160', L: '$165', 'A medida': 'Desde $160' },
+      Women: { S: '$145', M: '$150', L: '$155', Custom: 'From $150' },
+      Men: { S: '$155', M: '$160', L: '$165', Custom: 'From $160' },
+    };
+    const C12_BACK_WIDTH = {
+      Mujer: { S: '42 cm', M: '45 cm', L: '50 cm', 'A medida': 'A tu medida' },
+      Hombre: { S: '50 cm', M: '55 cm', L: '60 cm', 'A medida': 'A tu medida' },
+      Women: { S: '42 cm', M: '45 cm', L: '50 cm', Custom: 'Custom fit' },
+      Men: { S: '50 cm', M: '55 cm', L: '60 cm', Custom: 'Custom fit' },
+    };
+
+    const openArchiveCustomizer = (card) => {
+      const isEn = (localStorage.getItem('morada_lang') || 'es') === 'en';
+      const imgEl = card.querySelector('.m-arch-media img');
+      const mainSrc = imgEl?.getAttribute('src') || '';
+      const rawGallery = (card.dataset.gallery || '').split(',').map((s) => s.trim()).filter(Boolean);
+      const gallery = rawGallery.length ? rawGallery : (mainSrc ? [mainSrc] : []);
+      const codeCat = (card.querySelector('.m-arch-eyebrow')?.textContent || '').trim();
+      const title = (card.querySelector('.m-arch-title')?.textContent || '').trim();
+      const desc = (card.querySelector('.m-arch-desc')?.textContent || '').trim();
+      const defFmt = card.dataset.defaultFormato || '';
+
+      const formatoOptions = isEn
+        ? ['Closed sweater', 'Open / Cardigan', 'Vest', 'Scarf']
+        : ['Suéter cerrado', 'Abierta / Cárdigan', 'Chaleco', 'Bufanda'];
+      const initialFormato = defFmt === 'Chaleco'
+        ? (isEn ? 'Vest' : 'Chaleco')
+        : formatoOptions[0];
+
+      const state = {
+        formato: initialFormato,
+        corte: isEn ? 'Women' : 'Mujer',
+        talla: 'M',
+        colorPrincipal: 'Beige origen (101)',
+        colorSecundario: 'Fucsia oscuro (231)',
+        cuello: isEn ? 'Round / Turtleneck' : 'Redondo / Tortuga',
+        pago: isEn ? 'Two installments (50% / 50%)' : 'En dos partes (50% / 50%)',
+      };
+
+      const colorOpts = ARCH_PALETTE.map((c) => `<option value="${c.name}">${c.name}</option>`).join('');
+      const thumbsHtml = gallery.length > 1
+        ? `<div class="mad-thumbs" aria-label="${isEn ? 'Design photos' : 'Fotos del diseño'}">
+            ${gallery.map((src, idx) => `<button type="button" class="mad-thumb${idx === 0 ? ' is-active' : ''}" data-src="${src}" aria-label="${title} ${idx + 1}"><img src="${src}" alt="${title} ${idx + 1}" loading="lazy"></button>`).join('')}
+          </div>`
+        : '';
+
+      archDlg.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#6f6a63;">${codeCat}</span>
+          <button type="button" id="mad-close" aria-label="${isEn ? 'Close' : 'Cerrar'}" style="width:34px;height:34px;border-radius:999px;border:1px solid rgba(26,20,15,0.16);background:#fff;font-size:18px;cursor:pointer;color:#1a140f;display:inline-flex;align-items:center;justify-content:center;">×</button>
+        </div>
+        <div class="mad-wrap">
+          <div>
+            <img class="mad-img" id="mad-main-img" src="${gallery[0] || ''}" alt="${title}">
+            ${thumbsHtml}
+          </div>
+          <div>
+            <h3 style="font-family:'Newsreader Variable',serif;font-weight:200;font-size:28px;line-height:1.1;margin:0 0 6px;">${title}</h3>
+            <p style="margin:0;font-size:14px;color:#4a453f;line-height:1.5;">${desc}</p>
+            <div class="mad-price-row" id="mad-price-pill"></div>
+            <div class="mad-grid">
+              <div><label style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f6a63;margin-bottom:4px;">${isEn ? 'Format' : 'Formato'}</label><select data-key="formato">${formatoOptions.map((o) => `<option${o === state.formato ? ' selected' : ''}>${o}</option>`).join('')}</select></div>
+              <div><label style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f6a63;margin-bottom:4px;">${isEn ? 'Base fit' : 'Corte base'}</label><select data-key="corte"><option>${isEn ? 'Women' : 'Mujer'}</option><option>${isEn ? 'Men' : 'Hombre'}</option></select></div>
+              <div><label style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f6a63;margin-bottom:4px;">${isEn ? 'Size' : 'Talla'}</label><select data-key="talla"><option>S</option><option selected>M</option><option>L</option><option>${isEn ? 'Custom' : 'A medida'}</option></select></div>
+              <div><label style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f6a63;margin-bottom:4px;">${isEn ? 'Main color' : 'Color principal'}</label><select data-key="colorPrincipal">${colorOpts}</select></div>
+              <div><label style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f6a63;margin-bottom:4px;">${isEn ? 'Secondary / trim' : 'Color secundario'}</label><select data-key="colorSecundario">${colorOpts}</select></div>
+              <div><label style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f6a63;margin-bottom:4px;">${isEn ? 'Collar' : 'Cuello'}</label><select data-key="cuello"><option>${isEn ? 'Round / Turtleneck' : 'Redondo / Tortuga'}</option><option>${isEn ? 'V-neck' : 'En V'}</option><option>${isEn ? 'Buttoned / Lapel' : 'Solapa / Botones'}</option></select></div>
+              <div style="grid-column:1 / -1;"><label style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f6a63;margin-bottom:4px;">${isEn ? 'Payment plan' : 'Forma de pago'}</label><select data-key="pago"><option>${isEn ? 'Two installments (50% / 50%)' : 'En dos partes (50% / 50%)'}</option><option>${isEn ? 'Layaway (8 weeks · starts at 75%)' : 'Alcancía (8 semanas · inicia al 75%)'}</option></select></div>
+            </div>
+            <details class="mad-size-guide">
+              <summary>${isEn ? 'Base size chart (oversized fit)' : 'Cuadro de medidas base (prendas oversized)'}</summary>
+              <div style="margin-top:6px;">
+                <div><strong>${isEn ? 'Women' : 'Mujer'}:</strong> S 42 cm ($145) · M 45 cm ($150) · L 50 cm ($155) · ${isEn ? 'Sleeve' : 'Manga'} 51 cm · ${isEn ? 'Length' : 'Largo'} 54–58 cm</div>
+                <div><strong>${isEn ? 'Men' : 'Hombre'}:</strong> S 50 cm ($155) · M 55 cm ($160) · L 60 cm ($165) · ${isEn ? 'Sleeve' : 'Manga'} 55 cm · ${isEn ? 'Length' : 'Largo'} 60–65 cm</div>
+              </div>
+            </details>
+            <p id="mad-summary" style="margin:12px 0 14px;font-size:13.5px;color:#1a140f;font-weight:500;line-height:1.45;"></p>
+            <a id="mad-wa" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 20px;border-radius:999px;background:#1a140f;color:#faf8f5;text-decoration:none;font-size:14px;font-weight:500;">${isEn ? 'Inquire about this piece →' : 'Consultar por esta prenda →'}</a>
+          </div>
+        </div>
+      `;
+
+      const secSel = archDlg.querySelector('select[data-key="colorSecundario"]');
+      if (secSel) secSel.value = state.colorSecundario;
+
+      const mainImgEl = archDlg.querySelector('#mad-main-img');
+      archDlg.querySelectorAll('.mad-thumb').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (mainImgEl) mainImgEl.src = btn.dataset.src;
+          archDlg.querySelectorAll('.mad-thumb').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+        });
+      });
+
+      const pricePillEl = archDlg.querySelector('#mad-price-pill');
+      const sumEl = archDlg.querySelector('#mad-summary');
+      const waBtn = archDlg.querySelector('#mad-wa');
+
+      const syncArchive = () => {
+        const priceVal = (C12_PRICE_TABLE[state.corte] && C12_PRICE_TABLE[state.corte][state.talla]) || '$150';
+        const backWidth = (C12_BACK_WIDTH[state.corte] && C12_BACK_WIDTH[state.corte][state.talla]) || '';
+        if (pricePillEl) {
+          pricePillEl.innerHTML = `<strong>${priceVal} USD</strong> · ${isEn ? 'Back width' : 'Ancho espalda'}: ${backWidth} · Oversized`;
+        }
+        const summaryTxt = isEn
+          ? `Your Morada · ${title} (${state.formato}): Fit ${state.corte} · Size ${state.talla} (${priceVal}) · Main ${state.colorPrincipal} · Trim ${state.colorSecundario} · Collar ${state.cuello} · ${state.pago}`
+          : `Tu Morada · ${title} (${state.formato}): Corte ${state.corte} · Talla ${state.talla} (${priceVal}) · Principal ${state.colorPrincipal} · Secundario ${state.colorSecundario} · Cuello ${state.cuello} · ${state.pago}`;
+        sumEl.textContent = summaryTxt;
+        const msg = isEn
+          ? `Hello Morada, I would like to customize and inquire about this design:\n• Design: ${title} (${codeCat})\n• Format: ${state.formato}\n• Fit: ${state.corte}\n• Size: ${state.talla} (${backWidth} · ${priceVal} USD)\n• Main color: ${state.colorPrincipal}\n• Secondary color: ${state.colorSecundario}\n• Collar: ${state.cuello}\n• Payment plan: ${state.pago}`
+          : `Hola Morada, quiero personalizar y consultar por este diseño:\n• Diseño: ${title} (${codeCat})\n• Formato: ${state.formato}\n• Corte: ${state.corte}\n• Talla: ${state.talla} (${backWidth} · ${priceVal} USD)\n• Color principal: ${state.colorPrincipal}\n• Color secundario: ${state.colorSecundario}\n• Cuello: ${state.cuello}\n• Forma de pago: ${state.pago}`;
+        waBtn.href = `https://wa.me/593987053759?text=${encodeURIComponent(msg)}`;
+      };
+
+      archDlg.querySelectorAll('select[data-key]').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          state[sel.dataset.key] = sel.value;
+          syncArchive();
+        });
+      });
+      archDlg.querySelector('#mad-close').addEventListener('click', () => archDlg.close());
+      syncArchive();
+      archDlg.showModal();
+    };
+
+    archCards.forEach((card) => {
+      card.addEventListener('click', (e) => {
+        e.preventDefault();
+        openArchiveCustomizer(card);
+      });
+    });
   }
+  })();
 })();
