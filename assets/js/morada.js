@@ -1933,14 +1933,15 @@
   const heroVideo = document.getElementById('morada-hero-video');
   const heroAudioBtn = document.getElementById('morada-hero-audio');
   if (heroVideo && heroAudioBtn) {
-    const iconMuted = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" x2="17" y1="9" y2="15"/><line x1="17" x2="23" y1="9" y2="15"/></svg>';
-    const iconSound = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+    const iconMuted = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" x2="17" y1="9" y2="15"/><line x1="17" x2="23" y1="9" y2="15"/></svg>';
+    const iconSound = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
     const syncAudioUI = () => {
       const isEn = (localStorage.getItem('morada_lang') || 'es') === 'en';
       const muted = heroVideo.muted;
-      const label = muted ? (isEn ? 'Sound' : 'Sonido') : (isEn ? 'Mute' : 'Silenciar');
+      const label = muted ? (isEn ? 'Sound' : 'Activar sonido') : (isEn ? 'Mute' : 'Silenciar');
       heroAudioBtn.setAttribute('aria-label', label);
-      heroAudioBtn.innerHTML = `${muted ? iconMuted : iconSound}<span>${label}</span>`;
+      heroAudioBtn.setAttribute('title', label);
+      heroAudioBtn.innerHTML = muted ? iconMuted : iconSound;
     };
     heroAudioBtn.addEventListener('click', (e) => {
       e.preventDefault();
@@ -1976,14 +1977,15 @@
   const heroVideo = document.getElementById('morada-hero-video');
   const heroAudioBtn = document.getElementById('morada-hero-audio');
   if (heroVideo && heroAudioBtn) {
-    const iconMuted = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" x2="17" y1="9" y2="15"/><line x1="17" x2="23" y1="9" y2="15"/></svg>';
-    const iconSound = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+    const iconMuted = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" x2="17" y1="9" y2="15"/><line x1="17" x2="23" y1="9" y2="15"/></svg>';
+    const iconSound = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
     const syncAudioUI = () => {
       const isEn = (localStorage.getItem('morada_lang') || 'es') === 'en';
       const muted = heroVideo.muted;
-      const label = muted ? (isEn ? 'Sound' : 'Sonido') : (isEn ? 'Mute' : 'Silenciar');
+      const label = muted ? (isEn ? 'Sound' : 'Activar sonido') : (isEn ? 'Mute' : 'Silenciar');
       heroAudioBtn.setAttribute('aria-label', label);
-      heroAudioBtn.innerHTML = `${muted ? iconMuted : iconSound}<span>${label}</span>`;
+      heroAudioBtn.setAttribute('title', label);
+      heroAudioBtn.innerHTML = muted ? iconMuted : iconSound;
     };
     heroAudioBtn.addEventListener('click', (e) => {
       e.preventDefault();
