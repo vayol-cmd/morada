@@ -124,7 +124,7 @@
   // Enforce minimum 14px for body/running text
   requestAnimationFrame(() => {
     document.querySelectorAll('p, li, input, textarea').forEach((el) => {
-      if (el.closest('[data-framer-name="Odometer"], [data-framer-name="Counter"], [data-framer-name="Chip"]')) return;
+      if (el.closest('[data-framer-name="Odometer"], [data-framer-name="Counter"], [data-framer-name="Chip"], a.framer-ub8yxd')) return;
       const cs = window.getComputedStyle(el);
       const size = parseFloat(cs.fontSize);
       if (size > 0 && size < 14 && cs.textTransform !== 'uppercase') {
@@ -588,8 +588,8 @@
         box-sizing: border-box !important;
       }
       a.framer-ub8yxd p {
-        white-space: normal !important;
-        font-size: 10.5px !important;
+        white-space: nowrap !important;
+        font-size: clamp(9.5px, 2.65vw, 11.5px) !important;
         line-height: 1.25 !important;
       }
       /* Scale down oversized odometer numbers on mobile (only inside Counter/Odometer, not Text Reveal) */
