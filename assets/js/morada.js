@@ -1010,6 +1010,11 @@
       { title: '04. Doble lado — Dos direcciones', url: `${rootPrefix}doble-lado/`, keywords: 'doble lado dos direcciones reversible chaleco dd01 dd02 dd03' },
       { title: '05. Deconstrucción — Fragmentos de una casa', url: `${rootPrefix}deconstruccion/`, keywords: 'deconstruccion fragmentos casa conceptual chaleco d01 d02' },
       { title: '06. Levedad — Siembra y futuro', url: `${rootPrefix}levedad/`, keywords: 'levedad siembra futuro historia propia bordes l01 sueter' },
+      { title: 'C1-01. Bloques de color — Colección 1', url: `${rootPrefix}bloques-de-color/`, keywords: 'bloques de color coleccion 1 sueter cardigan chaleco bufanda' },
+      { title: 'C1-02. Juego de color — Colección 1', url: `${rootPrefix}juego-de-color/`, keywords: 'juego de color coleccion 1 sueter cardigan chaleco bufanda' },
+      { title: 'C1-03. Líneas — Colección 1', url: `${rootPrefix}lineas/`, keywords: 'lineas coleccion 1 sueter cardigan chaleco bufanda' },
+      { title: 'C2-01. Chalecos — Colección 2', url: `${rootPrefix}chalecos/`, keywords: 'chalecos coleccion 2 vest tejido a mano' },
+      { title: 'C2-02. Manchas — Colección 2', url: `${rootPrefix}manchas/`, keywords: 'manchas coleccion 2 sueter cardigan chaleco bufanda' },
       { title: 'Nuestra Historia — Gualaceo y Diseño', url: `${rootPrefix}nosotros/`, keywords: 'historia nosotros artesanas ecuador gualaceo caridad carrion' },
       { title: 'El Proceso — 8 pasos y diario de taller', url: `${rootPrefix}el-proceso/`, keywords: 'proceso diario journal taller oficio 8 pasos 3 a 4 semanas' },
       { title: 'Notas del Taller — Mañanas lentas', url: `${rootPrefix}diario/`, keywords: 'notas fundadora proceso lento' },
@@ -1082,6 +1087,11 @@
       'doble-lado': 'Chaleco Doble lado (04)',
       deconstruccion: 'Chaleco Deconstrucción (05)',
       levedad: 'Suéter Levedad (06)',
+      'bloques-de-color': 'Bloques de color (C1-01)',
+      'juego-de-color': 'Juego de color (C1-02)',
+      lineas: 'Líneas (C1-03)',
+      chalecos: 'Chalecos (C2-01)',
+      manchas: 'Manchas (C2-02)',
     };
     const productType = PRODUCT_NAMES[slug] || (document.body.dataset.moradaProduct || document.title.split('—')[0] || 'Prenda').trim();
 
@@ -1138,6 +1148,26 @@
         Mujer: { S: 145, M: 145, L: 148 },
         Hombre: { S: 148, M: 152, L: 152 },
       },
+      'bloques-de-color': {
+        Mujer: { S: 145, M: 150, L: 155 },
+        Hombre: { S: 155, M: 160, L: 165 },
+      },
+      'juego-de-color': {
+        Mujer: { S: 145, M: 150, L: 155 },
+        Hombre: { S: 155, M: 160, L: 165 },
+      },
+      lineas: {
+        Mujer: { S: 145, M: 150, L: 155 },
+        Hombre: { S: 155, M: 160, L: 165 },
+      },
+      chalecos: {
+        Mujer: { S: 145, M: 150, L: 155 },
+        Hombre: { S: 155, M: 160, L: 165 },
+      },
+      manchas: {
+        Mujer: { S: 145, M: 150, L: 155 },
+        Hombre: { S: 155, M: 160, L: 165 },
+      },
     };
 
     const REF_OPTIONS = {
@@ -1149,19 +1179,30 @@
 
     const isDeconstruccion = slug === 'deconstruccion';
     const isLevedad = slug === 'levedad';
+    const isC12 = ['bloques-de-color', 'juego-de-color', 'lineas', 'chalecos', 'manchas'].includes(slug);
 
     const state = isDeconstruccion
       ? { corte: 'Mujer', talla: 'M', edicion: 'D01 (Rojo sobre crudo)', pago: 'En dos partes (50% / 50%)' }
       : isLevedad
         ? { corte: 'Mujer', talla: 'M', bordes: 'Fucsia oscuro (231)', pago: 'En dos partes (50% / 50%)' }
-        : {
-            corte: 'Mujer',
-            talla: 'M',
-            referencia: (REF_OPTIONS[slug] || ['Personalizado (paleta)'])[0],
-            colorPrincipal: 'Beige origen (101)',
-            colorSecundario: 'Fucsia oscuro (231)',
-            pago: 'En dos partes (50% / 50%)',
-          };
+        : isC12
+          ? {
+              formato: slug === 'chalecos' ? 'Chaleco' : 'Suéter cerrado',
+              corte: 'Mujer',
+              talla: 'M',
+              colorPrincipal: 'Beige origen (101)',
+              colorSecundario: 'Fucsia oscuro (231)',
+              cuello: 'Redondo / Tortuga',
+              pago: 'En dos partes (50% / 50%)',
+            }
+          : {
+              corte: 'Mujer',
+              talla: 'M',
+              referencia: (REF_OPTIONS[slug] || ['Personalizado (paleta)'])[0],
+              colorPrincipal: 'Beige origen (101)',
+              colorSecundario: 'Fucsia oscuro (231)',
+              pago: 'En dos partes (50% / 50%)',
+            };
 
     const customizer = document.createElement('div');
     customizer.id = 'morada-customizer';
@@ -1294,6 +1335,14 @@
         makeSelectGroup('Color de bordes (Base Beige origen 101)', MUDANZA_PALETTE, 'bordes', MUDANZA_PALETTE),
         gPago
       );
+    } else if (isC12) {
+      customizer.append(
+        makeSelectGroup('Formato / Silueta', ['Suéter cerrado', 'Abierta / Cárdigan', 'Chaleco', 'Bufanda'], 'formato'),
+        makeSelectGroup('Cuello', ['Redondo / Tortuga', 'En V', 'Solapa / Botones'], 'cuello'),
+        makeSelectGroup('Color principal', MUDANZA_PALETTE, 'colorPrincipal', MUDANZA_PALETTE),
+        makeSelectGroup('Color secundario / detalle', MUDANZA_PALETTE, 'colorSecundario', MUDANZA_PALETTE),
+        gPago
+      );
     } else {
       const refs = REF_OPTIONS[slug] || ['Personalizado (paleta)'];
       customizer.append(
@@ -1310,14 +1359,30 @@
       ? 'Nota: Las prendas son oversized. Pieza de edición única disponible exclusivamente en D01 y D02.'
       : isLevedad
         ? 'Nota: Las prendas son oversized. En esta pieza lo único que cambia de color son los bordes.'
-        : 'Nota: Las prendas son oversized. Morada no trabaja con el negro para prendas completas, únicamente para detalles.';
+        : isC12
+          ? 'Nota: Las prendas son oversized. Todos los diseños de Colección 1 y 2 se personalizan en color, talla y formato (cerrada, abierta, chaleco o bufanda).'
+          : 'Nota: Las prendas son oversized. Morada no trabaja con el negro para prendas completas, únicamente para detalles.';
 
     const summary = document.createElement('p');
     summary.style.cssText = 'grid-column:1/-1;margin:2px 0 0;font-size:14px;color:#1a140f;line-height:1.45;font-weight:500;';
 
     const sizeGuide = document.createElement('details');
     sizeGuide.id = 'morada-size-guide';
-    sizeGuide.innerHTML = `
+    sizeGuide.innerHTML = isC12
+      ? `
+      <summary><span>Cuadro de medidas base (ancho de espalda)</span><span>+</span></summary>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Corte</th><th>Talla S</th><th>Talla M</th><th>Talla L</th><th>Manga / Largo</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Mujer</strong></td><td>42 cm ($145)</td><td>45 cm ($150)</td><td>50 cm ($155)</td><td>Manga 51 cm · Largo 54–58 cm</td></tr>
+            <tr><td><strong>Hombre</strong></td><td>50 cm ($155)</td><td>55 cm ($160)</td><td>60 cm ($165)</td><td>Manga 55 cm · Largo 60–65 cm</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:8px 0 0;font-size:12px;color:#6f6a63;">Prendas oversized. Cada diseño permite personalizar medidas según tu alto y ancho.</p>
+      </div>
+    `
+      : `
       <summary><span>Cuadro de medidas base (ancho de espalda)</span><span>+</span></summary>
       <div style="overflow-x:auto;">
         <table>
@@ -1363,6 +1428,8 @@
       const isEn = (localStorage.getItem('morada_lang') || 'es') === 'en';
       const labelMap = isEn
         ? {
+            formato: 'Format',
+            cuello: 'Collar',
             corte: 'Fit',
             talla: 'Size',
             edicion: 'Edition',
@@ -1373,6 +1440,8 @@
             pago: 'Payment plan',
           }
         : {
+            formato: 'Formato',
+            cuello: 'Cuello',
             corte: 'Corte',
             talla: 'Talla',
             edicion: 'Edición',
@@ -1388,9 +1457,10 @@
         ? `Your Morada · ${productType} (${currentPriceText}): ${parts.join(' · ')}`
         : `Tu Morada · ${productType} (${currentPriceText}): ${parts.join(' · ')}`;
 
+      const collName = isC12 ? (isEn ? 'Collection 1 & 2' : 'Colección 1 y 2') : 'MUDANZA 2026';
       const waMsg = isEn
-        ? `Hello Morada, I would like to build my MUDANZA 2026 piece:\n• Piece: ${productType}\n• Estimated price: ${currentPriceText}\n${entries.map(([k, v]) => `• ${labelMap[k] || k}: ${v}`).join('\n')}`
-        : `Hola Morada, quiero construir mi prenda de la colección MUDANZA 2026:\n• Prenda: ${productType}\n• Valor estimado: ${currentPriceText}\n${entries.map(([k, v]) => `• ${labelMap[k] || k}: ${v}`).join('\n')}`;
+        ? `Hello Morada, I would like to build my ${collName} piece:\n• Piece: ${productType}\n• Estimated price: ${currentPriceText}\n${entries.map(([k, v]) => `• ${labelMap[k] || k}: ${v}`).join('\n')}`
+        : `Hola Morada, quiero construir mi prenda de ${collName}:\n• Prenda: ${productType}\n• Valor estimado: ${currentPriceText}\n${entries.map(([k, v]) => `• ${labelMap[k] || k}: ${v}`).join('\n')}`;
       const waHref = `https://wa.me/593987053759?text=${encodeURIComponent(waMsg)}`;
       enquiryLinks.forEach((link) => {
         link.href = waHref;
@@ -2265,10 +2335,13 @@
     };
 
     archCards.forEach((card) => {
-      card.addEventListener('click', (e) => {
-        e.preventDefault();
-        openArchiveCustomizer(card);
-      });
+      const href = card.getAttribute('href') || '';
+      if (!href || href === '#' || href.includes('wa.me')) {
+        card.addEventListener('click', (e) => {
+          e.preventDefault();
+          openArchiveCustomizer(card);
+        });
+      }
     });
   }
   })();
