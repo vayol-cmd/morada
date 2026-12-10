@@ -1655,6 +1655,7 @@
       ['Marca de diseño de autor hecha a mano por artesanas de Gualaceo: Victoria Ruiz, Ana Ruiz, María Ruiz, Martha Ruiz, Elsa Borja, Ana Borja, Maribel Lucero, Ruth Lucero, Carmita Cuji y Luisa Muy.', 'Author knitwear brand handmade by women artisans of Gualaceo: Victoria Ruiz, Ana Ruiz, María Ruiz, Martha Ruiz, Elsa Borja, Ana Borja, Maribel Lucero, Ruth Lucero, Carmita Cuji & Luisa Muy.'],
       ['Mi palabra favorita es casa: como abrigo, lugar, derecho, límite, punto de partida y lugar de paso. Colección MUDANZA 2026 por Caridad Carrión, tejida a mano en Gualaceo.', 'My favorite word is home: as shelter, place, right, boundary, starting point, and place of passage. MUDANZA 2026 Collection by Caridad Carrión, hand-knitted in Gualaceo.'],
       ['Cada prenda contiene tiempo.', 'Every garment holds time.'],
+      ['MUDANZA · Colección 2026 · Gualaceo, Ecuador', 'MUDANZA · 2026 Collection · Gualaceo, Ecuador'],
       ['DESLIZA', 'SCROLL'],
       ['NUESTRA ESENCIA', 'OUR ESSENCE'],
       ['Creemos en por forma de vestir que respeta los tiempos, reconoce las manos y celebra la individualidad. Creamos desde el diseño, la innovación y la responsabilidad social.', 'We believe in a way of dressing that respects time, honors the hands behind it, and celebrates individuality. We create through design, innovation, and social responsibility.'],
@@ -1904,7 +1905,30 @@
     if (currentLang === 'en') {
       applyLang('en');
     }
-  })();
+    // 12. Hero video audio toggle
+  const heroVideo = document.getElementById('morada-hero-video');
+  const heroAudioBtn = document.getElementById('morada-hero-audio');
+  if (heroVideo && heroAudioBtn) {
+    const iconMuted = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" x2="17" y1="9" y2="15"/><line x1="17" x2="23" y1="9" y2="15"/></svg>';
+    const iconSound = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+    const syncAudioUI = () => {
+      const isEn = (localStorage.getItem('morada_lang') || 'es') === 'en';
+      const muted = heroVideo.muted;
+      const label = muted ? (isEn ? 'Sound' : 'Sonido') : (isEn ? 'Mute' : 'Silenciar');
+      heroAudioBtn.setAttribute('aria-label', label);
+      heroAudioBtn.innerHTML = `${muted ? iconMuted : iconSound}<span>${label}</span>`;
+    };
+    heroAudioBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      heroVideo.muted = !heroVideo.muted;
+      if (!heroVideo.muted) heroVideo.play().catch(() => {});
+      syncAudioUI();
+    });
+    window.addEventListener('morada:langchange', syncAudioUI);
+    syncAudioUI();
+  }
+})();
 
   // 11. Staggered reveal animation for MUDANZA 2026 protocol & process cards
   if (!prefersReducedMotion) {
@@ -1923,5 +1947,28 @@
       }, { threshold: 0.12 });
       mCards.forEach((card) => cardObserver.observe(card));
     }
+  }
+  // 12. Hero video audio toggle
+  const heroVideo = document.getElementById('morada-hero-video');
+  const heroAudioBtn = document.getElementById('morada-hero-audio');
+  if (heroVideo && heroAudioBtn) {
+    const iconMuted = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" x2="17" y1="9" y2="15"/><line x1="17" x2="23" y1="9" y2="15"/></svg>';
+    const iconSound = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+    const syncAudioUI = () => {
+      const isEn = (localStorage.getItem('morada_lang') || 'es') === 'en';
+      const muted = heroVideo.muted;
+      const label = muted ? (isEn ? 'Sound' : 'Sonido') : (isEn ? 'Mute' : 'Silenciar');
+      heroAudioBtn.setAttribute('aria-label', label);
+      heroAudioBtn.innerHTML = `${muted ? iconMuted : iconSound}<span>${label}</span>`;
+    };
+    heroAudioBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      heroVideo.muted = !heroVideo.muted;
+      if (!heroVideo.muted) heroVideo.play().catch(() => {});
+      syncAudioUI();
+    });
+    window.addEventListener('morada:langchange', syncAudioUI);
+    syncAudioUI();
   }
 })();
