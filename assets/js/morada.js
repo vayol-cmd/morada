@@ -2587,12 +2587,13 @@
     const uniqueSources = [];
     const srcToIdx = new Map();
     zoomableImgs.forEach((img) => {
-      const s = img.currentSrc || img.getAttribute('src') || '';
+      const s = img.src || img.currentSrc || img.getAttribute('src') || '';
       if (!s) return;
       if (!srcToIdx.has(s)) {
         srcToIdx.set(s, uniqueSources.length);
         uniqueSources.push({ src: s, alt: img.alt || 'Morada' });
       }
+      img.dataset.moradaLbIdx = String(srcToIdx.get(s));
       img.classList.add('morada-zoomable');
     });
 
@@ -2643,9 +2644,10 @@
     };
 
     const openLightboxAt = (img) => {
-      const s = img.currentSrc || img.getAttribute('src') || '';
-      const idx = srcToIdx.get(s) ?? 0;
-      showSlide(idx);
+      const storedIdx = img.dataset.moradaLbIdx;
+      const s = img.src || img.currentSrc || img.getAttribute('src') || '';
+      const idx = storedIdx !== undefined ? Number(storedIdx) : (srcToIdx.get(s) ?? 0);
+      showSlide(Number.isFinite(idx) ? idx : 0);
       if (!lb.open) lb.showModal();
     };
 
